@@ -2,7 +2,7 @@ import { Autocomplete, TextField } from "@mui/material";
 import { Stack } from "@mui/system";
 import * as React from "react";
 
-export function TextControl (props) {
+export const TextControl = (props)=> {
   return (
     <div>
       <Stack spacing={1} sx={{ width: 270 }}>
@@ -16,7 +16,7 @@ export function TextControl (props) {
     </div>
   );
 }
-export function FieldsOptions(props) {
+export const FieldsOptions =(props)=> {
   const { wid, name, option, onChange } = props;
 
   const [value, setValue] = React.useState("");
@@ -49,7 +49,7 @@ export function FieldsOptions(props) {
     </div>
   );
 }
-export function Condicional(props) {
+export const Condicional = (props) => {
   return (
     <div>
       <Stack spacing={1} sx={{ width: 1152 }}>

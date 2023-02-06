@@ -7,7 +7,7 @@ const VPN = ["Routed-based", "Policy Based"];
 const Scope = ["ECC", "RNH"];
 const IKE = ["IKEv1", "IKEv2"];
 
-function GeneralInformation() {
+const GeneralInformation =()=> {
   const [scopeOfService, setScopeOfService] = useState("RNH");
   return (
     <>

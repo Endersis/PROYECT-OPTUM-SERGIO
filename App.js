@@ -16,7 +16,7 @@ const App =() => {
       <ThemeProvider
         theme= {theme}
         className = "app-container">
-        <Connections/>
+        <GeneralInformation/>
       </ThemeProvider>
     </div>
   );

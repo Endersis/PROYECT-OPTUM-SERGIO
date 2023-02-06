@@ -5,7 +5,7 @@ import React, { useState } from "react";
 import { TextField } from "@mui/material";
 import { Stack } from "@mui/system";
 
-export function Date(props) {
+export const Date= (props)=> {
   const [value, setValue] = useState(null);
   return (
     <div >
