@@ -1,30 +1,30 @@
 import React, { useState } from "react";
-import { Fields, FieldsOptions, Condicional } from "./Formulario2";
+import { TextControl, FieldsOptions } from "./Formulario";
 import Date from "./Date";
 import "./formulario.css";
-import { Box, Container } from "@mui/material";
+import { Container, Stack, TextField } from "@mui/material";
 const VPN = ["Routed-based", "Policy Based"];
 const Scope = ["ECC", "RNH"];
 const IKE = ["IKEv1", "IKEv2"];
 
-function GeneralInformation2() {
+function GeneralInformation() {
   const [scopeOfService, setScopeOfService] = useState("RNH");
   return (
     <>
-      <Container className="containerP" sx={{ py: 12, px: 6 }}>
+      <Container className="form-container" sx={{ py: 12, px: 6 }}>
         <Container className="boxInformation" sx={{ py: 0, px: 6 }}>
           <h1 className="generalInformation">General Information</h1>
         </Container>
 
         <Container className="box" sx={{ py: 0, px: 6 }}>
           <div className="columnas" sx={{ px: 6 }}>
-            <Fields wid="auto" name="RITM Number" />
+          <TextControl wid="auto" name="RITM Number" />
             <Date wid="auto" name="Date" />
-            <Fields wid="auto" name="Third Party" />
+            <TextControl wid="auto" name="Third Party" />
             <FieldsOptions wid="auto" name="Data Center" option={VPN} />
           </div>
           <div className="columnas" sx={{ py: 6, px: 6 }}>
-            <Fields wid="auto" name="ECC Engineer" />
+            <TextControl wid="auto" name="ECC Engineer" />
             <FieldsOptions wid="auto" name="VPN Type" option={VPN} />
             <FieldsOptions
               wid="auto"
@@ -35,15 +35,22 @@ function GeneralInformation2() {
             <FieldsOptions wid="auto" name="IKE Version" option={IKE} />
           </div>
 
-          <div className="margen">
+          <Stack spacing={1} sx={{ width: 1152 }}>
             {scopeOfService === "RNH" && (
-              <Condicional wid="auto" name="Business Partner Name" />
+             
+             <TextField
+               id="Business-Partner-Name"
+               label="Business Partner Name"
+               variant="standard"
+               sx={{ width: "auto" }}
+             />
+          
             )}
-          </div>
+          </Stack>
         </Container>
       </Container>
     </>
   );
 }
 
-export default GeneralInformation2;
+export default GeneralInformation;
