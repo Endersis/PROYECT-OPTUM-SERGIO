@@ -18,21 +18,22 @@ const GeneralInformation =()=> {
 
         <Container className="box" sx={{ py: 0, px: 6 }}>
           <div className="columnas" sx={{ px: 6 }}>
-          <TextControl wid="auto" name="RITM Number" />
-            <DateControl wid="auto" name="Date" />
-            <TextControl wid="auto" name="Third Party" />
-            <FieldsOptions wid="auto" name="Data Center" option={VPN} />
+          <TextControl wid="auto" name="RITM Number" id="RITM-Number" />
+            <DateControl wid="auto" name="DateControl" id="DateControl" />
+            <TextControl wid="auto" name="Third Party" id="Third-party" />
+            <FieldsOptions wid="auto" name="Data Center" id="Date-Center"option={VPN} />
           </div>
           <div className="columnas" sx={{ py: 6, px: 6 }}>
-            <TextControl wid="auto" name="ECC Engineer" />
-            <FieldsOptions wid="auto" name="VPN Type" option={VPN} />
+            <TextControl wid="auto" name="ECC Engineer" id="ECC-Engineer" />
+            <FieldsOptions wid="auto" name="VPN Type" option={VPN} id="VPN-Type"/>
             <FieldsOptions
               wid="auto"
               name="Scope of Service"
               option={Scope}
               onChange={(value) => setScopeOfService(value)}
+              id="Scope-of-Service"
             />
-            <FieldsOptions wid="auto" name="IKE Version" option={IKE} />
+            <FieldsOptions wid="auto" name="IKE Version" option={IKE} id="IKE-Version" />
           </div>
 
           <Stack spacing={1} sx={{ width: 1152 }}>

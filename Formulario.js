@@ -3,21 +3,22 @@ import { Stack } from "@mui/system";
 import React, { useState } from "react";
 
 export const TextControl = (props)=> {
+  const{name, wid, id}=props;
   return (
     <div>
       <Stack spacing={1} sx={{ width: 270 }}>
         <TextField
-          id="RITM-Number"
-          label={props.name}
+          id={id}
+          label={name}
           variant="standard"
-          sx={{ width: props.wid }}
+          sx={{ width: wid }}
         />
       </Stack>
     </div>
   );
 }
 export const FieldsOptions =(props)=> {
-  const { wid, name, option, onChange } = props;
+  const { wid, name, option, onChange, id } = props;
 
   const [value, setValue] = useState("");
   const [inputValue, setInputValue] = useState("");
@@ -37,7 +38,7 @@ export const FieldsOptions =(props)=> {
           onInputChange={(event, newInputValue) => {
             setInputValue(newInputValue);
           }}
-          id="VPN-Type"
+          id={id}
           disableCloseOnSelect
           options={option}
           sx={{ width: wid }}
@@ -49,17 +50,4 @@ export const FieldsOptions =(props)=> {
     </div>
   );
 }
-export const Condicional = (props) => {
-  return (
-    <div>
-      <Stack spacing={1} sx={{ width: 1152 }}>
-        <TextField
-          id="Business-Partner-Name"
-          label={props.name}
-          variant="standard"
-          sx={{ width: props.wid }}
-        />
-      </Stack>
-    </div>
-  );
-}
+
