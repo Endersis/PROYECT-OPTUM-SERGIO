@@ -1,6 +1,6 @@
 import { Autocomplete, TextField } from "@mui/material";
 import { Stack } from "@mui/system";
-import * as React from "react";
+import React, { useState } from "react";
 
 export const TextControl = (props)=> {
   return (
@@ -19,8 +19,8 @@ export const TextControl = (props)=> {
 export const FieldsOptions =(props)=> {
   const { wid, name, option, onChange } = props;
 
-  const [value, setValue] = React.useState("");
-  const [inputValue, setInputValue] = React.useState("");
+  const [value, setValue] = useState("");
+  const [inputValue, setInputValue] = useState("");
 
   const onChangeValue = (newValue) => {
     setValue(newValue);
