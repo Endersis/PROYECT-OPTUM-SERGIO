@@ -5,7 +5,7 @@ import React, { useState } from "react";
 import { TextField } from "@mui/material";
 import { Stack } from "@mui/system";
 
-export const Date= (props)=> {
+export const DateControl= (props)=> {
   const [value, setValue] = useState(null);
   return (
     <div >
@@ -15,9 +15,7 @@ export const Date= (props)=> {
           label={props.name}
           value={value}
           sx={props.wid}
-          onChange={(newValue) => {
-            setValue(newValue);
-          }}
+          onChange={(newValue) => setValue(newValue)}
           renderInput={(params) => <TextField {...params} variant="standard" />}
         />
       </LocalizationProvider>
@@ -25,4 +23,4 @@ export const Date= (props)=> {
     </div>
   );
 }
-export default Date;
+export default DateControl;

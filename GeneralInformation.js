@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { TextControl, FieldsOptions } from "./Formulario";
-import Date from "./Date";
+import DateControl from "./Date";
 import "./formulario.css";
 import { Container, Stack, TextField } from "@mui/material";
 const VPN = ["Routed-based", "Policy Based"];
@@ -19,7 +19,7 @@ const GeneralInformation =()=> {
         <Container className="box" sx={{ py: 0, px: 6 }}>
           <div className="columnas" sx={{ px: 6 }}>
           <TextControl wid="auto" name="RITM Number" />
-            <Date wid="auto" name="Date" />
+            <DateControl wid="auto" name="Date" />
             <TextControl wid="auto" name="Third Party" />
             <FieldsOptions wid="auto" name="Data Center" option={VPN} />
           </div>
