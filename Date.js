@@ -6,15 +6,16 @@ import { TextField } from "@mui/material";
 import { Stack } from "@mui/system";
 
 export const DateControl= (props)=> {
+  const{name, wid} = props;
   const [value, setValue] = useState(null);
   return (
     <div >
         <Stack sx={{ width: 270 }}>
       <LocalizationProvider dateAdapter={AdapterDayjs}>
         <DatePicker
-          label={props.name}
+          label={name}
           value={value}
-          sx={props.wid}
+          sx={wid}
           onChange={(newValue) => setValue(newValue)}
           renderInput={(params) => <TextField {...params} variant="standard" />}
         />
