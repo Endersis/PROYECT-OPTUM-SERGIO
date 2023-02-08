@@ -17,7 +17,7 @@ export const TextControl = (props)=> {
     </div>
   );
 }
-export const FieldsOptions =(props)=> {
+export const SelectControl =(props)=> {
   const { wid, name, option, onChange, id } = props;
 
   const [value, setValue] = useState("");

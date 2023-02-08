@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { TextControl, FieldsOptions } from "./Formulario";
+import { TextControl, SelectControl } from "./Formulario";
 import DateControl from "./Date";
 import "./formulario.css";
 import { Container, Stack, TextField } from "@mui/material";
@@ -21,19 +21,19 @@ const GeneralInformation =()=> {
           <TextControl wid="auto" name="RITM Number" id="RITM-Number" />
             <DateControl wid="auto" name="DateControl" id="DateControl" />
             <TextControl wid="auto" name="Third Party" id="Third-party" />
-            <FieldsOptions wid="auto" name="Data Center" id="Date-Center"option={VPN} />
+            <SelectControl wid="auto" name="Data Center" id="Date-Center"option={VPN} />
           </div>
           <div className="columnas" sx={{ py: 6, px: 6 }}>
             <TextControl wid="auto" name="ECC Engineer" id="ECC-Engineer" />
-            <FieldsOptions wid="auto" name="VPN Type" option={VPN} id="VPN-Type"/>
-            <FieldsOptions
+            <SelectControl wid="auto" name="VPN Type" option={VPN} id="VPN-Type"/>
+            <SelectControl
               wid="auto"
               name="Scope of Service"
               option={Scope}
               onChange={(value) => setScopeOfService(value)}
               id="Scope-of-Service"
             />
-            <FieldsOptions wid="auto" name="IKE Version" option={IKE} id="IKE-Version" />
+            <SelectControl wid="auto" name="IKE Version" option={IKE} id="IKE-Version" />
           </div>
 
           <Stack spacing={1} sx={{ width: 1152 }}>
