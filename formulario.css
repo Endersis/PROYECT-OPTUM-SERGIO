@@ -17,7 +17,7 @@
   flex-grow: 0;
 }
 
-.boxInformation {
+.box-Information {
   display: flex;
   flex-direction: row;
   align-items: flex-start;
@@ -33,7 +33,7 @@
   align-self: stretch;
   flex-grow: 0;
 }
-.generalInformation {
+.general-Information {
   width: 216px;
   height: 32px;
 
@@ -74,7 +74,7 @@
   align-self: stretch;
   flex-grow: 0;
 }
-.columnas {
+.columns {
   display: flex;
   flex-direction: row;
   align-items: flex-start;
