@@ -6,7 +6,6 @@ export const SelectControl = (props) => {
   const { options, name, wid, onChange } = props;
 
   const [value, setValue] = useState("");
-  const [inputValue, setInputValue] = useState("");
 
   const onChangeValue = (newValue) => {
     setValue(newValue);
@@ -14,11 +13,9 @@ export const SelectControl = (props) => {
   };
 
   return (
-    <div>
       <Autocomplete
         value={value}
         onChange={(event, newValue) => onChangeValue(newValue)}
-        inputValue={inputValue}
         id="VPN-Type"
         disableCloseOnSelect
         options={options}
@@ -27,7 +24,6 @@ export const SelectControl = (props) => {
           <TextField {...params} label={name} variant="standard" />
         )}
       />
-    </div>
   );
 };
 
