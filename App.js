@@ -1,13 +1,12 @@
 import ButtonPython from "./ButtonPython";
-import "./styles.css";
 import { ThemeProvider, createTheme } from '@mui/material/styles';
-import { Tecnical } from "./Tecnical";
+import { Technical } from "./Technical";
 import { theme } from "./Theme";
 
  export const App = () =>{  
   return (
     <ThemeProvider theme={theme}>
-      <Tecnical />
+      <Technical />
     </ThemeProvider>
   );
 }

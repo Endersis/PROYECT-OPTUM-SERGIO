@@ -5,7 +5,7 @@ import Radio from "@mui/material/Radio";
 import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import { useState, useEffect } from "react";
-import "./stylesTecnical.css";
+import "./stylesTechnical.css";
 
 export const ControllableStates2 = (props) => {
   const { options, name, wid, onChange } = props;
@@ -79,7 +79,7 @@ export const Iplabel = (props) => {
       onChange={(e) =>
         isValidIP(e.target.value) || e.target.value === ""
           ? setVali("") + setErr(false)
-          : setVali("el formato  no es valido") + setErr(true)
+          : setVali("the format must be X.X.X.X") + setErr(true)
       }
     />
   );
