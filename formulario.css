@@ -1,0 +1,99 @@
+.form-container {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+
+  gap: 24px;
+
+  width: 1152px;
+  height: 344px;
+
+  background: #ffffff;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 2;
+  flex-grow: 0;
+}
+
+.box-Information {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  width: 1104px;
+  height: 32px;
+  gap: 10px;
+  background-color: #ffffff;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  align-self: stretch;
+  flex-grow: 0;
+}
+.general-Information {
+  width: 216px;
+  height: 32px;
+
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 133.4%;
+  /* identical to box height, or 32px */
+
+  display: flex;
+  align-items: center;
+
+  color: #002677;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 24px;
+
+  width: 1104px;
+  height: 192px;
+
+  background: #ffffff;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 1;
+  align-self: stretch;
+  flex-grow: 0;
+}
+.columns {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+
+  gap: 24px;
+
+  width: 1056px;
+  height: 48px;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+.app-container {
+  background-color: #efefee;
+  position: absolute;
+  margin: 10;
+}
