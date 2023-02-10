@@ -1,36 +1,42 @@
 import ButtonPython from "./ButtonPython";
 import "./stylesTechnical.css";
-import {
-  ControllableStates,
-  Textlabel,
-  PickButton,
-  PickTrue,
-  Iplabel,
-} from "./AutoComplete";
+import { PickButton } from "./ui/PickButton";
+import { PickTrue } from "./ui/PickTrue";
+import { ControllableStates, Iplabel} from "./ui/AutoComplete";
 import { Button, Divider } from "@mui/material";
 import TextField from "@mui/material/TextField";
 import Box from "@mui/material/Box";
-import { useState ,useEffect} from "react";
+import { useState, useEffect } from "react";
 import Container from "@mui/material/Container";
 import * as React from "react";
 import Typography from "@mui/material/Typography";
 
 import { spacing } from "@mui/system";
 
-const encryption = ["AES-256","AES-CBC-256","AES-GCM-256"]
-const hashRf =["SHA-256","SHA-512","SHA-384","SHA-1"]
-const dhGroup =["DH Group 14","DH Group 24","DH Group 20","DH Group 21","DH Group 19","DH Group 5"]
-const pfs =["DH Group 14","DH Group 24","DH Group 20","DH Group 21","DH Group 19","DH Group 5","Disabled"]
-const saLifetime =["3600 sec","86400 sec","28800 sec"]
+const encryption = ["AES-256", "AES-CBC-256", "AES-GCM-256"];
+const hashRf = ["SHA-256", "SHA-512", "SHA-384", "SHA-1"];
+const dhGroup = [
+  "DH Group 14",
+  "DH Group 24",
+  "DH Group 20",
+  "DH Group 21",
+  "DH Group 19",
+  "DH Group 5",
+];
+const pfs = [
+  "DH Group 14",
+  "DH Group 24",
+  "DH Group 20",
+  "DH Group 21",
+  "DH Group 19",
+  "DH Group 5",
+  "Disabled",
+];
+const saLifetime = ["3600 sec", "86400 sec", "28800 sec"];
 
-
-export const Technical = () => {
+export const TechnicalInformation = () => {
   const [bytes, setBytes] = useState("");
-  const [psk,setPsk] = useState("");
-
-  useEffect(() => {
-     console.log("render")
-  },[])
+  const [psk, setPsk] = useState("");
 
   return (
     <div>
@@ -54,17 +60,27 @@ export const Technical = () => {
                   <Typography variant="Subtitle1" className="typo-sub1">
                     Optum
                   </Typography>
-                  <Textlabel name="VPN Appliance" wid="240px" />
-                  <Iplabel name="Primary Peer Address"/>
+                  <TextField
+                    id="VPN Appliance"
+                    label="VPN Appliance"
+                    variant="standard"
+                    sx={{ width: "240px" }}
+                  />
+                  <Iplabel name="Primary Peer Address" />
                   <Iplabel name="Secondary Peer Address" />
                 </div>
                 <div className="vpn-profile">
                   <Typography variant="Subtitle1" className="typo-sub1">
                     Costumer
                   </Typography>
-                  <Textlabel name="VPN Appliance" wid="240px" />
-                  <Iplabel name="Primary Peer Address"/>
-                  <Iplabel name="Secondary Peer Address"/>                  
+                  <TextField
+                    id="VPN Appliance"
+                    label="VPN Appliance"
+                    variant="standard"
+                    sx={{ width: "240px" }}
+                  />
+                  <Iplabel name="Primary Peer Address" />
+                  <Iplabel name="Secondary Peer Address" />
                 </div>
               </Box>
               <Box className="frame28-27">
@@ -97,7 +113,11 @@ export const Technical = () => {
                   <ControllableStates options={pfs} name="PFS" wid="240px" />
                 </Box>
                 <Box className="frame51-50">
-                  <ControllableStates options={hashRf} name="Hash/RF" wid="240px" />
+                  <ControllableStates
+                    options={hashRf}
+                    name="Hash/RF"
+                    wid="240px"
+                  />
                   <ControllableStates
                     options={saLifetime}
                     name="SA lifetime"
@@ -111,7 +131,7 @@ export const Technical = () => {
                     variant="standard"
                     type="search"
                     value={psk}
-                    onChange={(e)=>setPsk(e.target.value)}
+                    onChange={(e) => setPsk(e.target.value)}
                     sx={{ width: "376px" }}
                   />
 
@@ -119,8 +139,7 @@ export const Technical = () => {
                     onClick={() => {
                       var a = new Uint8Array(bytes);
                       window.crypto.getRandomValues(a);
-                      setPsk(btoa(String.fromCharCode.apply(null,a)))
-                      
+                      setPsk(btoa(String.fromCharCode.apply(null, a)));
                     }}
                     className="bot"
                     variant="contained"
@@ -160,10 +179,11 @@ export const Technical = () => {
                   />
                 </Box>
                 <Box className="frame51-50">
-                  <ControllableStates 
-                    options={hashRf} 
-                    name="Hash/RF" 
-                    wid="240px" />
+                  <ControllableStates
+                    options={hashRf}
+                    name="Hash/RF"
+                    wid="240px"
+                  />
                   <ControllableStates
                     options={saLifetime}
                     name="SA Lifetime"
@@ -182,4 +202,4 @@ export const Technical = () => {
       </Container>
     </div>
   );
-}
+};
