@@ -2,7 +2,7 @@ import { Radio } from "@mui/material";
 import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 
-export const PickTrue = (props) => {
+const PickTrue = (props) => {
     return (
       <RadioGroup
         className="typo-sub1"
@@ -16,3 +16,5 @@ export const PickTrue = (props) => {
       </RadioGroup>
     );
   };
+
+export default PickTrue;  

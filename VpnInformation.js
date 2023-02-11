@@ -1,14 +1,14 @@
-import { PickTrue } from "./ui/PickTrue";
-import "./stylesTechnical.css";
+import PickTrue from "./ui/PickTrue";
+import "./VpnInformation.css";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import TextField from "@mui/material/TextField";
-import { Iplabel } from "./ui/AutoComplete";
+import Iplabel  from "./ui/Iplabel";
 
-export const VpnInformation = () => {
+const VpnInformation = () => {
   return (
     <Box className="vpn-container">
-      <Box className="title" sx={{ py: 4 }}>
+      <Box className="title" py={4}>
         <Typography variant="H6" className="upper">
           VPN Profile
         </Typography>
@@ -20,26 +20,26 @@ export const VpnInformation = () => {
             Optum
           </Typography>
           <TextField
-            id="VPN Appliance"
+            id="VPN Appliance Optum"
             label="VPN Appliance"
             variant="standard"
             sx={{ width: "240px" }}
           />
-          <Iplabel name="Primary Peer Address" />
-          <Iplabel name="Secondary Peer Address" />
+          <Iplabel name="Primary Peer Address" id="Primary Peer Address Optum"/>
+          <Iplabel name="Secondary Peer Address" id="Secondary Peer Address Optum"/>
         </div>
         <div className="vpn-profile">
           <Typography variant="Subtitle1" className="typo-sub1">
             Costumer
           </Typography>
           <TextField
-            id="VPN Appliance"
+            id="VPN Appliance Costumer"
             label="VPN Appliance"
             variant="standard"
             sx={{ width: "240px" }}
           />
-          <Iplabel name="Primary Peer Address" />
-          <Iplabel name="Secondary Peer Address" />
+          <Iplabel name="Primary Peer Address" id="Primary Peer Address Costumer"/>
+          <Iplabel name="Secondary Peer Address" id="Secondary Peer Address Costumer"/>
         </div>
       </Box>
       <Box className="picktrue-box">
@@ -57,3 +57,5 @@ export const VpnInformation = () => {
     </Box>
   );
 };
+
+export default VpnInformation;

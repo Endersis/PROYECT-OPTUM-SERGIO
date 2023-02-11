@@ -1,5 +1,5 @@
-import "./stylesTechnical.css";
-import { ControllableStates } from "./ui/AutoComplete";
+import "./IKEform.css";
+import  ControllableStates  from "./ui/ControllableStates";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { Autocomplete } from "@mui/material";
@@ -18,10 +18,10 @@ const dhGroup = [
 const saLifetime = ["3600 sec", "86400 sec", "28800 sec"];
 const psk = ["PSK"];
 
-export const IKEform = () => {
+const IKEform = () => {
   return (
     <div className="ikeIp-div">
-      <Box className="title" sx={{ py: 4 }}>
+      <Box className="title" py={4}>
         <Typography variant="H6" className="upper">
           IKE (ISAKMP phase 1)
         </Typography>
@@ -63,3 +63,5 @@ export const IKEform = () => {
     </div>
   );
 };
+
+export default IKEform;

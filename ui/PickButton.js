@@ -3,7 +3,7 @@ import { Radio } from "@mui/material";
 import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 
-export const PickButton = (props) => {
+const PickButton = (props) => {
     const { wid, onChange } = props;
     const [value, setValue] = useState("");
     const onChangeValue = (newValue) => {
@@ -26,4 +26,5 @@ export const PickButton = (props) => {
     );
   };
   
+  export default PickButton;
   

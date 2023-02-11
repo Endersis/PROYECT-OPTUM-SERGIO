@@ -1,6 +1,6 @@
-import "./stylesTechnical.css";
-import { PickButton } from "./ui/PickButton";
-import { ControllableStates } from "./ui/AutoComplete";
+import "./IPSecForm.css";
+import PickButton from "./ui/PickButton";
+import ControllableStates from "./ui/ControllableStates";
 import { Button } from "@mui/material";
 import TextField from "@mui/material/TextField";
 import Box from "@mui/material/Box";
@@ -20,13 +20,21 @@ const pfs = [
 ];
 const saLifetime = ["3600 sec", "86400 sec", "28800 sec"];
 
-export const IPSecForm = () => {
+const IPSecForm = () => {
   const [bytes, setBytes] = useState("");
   const [psk, setPsk] = useState("");
 
+  const PSK = (byte) =>{
+         var a = new Uint8Array(byte);
+         window.crypto.getRandomValues(a);
+    return btoa(String.fromCharCode.apply(null, a))
+  }
+
+
+
   return (
     <div className="ikeIp-div">
-      <Box className="title" sx={{ py: 4 }}>
+      <Box className="title" py={4}>
         <Typography variant="H6" className="upper">
           IPSec (Phase2) Settings
         </Typography>
@@ -61,9 +69,7 @@ export const IPSecForm = () => {
 
         <Button
           onClick={() => {
-            var a = new Uint8Array(bytes);
-            window.crypto.getRandomValues(a);
-            setPsk(btoa(String.fromCharCode.apply(null, a)));
+            setPsk(PSK(bytes))
           }}
           className="bot"
           variant="contained"
@@ -75,10 +81,12 @@ export const IPSecForm = () => {
       </Box>
       <Box className="bytes-box">
         <Typography variant="Body1" className="typo-sub1">
-          PSK Lenght
+          PSK Length
         </Typography>
         <PickButton wid="328px" onChange={(value) => setBytes(value)} />
       </Box>
     </div>
   );
 };
+
+export default IPSecForm;

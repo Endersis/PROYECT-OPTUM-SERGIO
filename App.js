@@ -1,13 +1,15 @@
 import ButtonPython from "./ButtonPython";
 import { ThemeProvider, createTheme } from '@mui/material/styles';
-import { TechnicalInformation } from "./Technical";
+import TechnicalInformation from "./Technical";
 import { theme } from "./Theme";
 
- export const App = () =>{  
+const App = () =>{  
   return (
     <ThemeProvider theme={theme}>
       <TechnicalInformation />
     </ThemeProvider>
   );
 }
+
+export default App;
 
