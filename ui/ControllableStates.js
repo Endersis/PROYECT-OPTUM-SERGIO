@@ -2,10 +2,10 @@ import TextField from "@mui/material/TextField";
 import Autocomplete from "@mui/material/Autocomplete";
 
 const ControllableStates = (props) => {
-  const { options, name, wid } = props;
+  const { options, name, wid ,id} = props;
   return (
     <Autocomplete
-      id="VPN-Type"
+      id={name}
       disableCloseOnSelect
       options={options}
       sx={{ width: wid }}
