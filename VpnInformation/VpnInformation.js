@@ -3,7 +3,7 @@ import "./VpnInformation.css";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import TextField from "@mui/material/TextField";
-import Iplabel  from "../ui/Iplabel";
+import IpLabel  from "../ui/IpLabel";
 
 const VpnInformation = () => {
   return (
@@ -25,8 +25,8 @@ const VpnInformation = () => {
             variant="standard"
             sx={{ width: "240px" }}
           />
-          <Iplabel name="Primary Peer Address" id="Primary Peer Address Optum"/>
-          <Iplabel name="Secondary Peer Address" id="Secondary Peer Address Optum"/>
+          <IpLabel name="Primary Peer Address" id="Primary Peer Address Optum"/>
+          <IpLabel name="Secondary Peer Address" id="Secondary Peer Address Optum"/>
         </div>
         <div className="vpn-profile">
           <Typography variant="Subtitle1" className="typo-sub1">
@@ -38,8 +38,8 @@ const VpnInformation = () => {
             variant="standard"
             sx={{ width: "240px" }}
           />
-          <Iplabel name="Primary Peer Address" id="Primary Peer Address Costumer"/>
-          <Iplabel name="Secondary Peer Address" id="Secondary Peer Address Costumer"/>
+          <IpLabel name="Primary Peer Address" id="Primary Peer Address Costumer"/>
+          <IpLabel name="Secondary Peer Address" id="Secondary Peer Address Costumer"/>
         </div>
       </Box>
       <Box className="picktrue-box">
