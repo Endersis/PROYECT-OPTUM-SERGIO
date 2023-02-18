@@ -1,0 +1,33 @@
+.principal-box {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 581px;
+    width: 1152px;
+    height: 72px;
+    background: #FFFFFF;
+}
+
+.box-h2 {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 900;
+    font-size: 24px;
+    margin: 0;
+    line-height: 116.7%;
+    color: #FF612B;
+}
+
+.buttons-box {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+}
+
+.button-push {
+    background: #002677;
+    border-radius: 25px;
+
+}
