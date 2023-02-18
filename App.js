@@ -1,18 +1,15 @@
-import React from "react";
-import Connections from "./Connections";
-import { ThemeProvider } from "@mui/material";
-import GeneralInformation from "./GeneralInformation";
-import theme from "./theme";
-import "./formulario.css";
+import ButtonPython from "./ButtonPython";
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+import TechnicalInformation from "./Technical";
+import { theme } from "./Theme";
 
-const App = () => {
+const App = () =>{  
   return (
-    <div>
-      <ThemeProvider theme={theme} className="app-container">
-        <GeneralInformation />
-      </ThemeProvider>
-    </div>
+    <ThemeProvider theme={theme}>
+      <TechnicalInformation />
+    </ThemeProvider>
   );
-};
+}
 
 export default App;
+
