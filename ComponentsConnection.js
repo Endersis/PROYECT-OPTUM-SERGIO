@@ -6,23 +6,19 @@ import {
   FormGroup,
   RadioGroup,
   Stack,
-  Grid
+
 
 } from "@mui/material";
 import "./ComponentsConnection.css";
 import { Crud } from "./Crud";
 import { CrudOut } from "./CrudOut";
 
-function ComponentsConnection() {
-  const [open, setOpen] = useState(false);
+function ConnectionTable() {
+  const [showInboundTable, setShowInboundTable] = useState(false);
   const [out, setOut] = useState(false);
   const handleClickOpen = (e) => {
     
-    setOpen(e.target.checked);
-  };
-
-  const handleClose = () => {
-    setOpen(false);
+    setShowInboundTable(e.target.checked);
   };
 
   const handleOut = (e) => {
@@ -36,15 +32,15 @@ function ComponentsConnection() {
 
   return (
     <>
-      <Box sx={{ my: 4 }}>
-        <RadioGroup className="conexion-CheckBox" sx={{ py: 0, px: 0 }}>
+      <Box my={4}>
+        <RadioGroup className="connection-check-group" sx={{ py: 0, px: 0 }}>
           <FormGroup>
             <FormControlLabel
               sx={{ py: 0, pl: 4, pr: 0 }}
               className="CheckBox"
               control={
                 <Checkbox
-                  checked={open}
+                  checked={showInboundTable}
                   sx={{ py: 0, pr: 2 }}
                   onChange={(e) => handleClickOpen(e)}
                   inputProps={{ "aria-label": "controlled" }}
@@ -67,8 +63,8 @@ function ComponentsConnection() {
         </RadioGroup>
       
       <Stack direction="column" className="crud" >          
-      <Box open={open} onClose={handleClose}>
-        {open && <Crud />}
+      <Box open={showInboundTable} onClose={() => setShowInboundTable(false)}>
+        {showInboundTable && <Crud />}
       </Box>
 
       <Box out={out} onClose={handleOutClose}  >
@@ -89,7 +85,7 @@ export const InboundConnections = () => {
           <h1 className="text-Connection">Connections</h1>
         </Box>
       </Box>
-      <ComponentsConnection />
+      <ConnectionTable />
     </div>
   );
 };
