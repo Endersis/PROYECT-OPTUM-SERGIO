@@ -4,9 +4,18 @@ import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import "./FWrules.css";
 import { TextField } from "@mui/material";
+import { saveAs } from "file-saver";
+import { useFormContext } from "../contexts/FormContext";
 
-const PushConfig = () => {
+const FirewallRules = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [value, setValue] = useState("");
+  
+  const createFile = () => {
+      const blob = new Blob([value],{type: "text/plain;charset=utf-8"});
+      saveAs(blob,"mi-archivo.txt");
+  }
+
   return (
     <>
       <Button
@@ -38,7 +47,11 @@ const PushConfig = () => {
                 Please verify that the following information is correct.
               </Typography>
               <Box className="box-button">
-                <Button variant="contained" color="primary">
+                <Button 
+                  variant="contained" 
+                  color="primary"
+                  onClick={ createFile }
+                  >
                   EXPORT CONFIG
                 </Button>
               </Box>
@@ -49,7 +62,8 @@ const PushConfig = () => {
                 multiline
                 sx={{width: "435px", height:"100%"}}
                 rows={80}
-                defaultValue=""
+                value={ value }
+                onChange={ (e) =>setValue( e.target.value )}
                 variant="filled"
               />
             </Box>
@@ -60,4 +74,4 @@ const PushConfig = () => {
   );
 };
 
-export default PushConfig;
+export default FirewallRules;
