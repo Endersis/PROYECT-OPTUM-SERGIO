@@ -1,13 +1,13 @@
 import'./ComponentsConnection.css'
 import React from "react";
-import { InboundConnections, OutboundConnections } from "./ComponentsConnection";
+import ConnectionTable from './ComponentsConnection'
 import { Container } from '@mui/system';
 import { Box } from '@mui/material';
 function Connections() {
   return (
-    <>   <Container fixed className="Container-Principal" sx ={{py:12,px:12}}>
+    <>   <Container fixed className="Container-wrapper" sx ={{py:12,px:12}}>
         <Box className = "container-Inbound" sx={{mx:12}}>      
-        <InboundConnections/>
+        <ConnectionTable/>
         </Box>
         </Container>
         </>
