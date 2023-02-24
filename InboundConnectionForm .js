@@ -1,22 +1,62 @@
-import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField, Typography } from '@mui/material'
-import React from 'react'
+import {
+  Box,
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
+import React, { useState, forwardRef, useImperativeHandle } from "react";
 
-export default function InboundConnectionForm (props) {
-  const {handleCloseDialog, formDataDialog,setFormData,handleSaveDialog, open} = props;
+const InboundConnectionForm = forwardRef((props, ref) => {
+  const { handleClose, handleSaveDialog, open } = props;
+
+  const [connectionData, setConnectionData] = useState({
+    OptumDestinationIpPrivate: "",
+    OptumDestinationIpPublic: "",
+    PartnerSourceIpPublic: "",
+    PartnerSourceIpPrivate: "",
+    Protocol: "",
+    Ports: "",
+    Description: "",
+  });
+  useImperativeHandle(ref, () => ({
+    loadData: (connectionData) => {
+      console.log("connection data", connectionData);
+      setConnectionData({
+        ...connectionData,
+      });
+    },
+    resetData() {
+      setConnectionData({
+        OptumDestinationIpPrivate: "",
+        OptumDestinationIpPublic: "",
+        PartnerSourceIpPublic: "",
+        PartnerSourceIpPrivate: "",
+        Protocol: "",
+        Ports: "",
+        Description: "",
+      });
+    },
+  }));
 
   return (
     <div>
-        <Dialog handleClose={handleCloseDialog}  open={open} >
-        <DialogTitle className="Dialog-Content" px= {6}>
-          <Typography variant="h6" className="Tex-DialogTittle">
+      <Dialog handleClose={handleClose} open={open}>
+        <DialogTitle className="Dialog-Content" px={6}>
+          <Typography variant="h6" >
             New Inbound Connection
           </Typography>
         </DialogTitle>
-        <DialogContent  mt= {-4} >
+        <DialogContent mt={-4}>
           <Box className="BoxPop-Private">
             <Typography
               variant="h7"
-               pt= {4} pb= {1} 
+              pt={4}
+              pb={1}
               className="Private-ConnectionText"
             >
               {" "}
@@ -27,16 +67,15 @@ export default function InboundConnectionForm (props) {
               direction={{ xs: "column", sm: "row" }}
             >
               <TextField
-               
                 name="PartnerSourceIpPrivate"
                 label="Partner Source IPs"
                 multiline
                 rows={4}
                 variant="filled"
-                value={formDataDialog.PartnerSourceIpPrivate}
+                value={connectionData.PartnerSourceIpPrivate}
                 onChange={(e) =>
-                  setFormData({
-                    ...formDataDialog,
+                  setConnectionData({
+                    ...connectionData,
                     PartnerSourceIpPrivate: e.target.value,
                   })
                 }
@@ -48,10 +87,10 @@ export default function InboundConnectionForm (props) {
                 multiline
                 rows={4}
                 variant="filled"
-                value={formDataDialog.OptumDestinationIpPrivate}
+                value={connectionData.OptumDestinationIpPrivate}
                 onChange={(e) =>
-                  setFormData({
-                    ...formDataDialog,
+                  setConnectionData({
+                    ...connectionData,
                     OptumDestinationIpPrivate: e.target.value,
                   })
                 }
@@ -59,10 +98,11 @@ export default function InboundConnectionForm (props) {
             </Stack>
           </Box>
 
-          <Box className="BoxPop-Private" pt = {4} >
+          <Box className="BoxPop-Private" pt={4}>
             <Typography
               variant="h7"
-               pt= {4} pb= {1}  
+              pt={4}
+              pb={1}
               className="Public-ConnectionText"
             >
               {" "}
@@ -73,16 +113,15 @@ export default function InboundConnectionForm (props) {
               direction={{ xs: "column", sm: "row" }}
             >
               <TextField
-         
                 name="PartnerSourcePublic"
                 label="Partner Source IPs"
                 multiline
                 rows={4}
                 variant="filled"
-                value={formDataDialog.PartnerSourceIpPublic}
+                value={connectionData.PartnerSourceIpPublic}
                 onChange={(e) =>
-                  setFormData({
-                    ...formDataDialog,
+                  setConnectionData({
+                    ...connectionData,
                     PartnerSourceIpPublic: e.target.value,
                   })
                 }
@@ -94,10 +133,10 @@ export default function InboundConnectionForm (props) {
                 multiline
                 rows={4}
                 variant="filled"
-                value={formDataDialog.OptumDestinationIpPublic}
+                value={connectionData.OptumDestinationIpPublic}
                 onChange={(e) =>
-                  setFormData({
-                    ...formDataDialog,
+                  setConnectionData({
+                    ...connectionData,
                     OptumDestinationIpPublic: e.target.value,
                   })
                 }
@@ -111,16 +150,18 @@ export default function InboundConnectionForm (props) {
             sx={{ py: 4 }}
           >
             <TextField
-
               autoFocus
               margin="dense"
               name="Protocol"
               label="Protocol"
               fullWidth
               variant="standard"
-              value={formDataDialog.Protocol}
+              value={connectionData.Protocol}
               onChange={(e) =>
-                setFormData({ ...formDataDialog, Protocol: e.target.value })
+                setConnectionData({
+                  ...connectionData,
+                  Protocol: e.target.value,
+                })
               }
             />
 
@@ -131,9 +172,9 @@ export default function InboundConnectionForm (props) {
               label="Port"
               fullWidth
               variant="standard"
-              value={formDataDialog.Ports}
+              value={connectionData.Ports}
               onChange={(e) =>
-                setFormData({ ...formDataDialog, Ports: e.target.value })
+                setConnectionData({ ...connectionData, Ports: e.target.value })
               }
             />
           </Stack>
@@ -147,19 +188,22 @@ export default function InboundConnectionForm (props) {
               variant="filled"
               fullWidth
               type="text"
-              value={formDataDialog.Description}
+              value={connectionData.Description}
               onChange={(e) =>
-                setFormData({ ...formDataDialog, Description: e.target.value })
+                setConnectionData({
+                  ...connectionData,
+                  Description: e.target.value,
+                })
               }
             />
           </Box>
         </DialogContent>
-        <DialogActions >
-          <Button  onClick={handleCloseDialog}>Cancel</Button>
-          <Button onClick={handleSaveDialog}>OK</Button>
+        <DialogActions>
+          <Button onClick={handleClose}>Cancel</Button>
+          <Button onClick={() => handleSaveDialog(connectionData)}>OK</Button>
         </DialogActions>
       </Dialog>
-      
     </div>
-  )
-}
+  );
+});
+export default InboundConnectionForm;

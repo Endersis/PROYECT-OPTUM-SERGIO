@@ -1,6 +1,6 @@
-import'./ComponentsConnection.css'
+import'./connections.css'
 import React from "react";
-import ConnectionTable from './ComponentsConnection'
+import ConnectionTable from './ConnectionTable'
 import { Container } from '@mui/system';
 import { Box } from '@mui/material';
 function Connections() {
