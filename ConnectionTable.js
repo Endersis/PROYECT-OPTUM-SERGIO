@@ -32,22 +32,22 @@ function ConnectionTable() {
   return (
     <>
     
-    <Box sx={{ my: 0, ml: 0, mr: 0 }} className="Container-Connections">
-        <Box sx={{ mt: -5 }}>
+    <Box  my= {0} ml= {0} mr= {0}  className="container-connections">
+        <Box  mt= {-5}>
           <h1 className="text-Connection">Connections</h1>
         </Box>
       </Box>
 
       <Box my={4}>
-        <RadioGroup className="connection-check-group" sx={{ py: 0, px: 0 }}>
+        <RadioGroup className="connection-check-group"  py= {0} px= {0}>
           <FormGroup>
             <FormControlLabel
-              sx={{ py: 0, pl: 4, pr: 0 }}
-              className="CheckBox"
+               py= {0} pl= {4} pr= {0} 
+              className="checkBox"
               control={
                 <Checkbox
                   checked={showInboundTable}
-                  sx={{ py: 0, pr: 2 }}
+                   py= {0} pr= {2}
                   onChange={(e) => handleClickOpen(e)}
                   inputProps={{ "aria-label": "controlled" }}
                 />
@@ -57,18 +57,18 @@ function ConnectionTable() {
           </FormGroup>
           <FormGroup>
             <FormControlLabel
-              className="CheckBox2"
-              sx={{ py: 0, ml: -14, pr: 0 }}
+              className="checkBox2"
+               py= {0} ml= {-14} pr= {0}
               control={<Checkbox
                  onChange={(e) => handleOut(e)}
                   inputProps={{ "aria-label": "controlled" }}
-                 Checked sx={{ py: 0, pr: 2 }} />}
+                 Checked  py= {0} pr= {2}  />}
               label="Outbound Connection"
             />
           </FormGroup>
         </RadioGroup>
       
-      <Stack direction="column" className="crud" >          
+      <Stack direction="column" className="tables-container" >          
       <Box open={showInboundTable} onClose={() => setShowInboundTable(false)}>
         {showInboundTable && <InboundConnections />}
       </Box>

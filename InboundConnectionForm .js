@@ -15,30 +15,27 @@ const InboundConnectionForm = forwardRef((props, ref) => {
   const { handleClose, handleSaveDialog, open } = props;
 
   const [connectionData, setConnectionData] = useState({
-    OptumDestinationIpPrivate: "",
-    OptumDestinationIpPublic: "",
-    PartnerSourceIpPublic: "",
-    PartnerSourceIpPrivate: "",
-    Protocol: "",
-    Ports: "",
-    Description: "",
+    optumDestinationIpPrivate: "",
+    optumDestinationIpPublic: "",
+    partnerSourceIpPublic: "",
+    partnerSourceIpPrivate: "",
+    protocol: "",
+    ports: "",
+    description: "",
   });
   useImperativeHandle(ref, () => ({
-    loadData: (connectionData) => {
-      console.log("connection data", connectionData);
-      setConnectionData({
-        ...connectionData,
-      });
+    loadData (connectionData){
+      setConnectionData(connectionData);
     },
     resetData() {
       setConnectionData({
-        OptumDestinationIpPrivate: "",
-        OptumDestinationIpPublic: "",
-        PartnerSourceIpPublic: "",
-        PartnerSourceIpPrivate: "",
-        Protocol: "",
-        Ports: "",
-        Description: "",
+        optumDestinationIpPrivate: "",
+        optumDestinationIpPublic: "",
+        partnerSourceIpPublic: "",
+        partnerSourceIpPrivate: "",
+        protocol: "",
+        ports: "",
+        description: "",
       });
     },
   }));
@@ -46,70 +43,70 @@ const InboundConnectionForm = forwardRef((props, ref) => {
   return (
     <div>
       <Dialog handleClose={handleClose} open={open}>
-        <DialogTitle className="Dialog-Content" px={6}>
+        <DialogTitle className="dialog-content" px={6}>
           <Typography variant="h6" >
             New Inbound Connection
           </Typography>
         </DialogTitle>
         <DialogContent mt={-4}>
-          <Box className="BoxPop-Private">
+          <Box className="boxPop-private">
             <Typography
               variant="h7"
               pt={4}
               pb={1}
-              className="Private-ConnectionText"
+              className="private-connectionText"
             >
               {" "}
               Private connection
             </Typography>
             <Stack
-              className="stack-Protocol"
+              className="stack-protocol"
               direction={{ xs: "column", sm: "row" }}
             >
               <TextField
-                name="PartnerSourceIpPrivate"
+                name="partnerSourceIpPrivate"
                 label="Partner Source IPs"
                 multiline
                 rows={4}
                 variant="filled"
-                value={connectionData.PartnerSourceIpPrivate}
+                value={connectionData.partnerSourceIpPrivate}
                 onChange={(e) =>
                   setConnectionData({
                     ...connectionData,
-                    PartnerSourceIpPrivate: e.target.value,
+                    partnerSourceIpPrivate: e.target.value,
                   })
                 }
               />
 
               <TextField
-                name="OptumDestinationIpPrivate"
+                name="optumDestinationIpPrivate"
                 label="Optum Source IPs"
                 multiline
                 rows={4}
                 variant="filled"
-                value={connectionData.OptumDestinationIpPrivate}
+                value={connectionData.optumDestinationIpPrivate}
                 onChange={(e) =>
                   setConnectionData({
                     ...connectionData,
-                    OptumDestinationIpPrivate: e.target.value,
+                    optumDestinationIpPrivate: e.target.value,
                   })
                 }
               />
             </Stack>
           </Box>
 
-          <Box className="BoxPop-Private" pt={4}>
+          <Box  pt={4}>
             <Typography
               variant="h7"
               pt={4}
               pb={1}
-              className="Public-ConnectionText"
+             
             >
               {" "}
               Public connection
             </Typography>
             <Stack
-              className="stack-Protocol"
+    
               direction={{ xs: "column", sm: "row" }}
             >
               <TextField
@@ -118,11 +115,11 @@ const InboundConnectionForm = forwardRef((props, ref) => {
                 multiline
                 rows={4}
                 variant="filled"
-                value={connectionData.PartnerSourceIpPublic}
+                value={connectionData.partnerSourceIpPublic}
                 onChange={(e) =>
                   setConnectionData({
                     ...connectionData,
-                    PartnerSourceIpPublic: e.target.value,
+                    partnerSourceIpPublic: e.target.value,
                   })
                 }
               />
@@ -133,11 +130,11 @@ const InboundConnectionForm = forwardRef((props, ref) => {
                 multiline
                 rows={4}
                 variant="filled"
-                value={connectionData.OptumDestinationIpPublic}
+                value={connectionData.optumDestinationIpPublic}
                 onChange={(e) =>
                   setConnectionData({
                     ...connectionData,
-                    OptumDestinationIpPublic: e.target.value,
+                    optumDestinationIpPublic: e.target.value,
                   })
                 }
               />
@@ -145,22 +142,22 @@ const InboundConnectionForm = forwardRef((props, ref) => {
           </Box>
 
           <Stack
-            className="stack-Protocol"
+       
             direction={{ xs: "column", sm: "row" }}
-            sx={{ py: 4 }}
+             py= {4}
           >
             <TextField
               autoFocus
               margin="dense"
-              name="Protocol"
-              label="Protocol"
+              name="protocol"
+              label="protocol"
               fullWidth
               variant="standard"
-              value={connectionData.Protocol}
+              value={connectionData.protocol}
               onChange={(e) =>
                 setConnectionData({
                   ...connectionData,
-                  Protocol: e.target.value,
+                  protocol: e.target.value,
                 })
               }
             />
@@ -172,27 +169,27 @@ const InboundConnectionForm = forwardRef((props, ref) => {
               label="Port"
               fullWidth
               variant="standard"
-              value={connectionData.Ports}
+              value={connectionData.ports}
               onChange={(e) =>
-                setConnectionData({ ...connectionData, Ports: e.target.value })
+                setConnectionData({ ...connectionData, ports: e.target.value })
               }
             />
           </Stack>
 
           <Box pt={4}>
             <TextField
-              name="Description"
-              label="Description"
+              name="description"
+              label="description"
               multiline
               rows={4}
               variant="filled"
               fullWidth
               type="text"
-              value={connectionData.Description}
+              value={connectionData.description}
               onChange={(e) =>
                 setConnectionData({
                   ...connectionData,
-                  Description: e.target.value,
+                  description: e.target.value,
                 })
               }
             />

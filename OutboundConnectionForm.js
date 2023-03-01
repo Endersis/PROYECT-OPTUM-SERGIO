@@ -4,32 +4,30 @@ import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, 
   const {handleClose, handleSaveDialog, open} = props;
 
   const [connectionData, setConnectionData] = useState({
-    OptumDestinationIpPrivate: "",
-    OptumDestinationIpPublic: "",
-    PartnerSourceIpPublic: "",
-    PartnerSourceIpPrivate: "",
-    Protocol: "",
-    Ports: "",
-    Description: "",
+    optumDestinationIpPrivate: "",
+    optumDestinationIpPublic: "",
+    partnerSourceIpPublic: "",
+    partnerSourceIpPrivate: "",
+    protocol: "",
+    ports: "",
+    description: "",
   });
  useImperativeHandle(ref,()=>({
-  loadData: (connectionData) =>{
-    console.log("connection data",connectionData)
-    setConnectionData({
-      ...connectionData
-    });
+  loadData(connectionData) {
+
+    setConnectionData(connectionData);
 
 
   },
   resetData(){
     setConnectionData({
-      OptumDestinationIpPrivate: "",
-      OptumDestinationIpPublic: "",
-      PartnerSourceIpPublic: "",
-      PartnerSourceIpPrivate: "",
-      Protocol: "",
-      Ports: "",
-      Description: "",
+      optumDestinationIpPrivate: "",
+      optumDestinationIpPublic: "",
+      partnerSourceIpPublic: "",
+      partnerSourceIpPrivate: "",
+      protocol: "",
+      ports: "",
+      description: "",
     });
   }
 
@@ -38,69 +36,69 @@ import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, 
 return (
   <div>
      <Dialog open={open} onClose={handleClose}>
-      <DialogTitle className="Dialog-Content" px= {6}>
-        <Typography variant="h6" className="Tex-DialogTittle">
+      <DialogTitle  px= {6}>
+        <Typography variant="h6" >
           New Outbound Connection
         </Typography>
       </DialogTitle>
       <DialogContent  mt= {-4} >
-        <Box className="BoxPop-Private">
+        <Box >
           <Typography
             variant="h7"
              pt= {4} pb= {1} 
-            className="Private-ConnectionText"
+           
           >
             {" "}
             Private connection
           </Typography>
           <Stack
-            className="stack-Protocol"
+            
             direction={{ xs: "column", sm: "row" }}
           >
             <TextField
              
-              name="PartnerSourceIpPrivate"
+              name="partnerSourceIpPrivate"
               label="Partner Source IPs"
               multiline
               rows={4}
               variant="filled"
-              value={connectionData.PartnerSourceIpPrivate}
+              value={connectionData.partnerSourceIpPrivate}
               onChange={(e) =>
                 setConnectionData({
                   ...connectionData,
-                  PartnerSourceIpPrivate: e.target.value,
+                  partnerSourceIpPrivate: e.target.value,
                 })
               }
             />
 
             <TextField
-              name="OptumDestinationIpPrivate"
+              name="optumDestinationIpPrivate"
               label="Optum Source IPs"
               multiline
               rows={4}
               variant="filled"
-              value={connectionData.OptumDestinationIpPrivate}
+              value={connectionData.optumDestinationIpPrivate}
               onChange={(e) =>
                 setConnectionData({
                   ...connectionData,
-                  OptumDestinationIpPrivate: e.target.value,
+                  optumDestinationIpPrivate: e.target.value,
                 })
               }
             />
           </Stack>
         </Box>
 
-        <Box className="BoxPop-Private" pt = {4} >
+        <Box  pt = {4} >
           <Typography
             variant="h7"
              pt= {4} pb= {1}  
-            className="Public-ConnectionText"
+           
           >
             {" "}
             Public connection
           </Typography>
           <Stack
-            className="stack-Protocol"
+           
             direction={{ xs: "column", sm: "row" }}
           >
             <TextField
@@ -110,11 +108,11 @@ return (
               multiline
               rows={4}
               variant="filled"
-              value={connectionData.PartnerSourceIpPublic}
+              value={connectionData.partnerSourceIpPublic}
               onChange={(e) =>
                 setConnectionData({
                   ...connectionData,
-                  PartnerSourceIpPublic: e.target.value,
+                  partnerSourceIpPublic: e.target.value,
                 })
               }
             />
@@ -125,11 +123,11 @@ return (
               multiline
               rows={4}
               variant="filled"
-              value={connectionData.OptumDestinationIpPublic}
+              value={connectionData.optumDestinationIpPublic}
               onChange={(e) =>
                 setConnectionData({
                   ...connectionData,
-                  OptumDestinationIpPublic: e.target.value,
+                  optumDestinationIpPublic: e.target.value,
                 })
               }
             />
@@ -137,21 +135,21 @@ return (
         </Box>
 
         <Stack
-          className="stack-Protocol"
+         
           direction={{ xs: "column", sm: "row" }}
-          sx={{ py: 4 }}
+           py= {4} 
         >
           <TextField
 
             autoFocus
             margin="dense"
-            name="Protocol"
-            label="Protocol"
+            name="protocol"
+            label="protocol"
             fullWidth
             variant="standard"
-            value={connectionData.Protocol}
+            value={connectionData.protocol}
             onChange={(e) =>
-              setConnectionData({ ...connectionData, Protocol: e.target.value })
+              setConnectionData({ ...connectionData, protocol: e.target.value })
             }
           />
 
@@ -162,25 +160,25 @@ return (
             label="Port"
             fullWidth
             variant="standard"
-            value={connectionData.Ports}
+            value={connectionData.ports}
             onChange={(e) =>
-              setConnectionData({ ...connectionData, Ports: e.target.value })
+              setConnectionData({ ...connectionData, ports: e.target.value })
             }
           />
         </Stack>
 
         <Box pt={4}>
           <TextField
-            name="Description"
-            label="Description"
+            name="description"
+            label="description"
             multiline
             rows={4}
             variant="filled"
             fullWidth
             type="text"
-            value={connectionData.Description}
+            value={connectionData.description}
             onChange={(e) =>
-              setConnectionData({ ...connectionData, Description: e.target.value })
+              setConnectionData({ ...connectionData, description: e.target.value })
             }
           />
         </Box>

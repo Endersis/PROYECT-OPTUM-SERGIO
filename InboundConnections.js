@@ -63,7 +63,7 @@ function InboundConnections() {
     setOpen(false);
   };
 
-  const HandleAdd = () => {
+  const handleAdd = () => {
     inboundConnectionFormRef.current.resetData();
     setOpen(true);
 
@@ -72,7 +72,6 @@ function InboundConnections() {
 
   const handleEdit = (id) => {
     const index = connections.findIndex((connection) => connection.id === id);
-    console.log(connections[index], index, id, connections);
     inboundConnectionFormRef.current.loadData(connections[index]);
     setOpen(true);
   };
@@ -91,11 +90,11 @@ function InboundConnections() {
   return (
     <div>
       <Box>
-        <Box className="Barra-Ind" pr={10}>
+        <Box className="barra-ind" pr={10}>
           <Typography className="h1-outbound">INBOUND CONNECTIONS</Typography>
-          <Box className="addButton">
+          <Box className="add-button">
             <Fab
-              onClick={HandleAdd}
+              onClick={handleAdd}
               size="small"
               color="primary"
               aria-label="add"
@@ -112,47 +111,47 @@ function InboundConnections() {
           handleSaveDialog={handleSave}
         />
 
-        <TableRow className="Box-Table" direction={{ xs: "column", sm: "row" }}>
-          <TableCell className="Text-Table" pt={4} pb={6} pl={4} pr={4}>
-            <h1 className="Typography">Partner source IP (Public)</h1>
+        <TableRow className="box-Table" direction={{ xs: "column", sm: "row" }}>
+          <TableCell className="text-Table" pt={4} pb={6} pl={4} pr={4}>
+            <h1 className="typography">Partner source IP (Public)</h1>
           </TableCell>
 
-          <TableCell className="Text-Table" pt={4} pb={6} pl={4} pr={4}>
-            <h1 className="Typography">Partner Source IP (Private)</h1>
+          <TableCell className="text-Table" pt={4} pb={6} pl={4} pr={4}>
+            <h1 className="typography">Partner Source IP (Private)</h1>
           </TableCell>
 
-          <TableCell className="Text-Table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="h7" component="h7" className="Typography2">
+          <TableCell className="text-Table" pt={4} pb={6} pl={4} pr={4}>
+            <Typography variant="h7" component="h7" className="typography2">
               Optum Destination IP (Public)
             </Typography>
           </TableCell>
 
-          <TableCell className="Text-Table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="h7" component="h7" className="Typography2">
+          <TableCell className="text-Table" pt={4} pb={6} pl={4} pr={4}>
+            <Typography variant="h7" component="h7" className="typography2">
               Optum Destination IP (Private)
             </Typography>
           </TableCell>
 
-          <TableCell className="Text-Table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="h7" component="h7" className="Typography3">
+          <TableCell className="text-Table" pt={4} pb={6} pl={4} pr={4}>
+            <Typography variant="h7" component="h7" className="typography3">
               Protocol
             </Typography>
           </TableCell>
 
-          <TableCell className="Text-Table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="h7" component="h7" className="Typography3">
+          <TableCell className="text-Table" pt={4} pb={6} pl={4} pr={4}>
+            <Typography variant="h7" component="h7" className="typography3">
               Ports
             </Typography>
           </TableCell>
 
-          <TableCell className="Text-Table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="h7" component="h7" className="Typography3">
+          <TableCell className="text-Table" pt={4} pb={6} pl={4} pr={4}>
+            <Typography variant="h7" component="h7" className="typography3">
               Descriptions
             </Typography>
           </TableCell>
 
-          <TableCell className="Text-Table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="h7" component="h7" className="Typography3">
+          <TableCell className="text-Table" pt={4} pb={6} pl={4} pr={4}>
+            <Typography variant="h7" component="h7" className="typography3">
               Actions
             </Typography>
           </TableCell>
@@ -160,15 +159,15 @@ function InboundConnections() {
 
         <TableBody>
           {connections.map((connection) => (
-            <TableRow className="Table-Row" key={connection.id}>
-              <TableCell>{connection.OptumDestinationIpPrivate}</TableCell>
-              <TableCell>{connection.OptumDestinationIpPublic}</TableCell>
-              <TableCell>{connection.PartnerSourceIpPublic}</TableCell>
-              <TableCell>{connection.PartnerSourceIpPrivate}</TableCell>
-              <TableCell>{connection.Protocol}</TableCell>
-              <TableCell>{connection.Ports}</TableCell>
-              <TableCell>{connection.Description}</TableCell>
-              <TableCell className="Actions-Crud">
+            <TableRow className="table-row" key={connection.id}>
+              <TableCell>{connection.optumDestinationIpPrivate}</TableCell>
+              <TableCell>{connection.optumDestinationIpPublic}</TableCell>
+              <TableCell>{connection.partnerSourceIpPublic}</TableCell>
+              <TableCell>{connection.partnerSourceIpPrivate}</TableCell>
+              <TableCell>{connection.protocol}</TableCell>
+              <TableCell>{connection.ports}</TableCell>
+              <TableCell>{connection.description}</TableCell>
+              <TableCell className="actions-crud">
                 <Fab
                   size="small"
                   p={4}
@@ -194,8 +193,8 @@ function InboundConnections() {
         </TableBody>
         <Box connection={openOut} onClose={handleConnection}>
           {openOut && (
-            <Table className="TableNo">
-              <Box className="BoxNo-Connection" py={4} px={4}>
+            <Table className="table-no">
+              <Box className="box-no-connection" py={4} px={4}>
                 <Typography
                   variant="h7"
                   component="h7"
@@ -208,7 +207,7 @@ function InboundConnections() {
           )}
         </Box>
 
-        <Table className="Box-Pagination" ml={-6} mb={60}>
+        <Table className="box-pagination" ml={-6} mb={60}>
           <TablePagination
             component="div"
             count={13}
@@ -220,11 +219,11 @@ function InboundConnections() {
         </Table>
 
         <Dialog open={openDialog} onClose={handleCloseOpenDialog}>
-          <DialogTitle className="Dialog-Remove" px={6} py={2} mb={-5}>
+          <DialogTitle className="dialog-remove" px={6} py={2} mb={-5}>
             Remove Connections
           </DialogTitle>
-          <DialogContent className="Dialog-Remove-Content" mb={-8}>
-            <Typography className="Cancel-Connection">
+          <DialogContent className="dialog-remove-content" mb={-8}>
+            <Typography className="cancel-connection">
               Are you sure to remove this connection?
             </Typography>
           </DialogContent>
