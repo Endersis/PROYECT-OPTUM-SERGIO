@@ -1,0 +1,571 @@
+.container-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 48px;
+  gap: 10px;
+
+  width: 1152px;
+  height: 1226px;
+
+  /* Light/Background/Paper
+    
+    Reflects the background.paper variable from the theme object
+    */
+  
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 3;
+  flex-grow: 0;
+}
+.text-Connection {
+  width: 136px;
+  height: 32px;
+
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 133.4%;
+  /* identical to box height, or 32px */
+
+  display: flex;
+  align-items: center;
+
+  color: #002677;
+}
+.container-connections {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+
+  width: 1056px;
+  height: 56px;
+  
+}
+.connection-check-group {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+
+  gap: 16px;
+
+  width: 452px;
+  height: 42px;
+ 
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+.container-inbound {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  width: 1056px;
+  height: 1130px;
+
+  flex: none;
+  order: 0;
+  align-self: stretch;
+  flex-grow: 0;
+
+ 
+}
+.check-box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  width: 188px;
+  height: 42px;
+}
+.check-boxM {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 9px;
+  gap: 10px;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 21px;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+.check-box2 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  width: 200px;
+  height: 42px;
+}
+.containerInboundConnection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 12px;
+
+  width: 1056px;
+  height: 492px;
+ 
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 2;
+  align-self: stretch;
+  flex-grow: 0;
+}
+.barra-ind {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 878px;
+
+  
+ 
+}
+.h1-Inbound {
+  width: 186px;
+  height: 28px;
+
+  /* Typography/Subtitle 1 */
+
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 175%;
+  /* identical to box height, or 28px */
+
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.15px;
+
+  /* Light/Secondary/Main */
+
+  color: #002677;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+.h1-outbound{
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 175%;
+  /* identical to box height, or 28px */
+  
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.15px;
+  
+  /* Light/Secondary/Main */
+  
+  color: #002677;
+  width: 201px;
+  height: 28px;
+  
+
+}
+
+.add-button {
+  /* Auto layout */
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  gap: 10px;
+
+  width: 40px;
+  height: 40px;
+
+  /* Light/Primary/Main
+
+Reflects the Primary/Main variable from the theme object
+*/
+  background: #ff612b;
+  /* Elevation/6 */
+
+  box-shadow: 0px 3px 5px -1px rgba(0, 0, 0, 0.2),
+    0px 6px 10px rgba(0, 0, 0, 0.14), 0px 1px 18px rgba(0, 0, 0, 0.12);
+  border-radius: 64px;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+.table {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0px;
+
+  width: 1008px;
+  height: 104px;
+
+  background: rgba(255, 255, 255, 0.002);
+  box-shadow: inset 0px -1px 0px rgba(0, 0, 0, 0.12);
+
+  flex: none;
+  order: 0;
+  align-self: stretch;
+  flex-grow: 0;
+}
+.box-Table {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0px;
+
+  width: 1008px;
+  height: 104px;
+
+  background: rgba(255, 255, 255, 0.002);
+  box-shadow: inset 0px -1px 0px rgba(0, 0, 0, 0.12);
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+.text-Table {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  
+  width: 122.29px;
+  height: 104px;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 1;
+}
+.typography {
+  width: 62px;
+  height: 72px;
+
+  /* Components/Table Header */
+
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 24px;
+  /* or 171% */
+
+  letter-spacing: 0.17px;
+
+  /* Light/Text/Primary */
+
+  color: rgba(0, 0, 0, 0.87);
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+.typography2 {
+  width: 90px;
+  height: 72px;
+
+  /* Components/Table Header */
+
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 24px;
+  /* or 171% */
+
+  letter-spacing: 0.17px;
+
+  /* Light/Text/Primary */
+
+  color: rgba(0, 0, 0, 0.87);
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+.typography3 {
+  width: 55px;
+  height: 24px;
+
+  /* Components/Table Header */
+
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 24px;
+  /* identical to box height, or 171% */
+
+  letter-spacing: 0.17px;
+
+  /* Light/Text/Primary */
+
+  color: rgba(0, 0, 0, 0.87);
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+.box-no-connection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0px;
+    
+    width: 1064px;
+    height: 20px;
+    
+    
+    /* Inside auto layout */
+    
+    flex: none;
+    order: 0;
+    flex-grow: 1;
+}
+.no-connection{
+    
+width: 1064px;
+height: 20px;
+
+/* Typography/Body 2 */
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 143%;
+/* identical to box height, or 20px */
+
+text-align: center;
+letter-spacing: 0.17px;
+
+/* Light/Text/Primary */
+
+color: rgba(0, 0, 0, 0.87);
+
+
+/* Inside auto layout */
+
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+}
+.table-no{
+    display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+
+width: 1096px;
+height: 52px;
+
+
+/* Inside auto layout */
+
+flex: none;
+order: 0;
+flex-grow: 1;
+}
+.box-pagination{
+ display: flex;
+flex-direction: row;
+justify-content: flex-end;
+align-items: center;
+
+width: 1096px;
+height: 48px;
+
+
+/* Inside auto layout */
+
+flex: none;
+order: 2;
+align-self: stretch;
+flex-grow: 0;
+}
+
+
+.public-connectionText{
+    width: 114px;
+    height: 22px;
+    
+    /* Typography/Subtitle 2 */
+    
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 157%;
+    /* identical to box height, or 22px */
+    
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.1px;
+    
+    color: #000000;
+    
+    
+    /* Inside auto layout */
+    
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+}
+.private-connectionText{
+  
+
+/* Typography/Subtitle 2 */
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 500;
+font-size: 14px;
+line-height: 157%;
+/* identical to box height, or 22px */
+
+display: flex;
+align-items: center;
+letter-spacing: 0.1px;
+
+color: #000000;
+
+
+/* Inside auto layout */
+
+flex: none;
+order: 0;
+flex-grow: 0;
+}
+.multilineText{
+
+    display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+
+width: 417px;
+height: 128px;
+
+
+/* Inside auto layout */
+
+flex: none;
+order: 3;
+align-self: stretch;
+flex-grow: 0;
+}
+
+
+
+
+.table-row{
+  display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 0px;
+
+width: 1008px;
+height: 72px;
+
+background: rgba(255, 255, 255, 0.002);
+box-shadow: inset 0px -1px 0px rgba(0, 0, 0, 0.12);
+}
+
+.dialog-remove{
+  display: flex;
+flex-direction: column;
+align-items: flex-start;
+
+
+width: 444px;
+height: 64px;
+
+}
+.dialog-remove-content{
+  display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 8px 24px;
+
+width: 444px;
+height: 40px;
+}
+
+.cancel-connection{
+  
+
+/* Typography/Body 1 */
+
+font-family: 'Roboto';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 150%;
+/* identical to box height, or 24px */
+
+letter-spacing: 0.15px;
+
+/* Light/Text/Primary */
+
+color: rgba(0, 0, 0, 0.87);
+}
+.actions-crud{
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 16px;
+
+width: 152px;
+height: 72px;
+
+}
+
+.tables-container{
+ display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px 24px;
+gap: 12px;
+
+width: 1056px;
+height: 420px;
+}

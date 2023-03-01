@@ -1,0 +1,87 @@
+import React, { useState } from "react";
+import {
+  Box,
+  Checkbox,
+  FormControlLabel,
+  FormGroup,
+  RadioGroup,
+  Stack,
+
+
+} from "@mui/material";
+import "./connections.css";
+import InboundConnections from "./InboundConnections";
+import OutboundConnections  from "./OutboundConnections";
+
+function ConnectionTable() {
+  const [showInboundTable, setShowInboundTable] = useState(false);
+  const [showOutboundTable, setShowOutboundTable] = useState(false);
+
+  const handleClickOpen = (e) => {
+    
+    setShowInboundTable(e.target.checked);
+    
+  };
+
+  const handleOut = (e) => {
+    setShowOutboundTable(e.target.checked);
+  };
+
+
+
+  return (
+    <>
+    
+    <Box  my= {0} ml= {0} mr= {0}  className="container-connections">
+        <Box  mt= {-5}>
+          <h1 className="text-Connection">Connections</h1>
+        </Box>
+      </Box>
+
+      <Box my={4}>
+        <RadioGroup className="connection-check-group"  py= {0} px= {0}>
+          <FormGroup>
+            <FormControlLabel
+               py= {0} pl= {4} pr= {0} 
+              className="checkBox"
+              control={
+                <Checkbox
+                  checked={showInboundTable}
+                   py= {0} pr= {2}
+                  onChange={(e) => handleClickOpen(e)}
+                  inputProps={{ "aria-label": "controlled" }}
+                />
+              }
+              label="Inbound Connection"
+            />
+          </FormGroup>
+          <FormGroup>
+            <FormControlLabel
+              className="checkBox2"
+               py= {0} ml= {-14} pr= {0}
+              control={<Checkbox
+                 onChange={(e) => handleOut(e)}
+                  inputProps={{ "aria-label": "controlled" }}
+                 Checked  py= {0} pr= {2}  />}
+              label="Outbound Connection"
+            />
+          </FormGroup>
+        </RadioGroup>
+      
+      <Stack direction="column" className="tables-container" >          
+      <Box open={showInboundTable} onClose={() => setShowInboundTable(false)}>
+        {showInboundTable && <InboundConnections />}
+      </Box>
+
+      <Box out={showOutboundTable} onClose={() => setShowOutboundTable(false) }  >
+        {showOutboundTable && <OutboundConnections />}
+      </Box>
+      </Stack>
+      </Box>
+    </>
+  );
+}
+
+
+   
+export default ConnectionTable
