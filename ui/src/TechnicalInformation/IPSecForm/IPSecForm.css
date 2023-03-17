@@ -1,0 +1,79 @@
+.ikeIp-div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 10px;
+}
+
+.title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.upper {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 160%;
+    /* identical to box height, or 32px */
+
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.15px;
+
+    color: #002677;
+}
+
+.box-hr {
+    box-sizing: border-box;
+    width: 504px;
+    height: 8px;
+    background: #FF612B;
+    border-radius: 5px;
+}
+
+.control-box {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 24px;
+}
+
+.psk-box {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    padding: 0px;
+    gap: 24px;
+    width: 100%;
+
+}
+
+.bytes-box {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px;
+    gap: 52px;
+    width: 100%;
+
+}
+
+.typo-sub1 {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 175%;
+    /* identical to box height, or 28px */
+
+    letter-spacing: 0.15px;
+
+    color: #000000;
+}
