@@ -1,4 +1,12 @@
 .container{
     border: 1px solid #9E9E9E;
     width: 1152px;
+    background-color: white;
+    min-height: 100vh;
+}
+
+.tabs-wrapper {
+    padding: 0 24px;
+    width: 100%;
+    text-align: center;
 }
