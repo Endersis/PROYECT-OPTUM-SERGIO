@@ -13,7 +13,7 @@ function ButtonPython() {
       )
     }, [] )
   
-    console.log(data)
+
   
    return (
     <div>

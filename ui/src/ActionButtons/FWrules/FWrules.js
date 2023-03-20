@@ -34,23 +34,23 @@ const FirewallRules = () => {
       let arrayValue=[];
       let auxArray = new Array();
       let value="";
-        for (var i=0; i<connections.length; i++)
+        for (let i=0; i<connections.length; i++)
         {
           arrayValue.push(connections[i].trim().split('\n'));
         }
-        for ( i=0; i<arrayValue.length; i++)
+        for ( let i=0; i<arrayValue.length; i++)
         {
-          for (var n=0; n<arrayValue[i].length; n++)
+          for (let n=0; n<arrayValue[i].length; n++)
           {
             auxArray.push(arrayValue[i][n]);
           }
         }
         let setSinRepetidos = new Set(auxArray);
         let arrayWO = Array.from(setSinRepetidos);
-        for(i=0;i<arrayWO.length;i++){
+        for(let i=0;i<arrayWO.length;i++){
           value = value +arrayWO[i].trim()+"\n";
         }
-        console.log(value);
+        
         return value;
   }
 
@@ -59,23 +59,23 @@ const FirewallRules = () => {
     let arrayValue=[];
     let auxArray = new Array();
     let value="";
-      for (var i=0; i<connections.length; i++)
+      for (let i=0; i<connections.length; i++)
       {
         arrayValue.push(connections[i].trim().split('\n'));
       }
-      for ( i=0; i<arrayValue.length; i++)
+      for (let i=0; i<arrayValue.length; i++)
       {
-        for (var n=0; n<arrayValue[i].length; n++)
+        for (let n=0; n<arrayValue[i].length; n++)
         {
           auxArray.push(arrayValue[i][n]);
         }
       }
-      let setSinRepetidos = new Set(auxArray);
-      let arrayWO = Array.from(setSinRepetidos);
-      for(i=0;i<arrayWO.length;i++){
+      let setRepeated = new Set(auxArray);
+      let arrayWO = Array.from(setRepeated);
+      for(let i=0;i<arrayWO.length;i++){
         value = value+SUID+"_"+arrayWO[i].trim()+"\n"
       }
-      console.log(value);
+     
       return value;
 }
 
