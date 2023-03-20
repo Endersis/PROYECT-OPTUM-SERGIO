@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   Box,
   Checkbox,
@@ -15,7 +15,7 @@ import { useFormContext } from "../contexts/FormContext";
 function ConnectionTable() {
   const { showInboundTable, setShowInboundTable } = useFormContext();
   const { showOutboundTable, setShowOutboundTable } = useFormContext();
-  
+
   const handleClickOpen = (e) => {
     setShowInboundTable(e.target.checked);
   };
@@ -55,7 +55,6 @@ function ConnectionTable() {
                   <Checkbox
                     onChange={(e) => handleOut(e)}
                     inputProps={{ "aria-label": "controlled" }}
-                    Checked
                     sx={{ py: 0, pr: 2 }}
                   />
                 }
@@ -72,7 +71,6 @@ function ConnectionTable() {
           </Box>
 
           <Box
-            out={showOutboundTable}
             onClose={() => setShowOutboundTable(false)}
           >
             {showOutboundTable && <OutboundConnections />}
