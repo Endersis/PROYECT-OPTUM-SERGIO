@@ -11,6 +11,7 @@ import { Container, Tab, Tabs } from '@mui/material';
 import { useState } from 'react';
 import TabPanel, { a11yTabProps } from './utilities/TabPanel';
 import SendCommands from './SendCommands/SendCommands';
+import SwipeableViews from 'react-swipeable-views';
 
 const App = () => {
   const [value, setValue] = useState(0);
@@ -31,17 +32,23 @@ const App = () => {
                 <Tab label="Peer IP" {...a11yTabProps(2)} />
               </Tabs>
             </Box>
-            <TabPanel value={value} index={0}>
-              <GeneralInformation />
-              <TechnicalInformation />
-              <Connections />
-            </TabPanel>
-            <TabPanel value={value} index={1}>
-              <SendCommands />
-            </TabPanel>
-            <TabPanel value={value} index={2}>
-              <span>Look for IP</span>
-            </TabPanel>
+            <SwipeableViews
+                axis={theme.direction === 'rtl' ? 'x-reverse' : 'x'}
+                index={value}
+                onChangeIndex={index => setValue(index)}
+            >
+              <TabPanel value={value} index={0} dir={theme.direction}>
+                <GeneralInformation />
+                <TechnicalInformation />
+                <Connections />
+              </TabPanel>
+              <TabPanel value={value} index={1} dir={theme.direction}>
+                <SendCommands />
+              </TabPanel>
+              <TabPanel value={value} index={2} dir={theme.direction}>
+                <span>Look for IP</span>
+              </TabPanel>
+            </SwipeableViews>
           </Box>
         </Container>
       </FormProvider>
