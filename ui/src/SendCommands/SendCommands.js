@@ -103,7 +103,7 @@ const SendCommands = () => {
 				<Box display="flex" justifyContent="space-between" alignItems="center">
 					<Typography variant="h5" fontWeight="bold" color="secondary">Send commands to multiple devices</Typography>
 					<Box display="flex" gap={5}>
-						<Button disabled={!(operationComplete && operationStatus === 'success')}
+						<Button disabled={!(!loading && operationComplete && operationStatus === 'success')}
 						        download="output.txt"
 						        href={`data:text/plain;charset=utf-8,${encodeURIComponent(output)}`}
 						        component="a"
