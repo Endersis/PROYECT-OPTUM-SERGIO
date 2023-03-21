@@ -5,6 +5,8 @@ import { useFormik } from 'formik';
 import { useEffect, useRef, useState } from 'react';
 import { Delete } from '@mui/icons-material';
 import { lightGreen } from '@mui/material/colors';
+import axios from 'axios';
+import env from 'react-dotenv';
 
 const styles = {
 	outputContainer: {
@@ -51,21 +53,23 @@ const SendCommands = () => {
 		},
 		validationSchema,
 		onSubmit(values) {
-			console.log('form values: ', values);
 			setLoading(true);
 			setMessage(MESSAGES.SENDING);
-			setTimeout(() =>{
-				setLoading(false);
-				setOperationComplete(true);
-				if (1) {
+			axios.post(`${env.SERVER_URL}/sendCommand`, values).then((response) => {
+				if (response?.status) {
 					setMessage(MESSAGES.SUCCESS);
 					setOperationStatus('success');
 					setOutput('Some testing output');
-				} else {
-					setMessage(`${MESSAGES.ERROR} Error: ${'There is no connection with device 1'}`);
-					setOperationStatus('error');
 				}
-			}, 5000);
+			}).catch((error) => {
+				console.error(error);
+				setMessage(`${MESSAGES.ERROR} Error: ${error.message}`);
+				setOperationStatus('error');
+				setOutput('');
+			}).finally(() => {
+				setLoading(false);
+				setOperationComplete(true);
+			});
 		}
 	});
 
