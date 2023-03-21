@@ -35,14 +35,17 @@ const GeneralInformation = () => {
       setFirewall("Pan-mn013-ecc");
       setOptumPrimary("168.183.136.9");
     }
+      // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataCenter]);
 
   useEffect(() => {
     setSUID(thirdParty.trim().replace(/ /g,"_").toLowerCase());
+      // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [thirdParty]);
 
   useEffect(() => {
-    setScopeOfService("ECC")
+    setScopeOfService("ECC");
+      // eslint-disable-next-line react-hooks/exhaustive-deps
   },[])
   return (
     <Box className="form-container" sx={{ py: 12, px: 6 }}>
