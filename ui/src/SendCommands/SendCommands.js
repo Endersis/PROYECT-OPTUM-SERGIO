@@ -104,6 +104,9 @@ const SendCommands = () => {
 					<Typography variant="h5" fontWeight="bold" color="secondary">Send commands to multiple devices</Typography>
 					<Box display="flex" gap={5}>
 						<Button disabled={!(operationComplete && operationStatus === 'success')}
+						        download="output.txt"
+						        href={`data:text/plain;charset=utf-8,${encodeURIComponent(output)}`}
+						        component="a"
 						        variant="text"
 						        size="large"
 						        color="secondary">Exports results as TXT</Button>
