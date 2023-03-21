@@ -24,7 +24,7 @@ const saLifetime = ["3600 sec", "86400 sec", "28800 sec"];
 const IPSecForm = () => {
   const [bytes, setBytes] = useState("");
   const { psk,setPsk } = useFormContext();
-  const { encryptionIPSec ,setEncryptionIPSec } = useFormContext();
+  const { setEncryptionIPSec } = useFormContext();
   const { setPfsIPSec } = useFormContext();
   const { setHashrfIPSec } = useFormContext();
   const { setSalifetimeIPSec } = useFormContext();
@@ -47,24 +47,24 @@ const IPSecForm = () => {
         <ControllableStates
           options={encryption}
           name="Encryption"
-          wid="240px" 
+          wid="240px"
           onChange={(value)=>setEncryptionIPSec(value)}/>
-        <ControllableStates 
-          options={pfs} 
-          name="PFS" 
-          wid="240px" 
+        <ControllableStates
+          options={pfs}
+          name="PFS"
+          wid="240px"
           onChange={(value)=>setPfsIPSec(value)}/>
       </Box>
       <Box className="control-box">
-        <ControllableStates 
-          options={hashRf} 
-          name="Hash/RF" 
-          wid="240px" 
+        <ControllableStates
+          options={hashRf}
+          name="Hash/RF"
+          wid="240px"
           onChange={(value)=>setHashrfIPSec(value)}/>
         <ControllableStates
           options={saLifetime}
           name="SA lifetime"
-          wid="240px" 
+          wid="240px"
           onChange={(value)=>setSalifetimeIPSec(value)}/>
       </Box>
       <Box className="psk-box">

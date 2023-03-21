@@ -6,13 +6,12 @@ import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import { TextField } from "@mui/material";
 import { useFormContext } from "../../contexts/FormContext";
-import { PushConfigRulesPrueba } from "./BRpushConfig";
 
 const PushConfig = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [value, setValue] = useState("");
 
-  
+
   const { scopeOfService,
           connections,
           hashrfIPSec,
@@ -35,9 +34,9 @@ const PushConfig = () => {
     }
 
     const RulePreImplementation = () => {
-      let arrayValue=[];
-      let auxArray = new Array();
-      let value="";
+      let arrayValue = [];
+      let auxArray = [];
+      let value = "";
         for (var i=0; i<connections.length; i++)
         {
           arrayValue.push(connections[i].PartnerSourceIpPublic.trim().split('\n'));
@@ -62,8 +61,8 @@ const PushConfig = () => {
       }
 
   const ImplementationPlanRoute = () => {
-    let arrayValue=[];
-    let auxArray = new Array();
+    let arrayValue = [];
+    let auxArray = [];
     let value="";
       for (var i=0; i<connections.length; i++)
       {
@@ -75,23 +74,22 @@ const PushConfig = () => {
       }
       for ( i=0; i<arrayValue.length; i++)
       {
-        for (var n=0; n<arrayValue[i].length; n++);
-        {
+        for (let n=0; n<arrayValue[i].length; n++) {
           auxArray.push(arrayValue[i][n])
         }
       }
       let setSinRepetidos = new Set(auxArray);
       let arrayWO = Array.from(setSinRepetidos);
       for(i=0;i<arrayWO.length;i++){
-        value = value + "\nip route "+arrayWO[i]+" 255.255.255.255 "+optumPrimary+" name "+SUID 
+        value = value + "\nip route "+arrayWO[i]+" 255.255.255.255 "+optumPrimary+" name "+SUID
       }
       return value;
   }
 
   const NoImplementationPlanRoute = () => {
-    let arrayValue=[];
-    let auxArray = new Array();
-    let value="";
+    let arrayValue = [];
+    let auxArray = [];
+    let value = "";
       for (var i=0; i<connections.length; i++)
       {
         arrayValue.push(connections[i].PartnerSourceIpPublic.trim().split('\n'));
@@ -110,7 +108,7 @@ const PushConfig = () => {
       let setSinRepetidos = new Set(auxArray);
       let arrayWO = Array.from(setSinRepetidos);
       for(i=0;i<arrayWO.length;i++){
-        value = value + "\nno ip route "+arrayWO[i]+" 255.255.255.255 "+optumPrimary+" name "+SUID 
+        value = value + "\nno ip route "+arrayWO[i]+" 255.255.255.255 "+optumPrimary+" name "+SUID
       }
       return value;
   }
@@ -127,10 +125,10 @@ const PushConfig = () => {
       for (i=0;i<outconnections.length;i++){
           for( var n=0;n<OSIpPublic[i].length;n++)
           {
-             for(var z=0;z<PDIpPublic[i].length;z++) 
+             for(var z=0;z<PDIpPublic[i].length;z++)
              {
               value=value+"\n  permit ip host "+OSIpPublic[i][n]+" host "+PDIpPublic[i][z]
-             }  
+             }
           }
       }
       return value;
@@ -148,15 +146,15 @@ const PushConfig = () => {
       for (i=0;i<connections.length;i++){
           for( var n=0;n<ODIpPublic[i].length;n++)
           {
-             for(var z=0;z<PSIpPublic[i].length;z++) 
+             for(var z=0;z<PSIpPublic[i].length;z++)
              {
               value = value+"\n  permit ip host "+ODIpPublic[i][n]+" host "+PSIpPublic[i][z]
-             }  
+             }
           }
       }
       return value;
-      
-      }  
+
+      }
 
   const ECCikev1Rules = () =>{
     return(
@@ -184,7 +182,7 @@ const PushConfig = () => {
       "  There are other VPN tunnels for "+thirdParty+" that follows the same configuration.\n"+
       "  I am using them as a template, modifying and adding new values\n!\n"+
       "\n************************************\n"+
-      "-Implementation Plan-\n"+ 
+      "-Implementation Plan-\n"+
       "************************************\n\n"+
       "PSK: "+psk+"\n"+
       "\nconf t\n!"+
@@ -206,7 +204,7 @@ const PushConfig = () => {
       ImplementationPlanRoute()+
       "\n!\nend\nwr mem\n\n"+
       "************************************\n"+
-      "-Validation Plan-\n"+ 
+      "-Validation Plan-\n"+
       "************************************\n"+
       "\nVerify phase 1 and phase 2 are up:"+
       ((costumerSecondary==="")?
@@ -222,7 +220,7 @@ const PushConfig = () => {
         "\n  #sh run | i "+costumerPrimary+"\n  #sh run | i "+costumerSecondary)+
       RulePreImplementation()+
       "\n\n************************************\n"+
-      "*Rollback Plan*\n"+ 
+      "*Rollback Plan*\n"+
       "************************************\n"+
       "\n\nconf t\n!"+
       "\nno crypto isakmp key "+psk+" address "+costumerPrimary+
@@ -258,7 +256,7 @@ const PushConfig = () => {
         "\n  #sh crypto ikev2 sa | i "+costumerPrimary+"\n  #sh crypto ikev2 sa | i "+costumerSecondary)+
       "\n  #sh run | i "+SUID+
       "\n  #sh run | sec crypto ikev2 keyring "+SUID+
-      "\n  #sh run | sec crypto ikev2 profile "+SUID+ 
+      "\n  #sh run | sec crypto ikev2 profile "+SUID+
       "\n  #sh run | sec ip access-list extended "+SUID+
       ((costumerSecondary==="")?
         "\n  #sh run | i "+costumerPrimary:
@@ -273,7 +271,7 @@ const PushConfig = () => {
       "  There are other VPN tunnels for "+thirdParty+" that follows the same configuration.\n"+
       "  I am using them as a template, modifying and adding new values\n!\n"+
       "************************************\n"+
-      "-Implementation Plan-\n"+ 
+      "-Implementation Plan-\n"+
       "************************************\n"+
       "PSK: "+psk+"\n"+
       "\nconf t\n!"+
@@ -330,7 +328,7 @@ const PushConfig = () => {
       ImplementationPlanRoute()+
       "\n!\nend\nwr mem\n\n"+
       "************************************\n"+
-      "-Validation Plan-\n"+ 
+      "-Validation Plan-\n"+
       "************************************\n"+
       "Verify phase 1 and phase 2 are up:"+
       ((costumerSecondary==="")?
@@ -342,14 +340,14 @@ const PushConfig = () => {
       "\n\nVerify that configuration was deployed to the device:"+
       "\n  #sh run | i "+SUID+
       "\n  #sh run | sec crypto ikev2 keyring "+SUID+
-      "\n  #sh run | sec crypto ikev2 profile "+SUID+ 
+      "\n  #sh run | sec crypto ikev2 profile "+SUID+
       "\n  #sh run | sec ip access-list extended "+SUID+
       ((costumerSecondary==="")?
         "\n  #sh run | i "+costumerPrimary:
         "\n  #sh run | i "+costumerPrimary+"\n  #sh run | i "+costumerSecondary)+
       RulePreImplementation()+
       "\n\n************************************\n"+
-      "*Rollback Plan*\n"+ 
+      "*Rollback Plan*\n"+
       "************************************\n"+
       "\nconf t"+
       "\n!"+
@@ -365,7 +363,7 @@ const PushConfig = () => {
       "\n\nVerify that configuration was deleted from the device:"+
       "\n  #sh run | i "+SUID+
       "\n  #sh run | sec crypto ikev2 keyring "+SUID+
-      "\n  #sh run | sec crypto ikev2 profile "+SUID+ 
+      "\n  #sh run | sec crypto ikev2 profile "+SUID+
       "\n  #sh run | sec ip access-list extended "+SUID+
       "\n  #sh run | sec crypto map aevpn XXX ipsec-isakmp"+
       ((costumerSecondary==="")?
@@ -375,7 +373,7 @@ const PushConfig = () => {
       "\n\n*Results should be the same as Pre-implementation"
     )
   }
-  
+
   const PushConfigRules = () => {
     if(scopeOfService==="ECC"&&ikeVersion==="IKEv1")
     {
@@ -387,11 +385,11 @@ const PushConfig = () => {
     }
     if(scopeOfService==="RNH"&&ikeVersion==="IKEv1")
     {
-      return 
+      return
     }
     if(scopeOfService==="RNH"&&ikeVersion==="IKEv2")
     {
-      return 
+      return
     }
   }
 
@@ -404,7 +402,7 @@ const PushConfig = () => {
         onClick={() => {
           setIsDrawerOpen(true)
           setValue(PushConfigRules());
-          
+
                         }}
       >
         PUSH CONFIG
@@ -431,8 +429,8 @@ const PushConfig = () => {
                 Please verify that the following information is correct.
               </Typography>
               <Box className="box-button">
-                <Button disableElevation 
-                        variant="contained" 
+                <Button disableElevation
+                        variant="contained"
                         color="inherit"
                         onClick={ createFile }>Export Config</Button>
                 <Button variant="contained" color="primary">Push Config</Button>

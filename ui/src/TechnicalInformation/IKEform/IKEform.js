@@ -4,7 +4,6 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { Autocomplete } from "@mui/material";
 import { TextField } from "@mui/material";
-import { useContext, useState } from "react";
 import { useFormContext } from "../../contexts/FormContext";
 
 const encryption = ["AES-256", "AES-CBC-256", "AES-GCM-256"];
@@ -25,7 +24,7 @@ const IKEform = () => {
   const { setDhgroupIKE } = useFormContext();
   const { setHashrfIKE } = useFormContext();
   const { setSalifetimeIKE } = useFormContext();
-  
+
   return (
     <div className="ikeIp-div">
       <Box className="title" py={4}>
@@ -41,18 +40,18 @@ const IKEform = () => {
           wid="240px"
           onChange={(value)=>setEncryptionIKE(value)}
         />
-        <ControllableStates 
-          options={dhGroup} 
-          name="DH Group" 
-          wid="240px" 
+        <ControllableStates
+          options={dhGroup}
+          name="DH Group"
+          wid="240px"
           onChange={(value)=>setDhgroupIKE(value)}
         />
       </Box>
       <Box className="control-box">
-        <ControllableStates 
-          options={hashRf} 
-          name="Hash/RF" 
-          wid="240px" 
+        <ControllableStates
+          options={hashRf}
+          name="Hash/RF"
+          wid="240px"
           onChange={(value)=>setHashrfIKE(value)}
         />
         <ControllableStates

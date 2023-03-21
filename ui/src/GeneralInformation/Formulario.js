@@ -1,6 +1,6 @@
 import { Autocomplete, TextField } from "@mui/material";
 import { Stack } from "@mui/system";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 
 export const TextControl = (props)=> {
   const{name, wid, id, onChange} = props;
@@ -12,7 +12,7 @@ export const TextControl = (props)=> {
           label={name}
           variant="standard"
           sx={{ width: wid }}
-          onChange={(e, newValue) => { onChange && onChange(e.target.value)}}
+          onChange={(e) => { onChange && onChange(e.target.value)}}
         />
       </Stack>
     </div>
