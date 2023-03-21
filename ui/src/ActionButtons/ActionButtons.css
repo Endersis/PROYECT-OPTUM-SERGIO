@@ -5,11 +5,11 @@
     align-items: center;
     width: 1052px;
     height: 72px;
-    background: #FFFFFF;
+    background: #FBF9F4;;
 }
 
 .box-h2 {
-    font-family: 'Roboto';
+    font-family: 'Roboto', sans-serif;
     font-style: normal;
     font-weight: 900;
     font-size: 24px;
