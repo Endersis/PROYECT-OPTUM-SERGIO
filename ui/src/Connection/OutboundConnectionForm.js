@@ -14,7 +14,7 @@ import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, 
   });
  useImperativeHandle(ref,()=>({
   loadData: (connectionData) =>{
-    console.log("connection data",connectionData)
+  
     setConnectionData({
       ...connectionData
     });
@@ -38,23 +38,23 @@ import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, 
 return (
   <div>
      <Dialog open={open} onClose={handleClose}>
-      <DialogTitle className="Dialog-Content" px= {6}>
-        <Typography variant="h6" className="Tex-DialogTittle">
+      <DialogTitle className="dialog-content" px= {6}>
+        <Typography variant="h6" className="text-dialog-tittle">
           New Outbound Connection
         </Typography>
       </DialogTitle>
       <DialogContent  mt= {-4} >
-        <Box className="BoxPop-Private">
+        <Box className="box-pop-private">
           <Typography
             variant="h7"
              pt= {4} pb= {1} 
-            className="Private-ConnectionText"
+            className="private-connection-text"
           >
             {" "}
             Private connection
           </Typography>
           <Stack
-            className="stack-Protocol"
+            className="stack-protocol"
             direction={{ xs: "column", sm: "row" }}
           >
             <TextField
@@ -90,17 +90,17 @@ return (
           </Stack>
         </Box>
 
-        <Box className="BoxPop-Private" pt = {4} >
+        <Box className="box-pop-private" pt = {4} >
           <Typography
             variant="h7"
              pt= {4} pb= {1}  
-            className="Public-ConnectionText"
+            className="public-connection-text"
           >
             {" "}
             Public connection
           </Typography>
           <Stack
-            className="stack-Protocol"
+            className="stack-protocol"
             direction={{ xs: "column", sm: "row" }}
           >
             <TextField

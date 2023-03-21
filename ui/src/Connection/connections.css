@@ -1,4 +1,4 @@
-.Container-wrapper {
+.container-wrapper {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -20,7 +20,7 @@
   order: 3;
   flex-grow: 0;
 }
-.text-Connection {
+.text-connection {
   margin: 0;
   
   font-family: "Roboto";
@@ -35,7 +35,7 @@
 
   color: #002677;
 }
-.Container-Connections {
+.ontainer-connections {
   display: flex;
   flex-direction: row;
   align-items: flex-start;
@@ -48,7 +48,7 @@
   padding: 0px;
   gap: 16px;
 }
-.container-Inbound {
+.container-inbound {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -83,13 +83,13 @@
   order: 0;
   flex-grow: 0;
 }
-.CheckBox2 {
+.checkBox2 {
   display: flex;
   flex-direction: row;
   align-items: center;
 
 }
-.ContainerInboundConnection {
+.container-inbound-connection {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -105,7 +105,7 @@
   align-self: stretch;
   flex-grow: 0;
 }
-.Barra-Ind {
+.barra-ind {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -115,7 +115,7 @@
   
  
 }
-.h1-Inbound {
+.h1-inbound {
 
   margin: 0;
   /* Typography/Subtitle 1 */
@@ -162,7 +162,7 @@
 
 }
 
-.addButton {
+.add-button {
   /* Auto layout */
 
   display: flex;
@@ -191,7 +191,7 @@ Reflects the Primary/Main variable from the theme object
   order: 1;
   flex-grow: 0;
 }
-.Table {
+.table {
   display: flex;
   flex-direction: row;
   align-items: flex-start;
@@ -206,7 +206,7 @@ Reflects the Primary/Main variable from the theme object
   align-self: stretch;
   flex-grow: 0;
 }
-.Box-Table {
+.box-table {
   display: flex;
   flex-direction: row;
   align-items: flex-start;
@@ -223,7 +223,7 @@ align-self: stretch;
 flex-grow: 0;
 }
 
-.Text-Table {
+.text-table {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -231,7 +231,7 @@ flex-grow: 0;
   height: 104px;
 
 }
-.Text-Table-actions {
+.text-table-actions {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -240,7 +240,7 @@ flex-grow: 0;
 }
 
 
-.Typography {
+.typography {
   width: 62px;
   height: 72px;
   /* Components/Table Header */
@@ -261,7 +261,7 @@ flex-grow: 0;
   /* Inside auto layout */
 
 }
-.Typography2 {
+.typography2 {
   width: 90px;
   height: 72px;
   /* Components/Table Header */
@@ -281,7 +281,7 @@ flex-grow: 0;
 
 
 }
-.Typography3 {
+.typography3 {
   
   /* Components/Table Header */
 
@@ -301,7 +301,7 @@ flex-grow: 0;
   /* Inside auto layout */
 
 }
-.BoxNo-Connection {
+.box-no-connection {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -314,7 +314,7 @@ flex-grow: 0;
     order: 0;
     flex-grow: 1;
 }
-.NoConnection{
+.no-connection{
 
 /* Typography/Body 2 */
 
@@ -340,7 +340,7 @@ order: 0;
 align-self: stretch;
 flex-grow: 0;
 }
-.TableNo{
+.table-no{
     display: flex;
 flex-direction: row;
 justify-content: center;
@@ -352,7 +352,7 @@ flex: none;
 order: 0;
 flex-grow: 1;
 }
-.Box-Pagination{
+.box-pagination{
  display: flex;
 flex-direction: row;
 justify-content: flex-end;
@@ -366,7 +366,7 @@ order: 2;
 align-self: stretch;
 flex-grow: 0;
 }
-.BoxPop-Private{
+.box-pop-private{
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -381,7 +381,7 @@ flex-grow: 0;
     flex-grow: 0;
 
 }
-.stack-Protocol{
+.stack-protocol{
     display: flex;
 flex-direction: row;
 align-items: flex-start;
@@ -397,7 +397,7 @@ order: 2;
 align-self: stretch;
 flex-grow: 0;
 }
-.Public-ConnectionText{
+.public-connection-text{
    
     /* Typography/Subtitle 2 */
     
@@ -421,7 +421,7 @@ flex-grow: 0;
     order: 0;
     flex-grow: 0;
 }
-.Private-ConnectionText{
+.private-connection-text{
   
 
 /* Typography/Subtitle 2 */
@@ -446,7 +446,7 @@ flex: none;
 order: 0;
 flex-grow: 0;
 }
-.MultilineText{
+.multiline-text{
 
     display: flex;
 flex-direction: column;
@@ -462,7 +462,7 @@ align-self: stretch;
 flex-grow: 0;
 }
 
-.Dialog-Content{
+.dialog-content{
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -470,7 +470,7 @@ flex-grow: 0;
 
 
 }
-.Tex-DialogTittle{
+.text-dialog-tittle{
   
 
 /* Typography/H6 */
@@ -490,7 +490,7 @@ color: rgba(0, 0, 0, 0.87);
 
 }
 
-.Table-Row{
+.table-row{
   display: flex;
 flex-direction: row;
 align-items: flex-start;
@@ -502,7 +502,7 @@ background: rgba(255, 255, 255, 0.002);
 box-shadow: inset 0px -1px 0px rgba(0, 0, 0, 0.12);
 }
 
-.Dialog-Remove{
+.dialog-remove{
   display: flex;
 flex-direction: column;
 align-items: flex-start;
@@ -510,7 +510,7 @@ align-items: flex-start;
 
 
 }
-.Dialog-Remove-Content{
+.dialog-remove-content{
   display: flex;
 flex-direction: column;
 align-items: flex-start;
@@ -519,7 +519,7 @@ padding: 8px 24px;
 
 }
 
-.Cancel-Connection{
+.cancel-connection{
   
 
 /* Typography/Body 1 */
@@ -537,7 +537,7 @@ letter-spacing: 0.15px;
 
 color: rgba(0, 0, 0, 0.87);
 }
-.Actions-Crud{
+.actions-crud{
 display: flex;
 flex-direction: row;
 align-items: center;
