@@ -44,26 +44,26 @@ const InboundConnectionForm = forwardRef((props, ref) => {
   }));
 
   return (
-    <div>
+    <>
       <Dialog handleClose={handleClose} open={open}>
-        <DialogTitle className="Dialog-Content" px={6}>
+        <DialogTitle className="dialog-content" px={6}>
           <Typography variant="h6" >
             New Inbound Connection
           </Typography>
         </DialogTitle>
         <DialogContent mt={-4}>
-          <Box className="BoxPop-Private">
+          <Box className="box-pop-private">
             <Typography
               variant="h7"
               pt={4}
               pb={1}
-              className="Private-ConnectionText"
+              className="private-connection-text"
             >
               {" "}
               Private connection
             </Typography>
             <Stack
-              className="stack-Protocol"
+              className="stack-protocol"
               direction={{ xs: "column", sm: "row" }}
             >
               <TextField
@@ -98,12 +98,12 @@ const InboundConnectionForm = forwardRef((props, ref) => {
             </Stack>
           </Box>
 
-          <Box className="BoxPop-Private" pt={4}>
+          <Box className="box-pop-private" pt={4}>
             <Typography
               variant="h7"
               pt={4}
               pb={1}
-              className="Public-ConnectionText"
+              className="public-connection-text"
             >
               {" "}
               Public connection
@@ -145,7 +145,7 @@ const InboundConnectionForm = forwardRef((props, ref) => {
           </Box>
 
           <Stack
-            className="stack-Protocol"
+            className="stack-protocol"
             direction={{ xs: "column", sm: "row" }}
             sx={{ py: 4 }}
           >
@@ -205,7 +205,7 @@ const InboundConnectionForm = forwardRef((props, ref) => {
           <Button onClick={() => handleSaveDialog(connectionData)}>OK</Button>
         </DialogActions>
       </Dialog>
-    </div>
+    </>
   );
 });
 export default InboundConnectionForm;

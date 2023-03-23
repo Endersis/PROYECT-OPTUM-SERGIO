@@ -99,6 +99,7 @@ const SendCommands = () => {
 
 	useEffect(() => {
 		fileReader.current.onload = handleFileLoad;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [])
 
 	return (

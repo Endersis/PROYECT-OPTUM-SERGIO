@@ -22,10 +22,9 @@ import InboundConnectionForm from "./InboundConnectionForm ";
 import { useFormContext } from "../contexts/FormContext";
 
 function InboundConnections() {
-  
   const { connections, setConnections } = useFormContext();
-  
-  const [page, setPage] = useState(2);
+
+  const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [connectionIdToDelete, setConnectionIdToDelete] = useState(null);
   const inboundConnectionFormRef = useRef();
@@ -35,7 +34,7 @@ function InboundConnections() {
   };
 
   const handleChangeRowsPerPage = (event) => {
-    setRowsPerPage(parseInt(event.target.value, 10));
+    setRowsPerPage(parseInt(event.target.value));
     setPage(0);
   };
   //hooks of table pagination
@@ -90,11 +89,11 @@ function InboundConnections() {
   };
 
   return (
-    <div>
+    <>
       <Box pt={2}>
-        <Box className="Barra-Ind" >
+        <Box className="barra-ind">
           <Typography className="h1-outbound">INBOUND CONNECTIONS</Typography>
-          <Box className="addButton">
+          <Box className="add-button">
             <Fab
               onClick={HandleAdd}
               size="small"
@@ -112,109 +111,104 @@ function InboundConnections() {
           open={open}
           handleSaveDialog={handleSave}
         />
-
-        <TableRow className="Box-Table" direction={{ xs: "column", sm: "row" }}>
-          <TableCell className="Text-Table" pt={4} pb={6} pl={4} pr={4}>
-            <h1 className="Typography">Partner source IP (Public)</h1>
+       
+        <TableRow className="box-table" direction={{ xs: "column", sm: "row" }}>
+          <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
+            <h1 className="typography">Partner source IP (Public)</h1>
           </TableCell>
 
-          <TableCell className="Text-Table" pt={4} pb={6} pl={4} pr={4}>
-            <h1 className="Typography">Partner Source IP (Private)</h1>
+          <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
+            <h1 className="typography">Partner Source IP (Private)</h1>
           </TableCell>
 
-          <TableCell className="Text-Table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="h7" component="h7" className="Typography2">
-              Optum Destination IP (Public)
-            </Typography>
+          <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
+            <h1 className="typography2">Optum Destination IP (Public)</h1>
           </TableCell>
 
-          <TableCell className="Text-Table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="h7" component="h7" className="Typography2">
-              Optum Destination IP (Private)
-            </Typography>
+          <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
+            <h1 className="typography2">Optum Destination IP (Private)</h1>
           </TableCell>
 
-          <TableCell className="Text-Table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="h7" component="h7" className="Typography3">
-              Protocol
-            </Typography>
+          <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
+            <h1 className="typography3">Protocol</h1>
           </TableCell>
 
-          <TableCell className="Text-Table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="h7" component="h7" className="Typography3">
-              Ports
-            </Typography>
+          <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
+            <h1 className="typography3">Ports</h1>
           </TableCell>
 
-          <TableCell className="Text-Table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="h7" component="h7" className="Typography3">
-              Descriptions
-            </Typography>
+          <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
+            <h1 className="typography3">Descriptions</h1>
           </TableCell>
 
-          <TableCell className="Text-Table-actions" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="h7" component="h7" className="Typography3">
-              Actions
-            </Typography>
+          <TableCell className="text-table-actions" pt={4} pb={6} pl={4} pr={4}>
+            <h1 className="typography3">Actions</h1>
           </TableCell>
         </TableRow>
-
+        
         <TableBody>
-          {connections.map((connection) => (
-            <TableRow className="Table-Row" key={connection.id}>
-              <TableCell >{connection.PartnerSourceIpPublic}</TableCell>
-              <TableCell >{connection.PartnerSourceIpPrivate}</TableCell>
-              <TableCell >{connection.OptumDestinationIpPublic}</TableCell>
-              <TableCell >{connection.OptumDestinationIpPrivate}</TableCell>
-              <TableCell >{connection.Protocol}</TableCell>
-              <TableCell >{connection.Ports}</TableCell>
-              <TableCell >{connection.Description}</TableCell>
-              <TableCell className="Actions-Crud" p={4}>
-                <div className="action-box">
-                <Fab
-                  
-                  size="small"
-                  color="success"
-                  aria-label="Edit"
-                  onClick={() => handleEdit(connection.id)}
-                >
-                  <EditIcon />
-                </Fab>
+          {connections
+            .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+            .map((connection) => (
+              <>
+                <TableRow key={connection.id}>
+                  <TableCell>
+                    {connection.PartnerSourceIpPublic || "N/A"}
+                  </TableCell>
+                  <TableCell>
+                    {connection.PartnerSourceIpPrivate || "N/A"}
+                  </TableCell>
+                  <TableCell>
+                    {connection.OptumDestinationIpPublic || "N/A"}
+                  </TableCell>
+                  <TableCell>
+                    {connection.OptumDestinationIpPrivate || "N/A"}
+                  </TableCell>
+                  <TableCell>{connection.Protocol || "N/A"}</TableCell>
+                  <TableCell>{connection.Ports || "N/A"}</TableCell>
+                  <TableCell>{connection.Description || "N/A"}</TableCell>
+                  <TableCell className="actions-crud" p={4}>
+                    <Box className="action-box">
+                      <Fab
+                        size="small"
+                        color="success"
+                        aria-label="Edit"
+                        onClick={() => handleEdit(connection.id)}
+                      >
+                        <EditIcon />
+                      </Fab>
 
-                <Fab
-                  mx={4}
-                  size="small"
-                  color="error"
-                  aria-label="Delete"
-                  onClick={() => handleDelete(connection.id)}
-                >
-                  <ClearIcon />
-                </Fab>
-                </div>
-              </TableCell>
-            </TableRow>
-          ))}
+                      <Fab
+                        mx={4}
+                        size="small"
+                        color="error"
+                        aria-label="Delete"
+                        onClick={() => handleDelete(connection.id)}
+                      >
+                        <ClearIcon />
+                      </Fab>
+                    </Box>
+                  </TableCell>
+                </TableRow>
+                
+              </>
+            ))}
         </TableBody>
-        <Box connection={openOut} onClose={handleConnection}>
+        <Box  onClose={handleConnection}>
           {openOut && (
-            <Table className="TableNo">
-              <Box className="BoxNo-Connection" py={4} px={4}>
-                <Typography
-                  variant="h7"
-                  component="h7"
-                  className="NoConnection"
-                >
-                  No connections registered
-                </Typography>
+            <Table className="table-no">
+              <Box className="box-no-connection" py={4} px={4}>
+                <h1 className="no-connection">No connections registered</h1>
               </Box>
             </Table>
           )}
         </Box>
 
-        <Table className="Box-Pagination" ml={-6} mb={60}>
+        <Table>
           <TablePagination
+            rowsPerPageOptions={[3, 5, 8]}
             component="div"
-            count={13}
+            count={connections.length}
             page={page}
             onPageChange={handleChangePage}
             rowsPerPage={rowsPerPage}
@@ -223,11 +217,11 @@ function InboundConnections() {
         </Table>
 
         <Dialog open={openDialog} onClose={handleCloseOpenDialog}>
-          <DialogTitle className="Dialog-Remove" px={6} py={2} mb={-5}>
+          <DialogTitle className="dialog-remove" px={6} py={2} mb={-5}>
             Remove Connections
           </DialogTitle>
-          <DialogContent className="Dialog-Remove-Content" mb={-8}>
-            <Typography className="Cancel-Connection">
+          <DialogContent className="dialog-remove-content" mb={-8}>
+            <Typography className="cancel-connection">
               Are you sure to remove this connection?
             </Typography>
           </DialogContent>
@@ -239,7 +233,7 @@ function InboundConnections() {
           </DialogActions>
         </Dialog>
       </Box>
-    </div>
+    </>
   );
 }
 

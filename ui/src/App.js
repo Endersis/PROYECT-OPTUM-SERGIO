@@ -11,6 +11,7 @@ import { Container, Tab, Tabs } from '@mui/material';
 import { useState } from 'react';
 import TabPanel, { a11yTabProps } from './utilities/TabPanel';
 import SendCommands from './SendCommands/SendCommands';
+import SwipeableViews from 'react-swipeable-views';
 import VpnConfigurationFinder from './VpnConfigurationFinder/VpnConfigurationFinder';
 
 const App = () => {
@@ -32,17 +33,23 @@ const App = () => {
                 <Tab label="VPN Configuration Finder" {...a11yTabProps(2)} />
               </Tabs>
             </Box>
-            <TabPanel value={value} index={0}>
-              <GeneralInformation />
-              <TechnicalInformation />
-              <Connections />
-            </TabPanel>
-            <TabPanel value={value} index={1}>
-              <SendCommands />
-            </TabPanel>
-            <TabPanel value={value} index={2}>
-              <VpnConfigurationFinder />
-            </TabPanel>
+            <SwipeableViews
+                axis={theme.direction === 'rtl' ? 'x-reverse' : 'x'}
+                index={value}
+                onChangeIndex={index => setValue(index)}
+            >
+              <TabPanel value={value} index={0} dir={theme.direction}>
+                <GeneralInformation />
+                <TechnicalInformation />
+                <Connections />
+              </TabPanel>
+              <TabPanel value={value} index={1} dir={theme.direction}>
+                <SendCommands />
+              </TabPanel>
+              <TabPanel value={value} index={2} dir={theme.direction}>
+                <VpnConfigurationFinder />
+              </TabPanel>
+            </SwipeableViews>
           </Box>
         </Container>
       </FormProvider>

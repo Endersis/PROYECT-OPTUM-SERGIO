@@ -46,7 +46,7 @@ const FirewallRules = () => {
 		for (let i = 0; i < arrayWO.length; i++) {
 			value = value + arrayWO[i].trim() + '\n';
 		}
-		console.log(value);
+
 		return value;
 	}
 
@@ -63,12 +63,12 @@ const FirewallRules = () => {
 				auxArray.push(arrayValue[i][n]);
 			}
 		}
-		let setSinRepetidos = new Set(auxArray);
-		let arrayWO = Array.from(setSinRepetidos);
+		let setRepeated = new Set(auxArray);
+		let arrayWO = Array.from(setRepeated);
 		for (let i = 0; i < arrayWO.length; i++) {
 			value = value + SUID + '_' + arrayWO[i].trim() + '\n';
 		}
-		console.log(value);
+
 		return value;
 	}
 
