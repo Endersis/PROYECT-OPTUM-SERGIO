@@ -14,7 +14,6 @@ import OutboundConnections from "./OutboundConnections";
 function ConnectionTable() {
   const [showInboundTable, setShowInboundTable] = useState();
   const [showOutboundTable, setShowOutboundTable] = useState();
-
   const handleClickOpen = (e) => {
     setShowInboundTable(e.target.checked);
   };
@@ -35,7 +34,7 @@ function ConnectionTable() {
         <RadioGroup row className="connection-checkbox" mb={4}>
           <FormGroup>
             <FormControlLabel
-             
+
               control={
                 <Checkbox
                   checked={showInboundTable}
@@ -49,7 +48,7 @@ function ConnectionTable() {
           </FormGroup>
           <FormGroup>
             <FormControlLabel
-              
+
               control={
                 <Checkbox
                   onChange={(e) => handleOut(e)}

@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { TextControl, SelectControl } from "./Formulario";
 import DateControl from "./Date";
 import "./formulario.css";
-import { Stack, TextField, Box } from "@mui/material";
+import { Stack, TextField, Box } from '@mui/material';
 import { useFormContext } from "../contexts/FormContext";
 
 const VPN = ["Routed-based", "Policy Based"];
@@ -15,16 +15,15 @@ const GeneralInformation = () => {
   const { scopeOfService, setScopeOfService,
           setRitm,
           setOptumPrimary,
-          setDate,
           thirdParty ,setThirdParty,
           dataCenter, setDataCenter,
-          setEccEnginner, 
+          setEccEnginner,
           setVpnType,
-          setIkeVersion, 
+          setIkeVersion,
           setBPN,
           setFirewall,
           setSUID } = useFormContext();
- 
+
   useEffect(() => {
     if ((dataCenter === "CTC")) {
       setFirewall("Pan-mn011-ecc");
@@ -35,15 +34,18 @@ const GeneralInformation = () => {
     } else if (dataCenter === "PLY") {
       setFirewall("Pan-mn013-ecc");
       setOptumPrimary("168.183.136.9");
-    } 
+    }
+      // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataCenter]);
 
   useEffect(() => {
-    setSUID(thirdParty.trim().replace(/[" "]/g,"_").toLowerCase());
+    setSUID(thirdParty.trim().replace(/ /g,"_").toLowerCase());
+      // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [thirdParty]);
 
   useEffect(() => {
-    setScopeOfService("ECC")
+    setScopeOfService("ECC");
+      // eslint-disable-next-line react-hooks/exhaustive-deps
   },[])
   return (
     <Box className="form-container" sx={{ py: 12, px: 6 }}>
@@ -51,7 +53,7 @@ const GeneralInformation = () => {
         <h1 className="general-Information">General Information</h1>
       </Box>
       <Box className="box" sx={{ px: 6 }}>
-        <div className="columns" sx={{ px: 6 }}>
+        <div className="columns">
           <TextControl
             wid="auto"
             name="RITM Number"
@@ -71,14 +73,14 @@ const GeneralInformation = () => {
             id="Date-Center"
             onChange={(value) => setDataCenter(value)}
             option={DataCenter}
-            
+
           />
         </div>
-        <div className="columns" sx={{ py: 6, px: 6 }}>
-          <TextControl 
-            wid="auto" 
-            name="ECC Engineer" 
-            id="ECC-Engineer" 
+        <div className="columns">
+          <TextControl
+            wid="auto"
+            name="ECC Engineer"
+            id="ECC-Engineer"
             onChange={(value) => setEccEnginner(value)} />
           <SelectControl
             wid="auto"
@@ -86,7 +88,7 @@ const GeneralInformation = () => {
             option={VPN}
             onChange={(value) => setVpnType(value)}
             id="VPN-Type"
-            
+
           />
           <SelectControl
             wid="auto"
@@ -94,7 +96,7 @@ const GeneralInformation = () => {
             option={Scope}
             onChange={(value) => setScopeOfService(value)}
             id="Scope-of-Service"
-            
+
           />
           <SelectControl
             wid="auto"
@@ -102,7 +104,7 @@ const GeneralInformation = () => {
             option={IKE}
             onChange={(value) => setIkeVersion(value)}
             id="IKE-Version"
-            
+
           />
         </div>
 
