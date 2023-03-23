@@ -12,6 +12,7 @@ import { useState } from 'react';
 import TabPanel, { a11yTabProps } from './utilities/TabPanel';
 import SendCommands from './SendCommands/SendCommands';
 import SwipeableViews from 'react-swipeable-views';
+import VpnConfigurationFinder from './VpnConfigurationFinder/VpnConfigurationFinder';
 
 const App = () => {
   const [value, setValue] = useState(0);
@@ -29,7 +30,7 @@ const App = () => {
               <Tabs centered value={value} onChange={handleChange} aria-label="basic tabs example">
                 <Tab label="General Form" {...a11yTabProps(0)} />
                 <Tab label="Send Commands" {...a11yTabProps(1)} />
-                <Tab label="Peer IP" {...a11yTabProps(2)} />
+                <Tab label="VPN Configuration Finder" {...a11yTabProps(2)} />
               </Tabs>
             </Box>
             <SwipeableViews
@@ -46,7 +47,7 @@ const App = () => {
                 <SendCommands />
               </TabPanel>
               <TabPanel value={value} index={2} dir={theme.direction}>
-                <span>Look for IP</span>
+                <VpnConfigurationFinder />
               </TabPanel>
             </SwipeableViews>
           </Box>
