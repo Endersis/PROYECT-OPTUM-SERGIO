@@ -7,6 +7,7 @@ import { Delete } from '@mui/icons-material';
 import { lightGreen } from '@mui/material/colors';
 import axios from 'axios';
 import env from 'react-dotenv';
+import CredentialsModal from '../CredentialsModal/CredentialsModal';
 
 const styles = {
 	outputContainer: {
@@ -45,6 +46,8 @@ const SendCommands = () => {
 	const [operationComplete, setOperationComplete] = useState(false);
 	const [operationStatus, setOperationStatus] = useState('success');
 	const [output, setOutput] = useState('');
+	const [showDialog, setShowDialog] = useState(false);
+
 
 	const formik = useFormik({
 		initialValues: {
@@ -52,26 +55,35 @@ const SendCommands = () => {
 			commands: ''
 		},
 		validationSchema,
-		onSubmit(values) {
-			setLoading(true);
-			setMessage(MESSAGES.SENDING);
-			axios.post(`${env.SERVER_URL}/sendCommand`, values).then((response) => {
-				if (response?.status) {
-					setMessage(MESSAGES.SUCCESS);
-					setOperationStatus('success');
-					setOutput('Some testing output');
-				}
-			}).catch((error) => {
-				console.error(error);
-				setMessage(`${MESSAGES.ERROR} Error: ${error.message}`);
-				setOperationStatus('error');
-				setOutput('');
-			}).finally(() => {
-				setLoading(false);
-				setOperationComplete(true);
-			});
+		onSubmit() {
+			setShowDialog(true);
 		}
 	});
+
+	const lookForVpnConfig = (credentials) => {
+		const payload = {
+			...credentials,
+			...formik.values
+		};
+		setLoading(true);
+		setMessage(MESSAGES.SENDING);
+		axios.post(`${env.SERVER_URL}/sendCommand`, payload).then((response) => {
+			if (response?.status) {
+				setMessage(MESSAGES.SUCCESS);
+				setOperationStatus('success');
+				setOutput('Some testing output');
+			}
+		}).catch((error) => {
+			console.error(error);
+			setMessage(`${MESSAGES.ERROR} Error: ${error.message}`);
+			setOperationStatus('error');
+			setOutput('');
+		}).finally(() => {
+			setLoading(false);
+			setOperationComplete(true);
+			setShowDialog(false);
+		});
+	};
 
 	const handleFile = (e) => {
 		const file = e.target.files[0];
@@ -103,90 +115,96 @@ const SendCommands = () => {
 	}, [])
 
 	return (
-		<form onSubmit={formik.handleSubmit}>
-			<Stack style={styles.mainContainer} spacing={6} px={12} py={6}>
-				<Box display="flex" justifyContent="space-between" alignItems="center">
-					<Typography variant="h5" fontWeight="bold" color="secondary">Send commands to multiple devices</Typography>
-					<Box display="flex" gap={5}>
-						<Button disabled={!(!loading && operationComplete && operationStatus === 'success')}
-						        download="output.txt"
-						        href={`data:text/plain;charset=utf-8,${encodeURIComponent(output)}`}
-						        component="a"
-						        variant="text"
-						        size="large"
-						        color="secondary">Exports results as TXT</Button>
-						<Button type="submit"
-						        variant="contained"
-						        size="large"
-						        disabled={loading}
-						        sx={{ borderRadius: 25 }}
-						        color="secondary">
-							Submit
-						</Button>
-					</Box>
-				</Box>
-				{!loading && !operationComplete && <Alert severity="info">{message}</Alert>}
-				{loading && <Alert severity="warning">{message}</Alert>}
-				{!loading && operationComplete && operationStatus === 'success' && <Alert sx={{ bgcolor: lightGreen['50'] }} color="success">{message}</Alert>}
-				{!loading && operationComplete && operationStatus === 'error' && <Alert severity={operationStatus}>{message}</Alert>}
-				<Stack direction="row" spacing={12}>
-					<Stack direction="row" spacing={6} width="50%">
-						<TextField id="devices"
-						           onChange={formik.handleChange}
-						           value={formik.values.devices}
-						           error={Boolean( formik.errors.devices)}
-						           disabled={importMode || loading}
-						           helperText={formik.errors.devices ||
-							           (totalImportedDevices > 0 ? `${totalImportedDevices} devices imported successfully!` : '') }
-						           label="Device(s) *" variant="standard" fullWidth />
-						<Button variant="contained"
-						        component="label"
-						        size="medium"
-						        disableElevation
-						        color="inherit"
-						        disabled={loading}
-						        sx={styles.lightButton}>
-							{ !importMode ? 'Import from TXT' : 'Update TXT' }
-							<input ref={inputFile} hidden accept="text/plain" type="file" onChange={handleFile} />
-						</Button>
-						{importMode && (
-							<Button sx={ { ...styles.lightButton, width: 'initial' }}
-							        color="inherit"
-							        size="medium"
-							        onClick={removeImportedDevices}
-							        disableElevation
+		<>
+			<form onSubmit={formik.handleSubmit}>
+				<Stack style={styles.mainContainer} spacing={6} px={12} py={6}>
+					<Box display="flex" justifyContent="space-between" alignItems="center">
+						<Typography variant="h5" fontWeight="bold" color="secondary">Send commands to multiple devices</Typography>
+						<Box display="flex" gap={5}>
+							<Button disabled={!(!loading && operationComplete && operationStatus === 'success')}
+							        download="output.txt"
+							        href={`data:text/plain;charset=utf-8,${encodeURIComponent(output)}`}
+							        component="a"
+							        variant="text"
+							        size="large"
+							        color="secondary">Exports results as TXT</Button>
+							<Button type="submit"
+							        variant="contained"
+							        size="large"
 							        disabled={loading}
-							        variant="contained">
-								<Delete />
+							        sx={{ borderRadius: 25 }}
+							        color="secondary">
+								Submit
 							</Button>
-						)}
+						</Box>
+					</Box>
+					{!loading && !operationComplete && <Alert severity="info">{message}</Alert>}
+					{loading && <Alert severity="warning">{message}</Alert>}
+					{!loading && operationComplete && operationStatus === 'success' && <Alert sx={{ bgcolor: lightGreen['50'] }} color="success">{message}</Alert>}
+					{!loading && operationComplete && operationStatus === 'error' && <Alert severity={operationStatus}>{message}</Alert>}
+					<Stack direction="row" spacing={12}>
+						<Stack direction="row" spacing={6} width="50%">
+							<TextField id="devices"
+							           onChange={formik.handleChange}
+							           value={formik.values.devices}
+							           error={Boolean( formik.errors.devices)}
+							           disabled={importMode || loading}
+							           helperText={formik.errors.devices ||
+								           (totalImportedDevices > 0 ? `${totalImportedDevices} devices imported successfully!` : '') }
+							           label="Device(s) *" variant="standard" fullWidth />
+							<Button variant="contained"
+							        component="label"
+							        size="medium"
+							        disableElevation
+							        color="inherit"
+							        disabled={loading}
+							        sx={styles.lightButton}>
+								{ !importMode ? 'Import from TXT' : 'Update TXT' }
+								<input ref={inputFile} hidden accept="text/plain" type="file" onChange={handleFile} />
+							</Button>
+							{importMode && (
+								<Button sx={ { ...styles.lightButton, width: 'initial' }}
+								        color="inherit"
+								        size="medium"
+								        onClick={removeImportedDevices}
+								        disableElevation
+								        disabled={loading}
+								        variant="contained">
+									<Delete />
+								</Button>
+							)}
+						</Stack>
+						<Stack direction="row" width="50%">
+							<TextField id="commands"
+							           onChange={formik.handleChange}
+							           onBlur={formik.handleBlur}
+							           value={formik.values.commands}
+							           error={Boolean(formik.errors.commands)}
+							           helperText={formik.errors.commands}
+							           disabled={loading}
+							           label="Command(s) *" variant="standard" fullWidth />
+						</Stack>
 					</Stack>
-					<Stack direction="row" width="50%">
-						<TextField id="commands"
-						           onChange={formik.handleChange}
-						           onBlur={formik.handleBlur}
-						           value={formik.values.commands}
-						           error={Boolean(formik.errors.commands)}
-						           helperText={formik.errors.commands}
-						           disabled={loading}
-						           label="Command(s) *" variant="standard" fullWidth />
-					</Stack>
+					<Box style={styles.outputContainer}>
+						<TextField
+							id="filled-multiline-flexible"
+							label="Output"
+							multiline
+							minRows={8}
+							onChange={(e) => setOutput(e.target.value)}
+							value={output}
+							disabled={loading || !operationComplete}
+							fullWidth
+							variant="filled"
+						/>
+					</Box>
 				</Stack>
-				<Box style={styles.outputContainer}>
-					<TextField
-						id="filled-multiline-flexible"
-						label="Output"
-						multiline
-						minRows={8}
-						onChange={(e) => setOutput(e.target.value)}
-						value={output}
-						disabled={loading || !operationComplete}
-						fullWidth
-						variant="filled"
-					/>
-				</Box>
-			</Stack>
-		</form>
+			</form>
+			<CredentialsModal
+				open={showDialog}
+				onClose={() => setShowDialog(false)}
+				onConfirm={lookForVpnConfig} />
+		</>
 	);
 };
 
