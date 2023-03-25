@@ -99,8 +99,8 @@ const FirewallRules = () => {
 				'\n**********************!!!!!!!!!!!!!!!***********************' +
 				'\n******************OUTBOUND RULE*********************' +
 				'\nSource Host && Source Address: \n' + FWrulesConfig(outconnections, 'OptumSourceIpPrivate') +
-				'\nDestination Host : \n' + FWrulesConfigSUID(outconnections, 'PartnerDestinationIpPublic', SUID) +
-				'\nDestination Address : \n' + FWrulesConfig(outconnections, 'PartnerDestinationIpPublic') +
+				'\nDestination Host: \n' + FWrulesConfigSUID(outconnections, 'PartnerDestinationIpPublic', SUID) +
+				'\nDestination Address: \n' + FWrulesConfig(outconnections, 'PartnerDestinationIpPublic') +
 				'\nService/Port:\n' + FWrulesConfig(outconnections, 'Ports') +
 				'\nProtocol/AppID:\n' + FWrulesConfig(outconnections, 'Protocol') +
 				'\n ' + firewall + '_int01 and 02 please add new outbound rule for ' + SUID + '\n' : '')

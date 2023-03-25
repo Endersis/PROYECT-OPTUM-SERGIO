@@ -109,7 +109,7 @@ const InboundConnectionForm = forwardRef((props, ref) => {
               Public connection
             </Typography>
             <Stack
-              className="stack-Protocol"
+              className="stack-protocol"
               direction={{ xs: "column", sm: "row" }}
             >
               <TextField
@@ -171,7 +171,6 @@ const InboundConnectionForm = forwardRef((props, ref) => {
               margin="dense"
               name="Port"
               label="Port"
-              maxRows={2}
               fullWidth
               variant="standard"
               value={connectionData.Ports}

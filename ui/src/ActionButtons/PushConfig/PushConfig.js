@@ -297,8 +297,8 @@ const PushConfig = () => {
         "\n  exit"
       ))+
       "\nexit\n!"+
-      "\ncrypto ikev2 profile hst_pathways"+
-      "\n  description hst_pathways"+
+      "\ncrypto ikev2 profile "+SUID+
+      "\n  description "+SUID+
       ((costumerSecondary==="")?
         "\n  match identity remote address "+costumerPrimary+" 255.255.255.255":
         "\n  match identity remote address "+costumerPrimary+" 255.255.255.255"+
@@ -313,7 +313,7 @@ const PushConfig = () => {
       OutboundOSIpPublic()+
       "\nexit\n!"+
       "\ncrypto map aevpn XXX ipsec-isakmp"+
-      "\n  description hst_pathways"+
+      "\n  description "+SUID+
       ((costumerSecondary==="")?
       "\n  set peer "+costumerPrimary:
       "\n  set peer "+costumerPrimary+"\n  set peer "+costumerSecondary)+

@@ -137,7 +137,7 @@ return (
         </Box>
 
         <Stack
-          className="stack-Protocol"
+          className="stack-protocol"
           direction={{ xs: "column", sm: "row" }}
           sx={{ py: 4 }}
         >

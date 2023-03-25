@@ -1,4 +1,3 @@
-import React, { useState } from "react";
 import {
   Box,
   Checkbox,
@@ -10,10 +9,10 @@ import {
 import "./connections.css";
 import InboundConnections from "./InboundConnections";
 import OutboundConnections from "./OutboundConnections";
+import { useFormContext } from "../contexts/FormContext";
 
 function ConnectionTable() {
-  const [showInboundTable, setShowInboundTable] = useState();
-  const [showOutboundTable, setShowOutboundTable] = useState();
+  const {showInboundTable,setShowInboundTable,showOutboundTable,setShowOutboundTable }= useFormContext();
   const handleClickOpen = (e) => {
     setShowInboundTable(e.target.checked);
   };
