@@ -7,14 +7,15 @@ import IpLabel  from "../ui/IpLabel";
 import { useFormContext } from "../../contexts/FormContext";
 
 const VpnInformation = () => {
-  const { setOptumVPN } = useFormContext();
-  const { optumPrimary,setOptumPrimary } = useFormContext();
-  const { setOptumSecondary } = useFormContext();
-  const { setCostumerVPN } = useFormContext();
-  const { setCostumerPrimary } = useFormContext();
-  const { setCostumerSecondary } = useFormContext();
-  const { setDrconnection } = useFormContext();
-  const { setBehindNAT } = useFormContext();
+  const { setOptumVPN,
+          optumPrimary,setOptumPrimary,
+          setOptumSecondary,
+          setCostumerVPN,
+          setCostumerPrimary,
+          setCostumerSecondary,
+          setDrconnection,
+          setBehindNAT } = useFormContext();
+  
 
   return (
     <Box className="vpn-container">

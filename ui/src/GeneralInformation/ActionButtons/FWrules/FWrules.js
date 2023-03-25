@@ -11,18 +11,17 @@ const FirewallRules = () => {
 	const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 	const [value, setValue] = useState('');
 
-	const { ikeVersion } = useFormContext();
-	const { thirdParty } = useFormContext();
-	const { dataCenter } = useFormContext();
-	const { costumerPrimary } = useFormContext();
-	const { firewall } = useFormContext();
-	const { ritm } = useFormContext();
-	const { SUID } = useFormContext();
-	const { connections } = useFormContext();
-	const { outconnections } = useFormContext();
-	const { showInboundTable } = useFormContext();
-	const { showOutboundTable } = useFormContext();
-
+	const { ikeVersion,
+			thirdParty,
+			dataCenter,
+			costumerPrimary,
+			firewall,
+			ritm,SUID,
+			connections,
+			outconnections,
+			showInboundTable,
+			showOutboundTable } = useFormContext();
+	
 	const createFile = () => {
 		const blob = new Blob([value], { type: 'text/plain;charset=utf-8' });
 		saveAs(blob, ritm + SUID + '.txt');

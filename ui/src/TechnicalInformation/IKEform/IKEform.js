@@ -20,10 +20,10 @@ const saLifetime = ["3600 sec", "86400 sec", "28800 sec"];
 const psk = ["PSK"];
 
 const IKEform = () => {
-  const { setEncryptionIKE } = useFormContext();
-  const { setDhgroupIKE } = useFormContext();
-  const { setHashrfIKE } = useFormContext();
-  const { setSalifetimeIKE } = useFormContext();
+  const { setEncryptionIKE,
+          setDhgroupIKE,
+          setHashrfIKE,
+          setSalifetimeIKE } = useFormContext();
 
   return (
     <div className="ikeIp-div">
