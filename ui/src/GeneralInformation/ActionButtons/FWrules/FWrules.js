@@ -155,7 +155,7 @@ const FirewallRules = () => {
 							<TextField
 								id="filled-multiline-static"
 								multiline
-								sx={ { width: '435px', height: '100%' } }
+								sx={ { width: '882px', height: '100%' } }
 								rows={ 80 }
 								value={ value }
 								onChange={ (e) => setValue(e.target.value) }

@@ -227,10 +227,10 @@ const PushConfig = () => {
       "\nno ip access-list extended "+SUID+
       "\nno crypto map aevpn XXX ipsec-isakmp"+
       NoImplementationPlanRoute()+
-      "\n!\nend\nwr mem"+
-      "\n\n---------------------\n"+
+      "\n!\nend\nwr mem\n\n"+
+      "---------------------------------------\n"+
       "-Rollback Validation-\n"+
-      "---------------------\n\n"+
+      "---------------------------------------\n\n"+
       "Verify that configuration was deleted from the device:"+
       "\n  #sh run | i "+SUID+
       "\n  #sh run | sec crypto map aevpn XXX ipsec-isakmp"+
@@ -357,9 +357,9 @@ const PushConfig = () => {
       "\nno crypto ikev2 profile "+SUID+
       NoImplementationPlanRoute()+
       "\n!\nend\nwr mem\n\n"+
-      "---------------------\n"+
+      "----------------------------------------\n"+
       "-Rollback Validation-\n"+
-      "---------------------"+
+      "----------------------------------------"+
       "\n\nVerify that configuration was deleted from the device:"+
       "\n  #sh run | i "+SUID+
       "\n  #sh run | sec crypto ikev2 keyring "+SUID+
@@ -440,7 +440,7 @@ const PushConfig = () => {
               <TextField
                 id="filled-multiline-static"
                 multiline
-                sx={{width: "435px", height:"100%"}}
+                sx={{width: "882px", height:"100%"}}
                 rows={80}
                 value={ value }
                 onChange={ (e) =>setValue( e.target.value )}
