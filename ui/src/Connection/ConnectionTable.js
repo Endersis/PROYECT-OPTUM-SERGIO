@@ -13,6 +13,7 @@ import { useFormContext } from "../contexts/FormContext";
 
 function ConnectionTable() {
   const {showInboundTable,setShowInboundTable,showOutboundTable,setShowOutboundTable }= useFormContext();
+  
   const handleClickOpen = (e) => {
     setShowInboundTable(e.target.checked);
   };

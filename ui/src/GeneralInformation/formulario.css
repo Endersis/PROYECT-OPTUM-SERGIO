@@ -17,10 +17,18 @@
     flex-grow: 0;
   }
   
+  .buttons-box {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+}
+
   .box-Information {
     display: flex;
     flex-direction: row;
-    align-items: flex-start;
+    justify-content: space-between;
+    align-items: center;
     gap: 10px;
     background-color: #ffffff;
   

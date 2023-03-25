@@ -18,15 +18,3 @@
     color: #FF612B;
 }
 
-.buttons-box {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 20px;
-}
-
-.button-push {
-    background: #002677;
-    border-radius: 25px;
-
-}

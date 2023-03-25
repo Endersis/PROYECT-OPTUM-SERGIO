@@ -4,6 +4,8 @@ import DateControl from "./Date";
 import "./formulario.css";
 import { Stack, TextField, Box } from '@mui/material';
 import { useFormContext } from "../contexts/FormContext";
+import PushConfig from "./ActionButtons/PushConfig/PushConfig";
+import FirewallRules from "./ActionButtons/FWrules/FWrules";
 
 const VPN = ["Routed-based", "Policy Based"];
 const Scope = ["ECC", "RNH"];
@@ -51,6 +53,10 @@ const GeneralInformation = () => {
     <Box className="form-container" sx={{ py: 12, px: 6 }}>
       <Box className="box-Information" sx={{ px: 6 }}>
         <h1 className="general-Information">General Information</h1>
+        <Box className="buttons-box">
+          <FirewallRules />
+          <PushConfig />
+        </Box>
       </Box>
       <Box className="box" sx={{ px: 6 }}>
         <div className="columns">
