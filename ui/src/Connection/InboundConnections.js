@@ -114,35 +114,51 @@ function InboundConnections() {
        
         <TableRow className="box-table" direction={{ xs: "column", sm: "row" }}>
           <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
-            <h1 className="typography">Partner source IP (Public)</h1>
+            <Typography variant="subtitle2" className="typography">
+              Partner Source IP (Private)
+            </Typography>
           </TableCell>
 
           <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
-            <h1 className="typography">Partner Source IP (Private)</h1>
+            <Typography variant="subtitle2" className="typography">
+              Partner Source IP (Public)
+            </Typography>
           </TableCell>
 
           <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
-            <h1 className="typography2">Optum Destination IP (Public)</h1>
+            <Typography variant="subtitle2" className="typography2">
+              Optum Destination IP (Public)
+            </Typography>
           </TableCell>
 
           <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
-            <h1 className="typography2">Optum Destination IP (Private)</h1>
+            <Typography variant="subtitle2" className="typography2">
+              Optum Destination IP (Private)
+            </Typography>
           </TableCell>
 
           <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
-            <h1 className="typography3">Protocol</h1>
+            <Typography variant="subtitle2" className="typography3">
+              Protocol
+            </Typography>
           </TableCell>
 
           <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
-            <h1 className="typography3">Ports</h1>
+            <Typography variant="subtitle2" className="typography3">
+              Ports
+            </Typography>
           </TableCell>
 
           <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
-            <h1 className="typography3">Descriptions</h1>
+            <Typography variant="subtitle2" className="typography3">
+              Description
+            </Typography>
           </TableCell>
 
           <TableCell className="text-table-actions" pt={4} pb={6} pl={4} pr={4}>
-            <h1 className="typography3">Actions</h1>
+            <Typography variant="subtitle2" className="typography3">
+              Actions
+            </Typography>
           </TableCell>
         </TableRow>
         
@@ -152,18 +168,10 @@ function InboundConnections() {
             .map((connection) => (
               <>
                 <TableRow key={connection.id}>
-                  <TableCell>
-                    {connection.PartnerSourceIpPublic || "N/A"}
-                  </TableCell>
-                  <TableCell>
-                    {connection.PartnerSourceIpPrivate || "N/A"}
-                  </TableCell>
-                  <TableCell>
-                    {connection.OptumDestinationIpPublic || "N/A"}
-                  </TableCell>
-                  <TableCell>
-                    {connection.OptumDestinationIpPrivate || "N/A"}
-                  </TableCell>
+                  <TableCell>{connection.PartnerSourceIpPrivate || "N/A"}</TableCell>
+                  <TableCell>{connection.PartnerSourceIpPublic || "N/A"}</TableCell>
+                  <TableCell>{connection.OptumDestinationIpPublic || "N/A"}</TableCell>
+                  <TableCell>{connection.OptumDestinationIpPrivate || "N/A"}</TableCell>
                   <TableCell>{connection.Protocol || "N/A"}</TableCell>
                   <TableCell>{connection.Ports || "N/A"}</TableCell>
                   <TableCell>{connection.Description || "N/A"}</TableCell>

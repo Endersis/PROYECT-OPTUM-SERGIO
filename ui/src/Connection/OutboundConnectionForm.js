@@ -57,21 +57,7 @@ return (
             className="stack-protocol"
             direction={{ xs: "column", sm: "row" }}
           >
-            <TextField
-             
-              name="PartnerDestinationIpPrivate"
-              label="Partner Destination IPs"
-              multiline
-              rows={4}
-              variant="filled"
-              value={connectionData.PartnerDestinationIpPrivate}
-              onChange={(e) =>
-                setConnectionData({
-                  ...connectionData,
-                  PartnerDestinationIpPrivate: e.target.value,
-                })
-              }
-            />
+          
 
             <TextField
               name="OptumSourceIpPrivate"
@@ -84,6 +70,21 @@ return (
                 setConnectionData({
                   ...connectionData,
                   OptumSourceIpPrivate: e.target.value,
+                })
+              }
+            />  
+            <TextField
+             
+              name="PartnerDestinationIpPrivate"
+              label="Partner Destination IPs"
+              multiline
+              rows={4}
+              variant="filled"
+              value={connectionData.PartnerDestinationIpPrivate}
+              onChange={(e) =>
+                setConnectionData({
+                  ...connectionData,
+                  PartnerDestinationIpPrivate: e.target.value,
                 })
               }
             />
@@ -104,6 +105,21 @@ return (
             direction={{ xs: "column", sm: "row" }}
           >
             <TextField
+              name="OptumSourcePublic"
+              label="Optum Source IPs"
+              multiline
+              rows={4}
+              variant="filled"
+              value={connectionData.OptumSourceIpPublic}
+              onChange={(e) =>
+                setConnectionData({
+                  ...connectionData,
+                  OptumSourceIpPublic: e.target.value,
+                })
+              }
+            />
+            
+            <TextField
        
               name="PartnerDestinationPublic"
               label="Partner Destination IPs"
@@ -115,21 +131,6 @@ return (
                 setConnectionData({
                   ...connectionData,
                   PartnerDestinationIpPublic: e.target.value,
-                })
-              }
-            />
-
-            <TextField
-              name="OptumSourcePublic"
-              label="Optum Source IPs"
-              multiline
-              rows={4}
-              variant="filled"
-              value={connectionData.OptumSourceIpPublic}
-              onChange={(e) =>
-                setConnectionData({
-                  ...connectionData,
-                  OptumSourceIpPublic: e.target.value,
                 })
               }
             />

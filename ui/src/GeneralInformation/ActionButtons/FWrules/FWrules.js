@@ -117,7 +117,7 @@ const FirewallRules = () => {
 					setValue(FWrulesTextField());
 				} }
 			>
-				EXPORT FW RULES
+				GENERATE FW RULES
 			</Button>
 			<Drawer
 				anchor="right"
