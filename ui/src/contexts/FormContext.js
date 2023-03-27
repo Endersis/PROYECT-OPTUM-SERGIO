@@ -29,7 +29,7 @@ export const FormProvider = ({ children }) => {
   const [salifetimeIKE, setSalifetimeIKE] = useState("");
   //General Information
   const [ritm, setRitm] = useState("");
-  const [date, setDate] = useState("");
+  const [date, setDate] = useState(null);
   const [thirdParty, setThirdParty] = useState("");
   const [dataCenter, setDataCenter] = useState("");
   const [eccEnginner, setEccEnginner] = useState("");
@@ -40,6 +40,7 @@ export const FormProvider = ({ children }) => {
   const [firewall, setFirewall] = useState("");
   const [SUID, setSUID] = useState("");
   const [dataCenterIp, setDataCenterIp] = useState("");
+  const [RNHtype,setRNHtype] = useState("")
   //CRUD
   const [showInboundTable, setShowInboundTable] = useState(false);
   const [showOutboundTable, setShowOutboundTable] = useState(false);
@@ -78,7 +79,8 @@ export const FormProvider = ({ children }) => {
                 firewall, setFirewall,
                 SUID, setSUID,
                 showInboundTable, setShowInboundTable,
-                showOutboundTable, setShowOutboundTable
+                showOutboundTable, setShowOutboundTable,
+                RNHtype,setRNHtype
               };
 
   return (
