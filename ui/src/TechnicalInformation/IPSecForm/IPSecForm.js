@@ -28,11 +28,11 @@ const validationSchema = Yup.object({
 
 const IPSecForm = () => {
   const [bytes, setBytes] = useState("");
-  const { psk, setPsk } = useFormContext();
-  const { setEncryptionIPSec } = useFormContext();
-  const { setPfsIPSec } = useFormContext();
-  const { setHashrfIPSec } = useFormContext();
-  const { setSalifetimeIPSec } = useFormContext();
+  const { psk,setPsk,
+          setEncryptionIPSec,
+          setPfsIPSec,
+          setHashrfIPSec,
+          setSalifetimeIPSec } = useFormContext();
 
   const PSK = (byte) => {
     var a = new Uint8Array(byte);

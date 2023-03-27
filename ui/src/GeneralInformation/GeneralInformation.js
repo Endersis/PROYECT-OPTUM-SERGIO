@@ -1,14 +1,32 @@
 import React, { useEffect } from "react";
-import { TextControl, SelectControl } from "./Formulario";
+import { TextControl } from "./Formulario";
 import DateControl from "./Date";
 import "./formulario.css";
-import { Stack, TextField, Box } from '@mui/material';
 import { useFormContext } from "../contexts/FormContext";
-const VPN = ["Routed-based", "Policy Based"];
-const Scope = ["ECC", "RNH"];
-const IKE = ["IKEv1", "IKEv2"];
-const DataCenter = ["CTC", "ELR", "PLY"];
-const RNHtype = ["Standard solution","Shared Solution"];
+import PushConfig from "./ActionButtons/PushConfig/PushConfig";
+import FirewallRules from "./ActionButtons/FWrules/FWrules";
+import * as Yup from 'yup';
+import { useFormik } from 'formik';
+import {
+	Box,
+	FormControl, FormHelperText,
+	InputLabel,
+	MenuItem,
+	Select,
+	Stack,
+	TextField,
+} from '@mui/material';
+
+const validationSchema = Yup.object({
+  ritmNumber: Yup.string().required('This field is required'),
+	thirdParty: Yup.string().required('This field is required'),
+	dataCenter: Yup.string().required('This field is required'),
+  vpnType: Yup.string().required('This field is required'),
+  scopeOfService: Yup.string().required('This field is required'),
+  ikeVersion: Yup.string().required('This field is required'),
+  RNHtype: Yup.string(),
+  BPN: Yup.string()
+});
 
 const GeneralInformation = () => {
   const { scopeOfService, setScopeOfService,
@@ -21,7 +39,8 @@ const GeneralInformation = () => {
           setIkeVersion,
           setBPN,
           setFirewall,
-          setSUID } = useFormContext();
+          setSUID,
+          setRNHtype } = useFormContext();
 
   useEffect(() => {
     if ((dataCenter === "CTC")) {
@@ -42,43 +61,77 @@ const GeneralInformation = () => {
       // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [thirdParty]);
 
+  const formik = useFormik({
+		initialValues: {
+			ritmNumber: '',
+      thirdParty: '',
+      dataCenter: '',
+      vpnType: '',
+      scopeOfService: 'ECC',
+			ikeVersion: '',
+      RNHtype:'',
+      BPN:''
+		},
+		validationSchema,
+		onSubmit() {
+			
+		}
+	});
+
   useEffect(() => {
-    setScopeOfService("ECC");
+    setRitm(formik.values.ritmNumber)
+    setThirdParty(formik.values.thirdParty)
+    setDataCenter(formik.values.dataCenter)
+    setVpnType(formik.values.vpnType)
+    setScopeOfService(formik.values.scopeOfService)
+    setIkeVersion(formik.values.ikeVersion)
+    setRNHtype(formik.values.RNHtype)
+    setBPN(formik.values.BPN)
       // eslint-disable-next-line react-hooks/exhaustive-deps
-  },[])
-  
- 
+  },[formik.values])
   return (
-    <>
+    <form onSubmit={formik.handleSubmit}>
     <Box className="form-container" sx={{ py: 12, px: 6 }}>
       <Box className="box-Information" sx={{ px: 6 }}>
         <h1 className="general-Information">General Information</h1>
+        <Box className="buttons-box">
+          <FirewallRules />
+          <PushConfig />
+        </Box>
       </Box>
       <Box className="box" sx={{ px: 6 }}>
         <div className="columns">
-          <TextControl
-           
-            wid="auto"
-            name="RITM Number"
-            id="RITM_Number"
-            onChange={(value) => setRitm(value) }
-          />
+          <TextField  
+            id="ritmNumber"
+						onChange={formik.handleChange}
+						value={formik.values.ritmNumber}
+						error={Boolean(formik.errors.ritmNumber)}
+						helperText={formik.errors.ritmNumber}
+					  label="RITM Number *" variant="standard" sx={{width:'246px'}} />          
           <DateControl name="DateControl" id="DateControl" />
-          <TextControl
-            wid="auto"
-            name="Third Party"
-            id="Third_party"
-            onChange={(value) =>{setThirdParty(value) }}
-          />
-          <SelectControl
-       
-            wid="auto"
-            name="Data Center"
-            id="Data_Center"
-            onChange={(value) => setDataCenter(value)}
-            option={DataCenter}
-
-          />
+          <TextField  
+            id="thirdParty"
+						onChange={formik.handleChange}
+						value={formik.values.thirdParty}
+						error={Boolean(formik.errors.thirdParty)}
+						helperText={formik.errors.thirdParty}
+					  label="Third Party *" variant="standard" sx={{width:'246px'}} /> 
+          <FormControl variant="standard" sx={{width:'246px'}}>
+								<InputLabel id="data-center-label">Data Center *</InputLabel>
+								<Select
+									labelId="data-center-label"
+									id="dataCenter"
+									onChange={(e) => formik.setFieldValue('dataCenter', e.target.value)}
+									value={formik.values.dataCenter}
+									error={Boolean(formik.errors.dataCenter)}
+									variant="standard"
+									label="Data Center">
+									<MenuItem value="ELR">ELR</MenuItem>
+									<MenuItem value="CTC">CTC</MenuItem>
+									<MenuItem value="PLY">PLY</MenuItem>
+								</Select>
+								<FormHelperText error>{formik.errors.dataCenter}</FormHelperText>
+					</FormControl>
         </div>
         <div className="columns">
           <TextControl
@@ -86,57 +139,85 @@ const GeneralInformation = () => {
             name="ECC Engineer"
             id="ECC_Engineer"
             onChange={(value) => setEccEnginner(value)} />
-          <SelectControl
-            wid="auto"
-            name="VPN Type"
-            option={VPN}
-            onChange={(value) => setVpnType(value)}
-            id="VPN_Type"
-
-          />
-          <SelectControl
-            wid="auto"
-            name="Scope of Service"
-            option={Scope}
-            onChange={(value) => setScopeOfService(value)}
-            id="Scope_of_Service"
-
-          />
-          <SelectControl
-            wid="auto"
-            name="IKE Version"
-            option={IKE}
-            onChange={(value) => setIkeVersion(value)}
-            id="IKE_Version"
-
-          />
-        
-
+          <FormControl variant="standard" sx={{width:'246px'}}>
+								<InputLabel id="vpn-type-label">VPN Type *</InputLabel>
+								<Select
+									labelId="vpn-type-label"
+									id="vpnType"
+									onChange={(e) => formik.setFieldValue('vpnType', e.target.value)}
+									value={formik.values.vpnType}
+									error={Boolean(formik.errors.vpnType)}
+									variant="standard"
+									label="VPN Type">
+									<MenuItem value="Routed-based">Routed-based</MenuItem>
+									<MenuItem value="Policy Based">"Policy Based"</MenuItem>
+								</Select>
+								<FormHelperText error>{formik.errors.vpnType}</FormHelperText>
+					</FormControl>
+          <FormControl variant="standard" sx={{width:'246px'}}>
+								<InputLabel id="scope-service-label">Scope Of Service *</InputLabel>
+								<Select
+									labelId="scope-service-label"
+									id="scopeOfService"
+                  defaultValue={"ECC"}
+									onChange={(e) => formik.setFieldValue('scopeOfService', e.target.value)}
+									value={formik.values.scopeOfService}
+									error={Boolean(formik.errors.scopeOfService)}
+									variant="standard"
+									label="Scope Of Service">
+									<MenuItem value="ECC">ECC</MenuItem>
+									<MenuItem value="RNH">RNH</MenuItem>
+								</Select>
+								<FormHelperText error>{formik.errors.scopeOfService}</FormHelperText>
+					</FormControl>
+          <FormControl variant="standard" sx={{width:'246px'}}>
+								<InputLabel id="ike-version-label">IKE Version *</InputLabel>
+								<Select
+									labelId="ike-version-label"
+									id="ikeVersion"
+									onChange={(e) => formik.setFieldValue('ikeVersion', e.target.value)}
+									value={formik.values.ikeVersion}
+									error={Boolean(formik.errors.ikeVersion)}
+									variant="standard"
+									label="IKE Version">
+									<MenuItem value="IKEv1">IKEv1</MenuItem>
+									<MenuItem value="IKEv2">IKEv2</MenuItem>
+								</Select>
+								<FormHelperText error>{formik.errors.ikeVersion}</FormHelperText>
+					</FormControl>
         </div>
 
         <Stack spacing={1} sx={{ width: "100%" }}>
           {scopeOfService === "RNH" && (
             <Box className="dropRNH">
               <TextField
-              id="Business_Partner_Name"
-              label="Business Partner Name"
-              variant="standard"
-              sx={{ width: "100%" }}
-              onChange={(e) => setBPN(e.target.value)}
+              onChange={formik.handleChange}
+              value={formik.values.BPN}
+              error={Boolean(formik.errors.BPN)}
+              helperText={formik.errors.BPN}
+              label="Business Partner Name" variant="standard" sx={{width:'786px'}}
             />
-              <SelectControl
-              wid="auto"
-              name="RNH Type"
-              option={RNHtype}
-              onChange={(value) => setIkeVersion(value)}
-              id="IKE_Version"
-            />
+            <FormControl variant="standard" sx={{width:'246px'}}>
+								<InputLabel id="rnh-type-label">RNH Type</InputLabel>
+								<Select
+									labelId="rnh-type-label"
+									id="RNHtype"
+									onChange={(e) => formik.setFieldValue('RNHtype', e.target.value)}
+									value={formik.values.RNHtype}
+									error={Boolean(formik.errors.RNHtype)}
+									variant="standard"
+									label="RNH Type">
+									<MenuItem value="Standard solution">Standard solution</MenuItem>
+									<MenuItem value="Shared Solution">Shared Solution</MenuItem>
+								</Select>
+								<FormHelperText error>{formik.errors.RNHtype}</FormHelperText>
+					  </FormControl>
             </Box>
           )}
         </Stack>
       </Box>
     </Box>
-    </>
+    </form>
   );
 };
 

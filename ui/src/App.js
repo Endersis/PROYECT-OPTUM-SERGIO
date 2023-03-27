@@ -2,7 +2,7 @@ import { ThemeProvider } from '@mui/material/styles';
 import { theme } from "./Theme";
 import { Box } from "@mui/system";
 import { FormProvider } from "./contexts/FormContext";
-import ActionButtons from "./ActionButtons/ActionButtons";
+import Title from './Title/Title';
 import GeneralInformation from "./GeneralInformation/GeneralInformation";
 import TechnicalInformation from "./TechnicalInformation/Technical";
 import Connections from "./Connection/Connections";
@@ -25,7 +25,7 @@ const App = () => {
       <FormProvider>
         <Container fixed>
           <Box className="container">
-            <ActionButtons />
+            <Title />
             <Box className="tabs-wrapper">
               <Tabs centered value={value} onChange={handleChange} aria-label="basic tabs example">
                 <Tab label="General Form" {...a11yTabProps(0)} />

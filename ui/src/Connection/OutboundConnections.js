@@ -120,45 +120,49 @@ function OutboundConnections() {
 
         <TableRow className="box-table" direction={{ xs: "column", sm: "row" }}>
           <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
-            <h1 className="typography">Optum source IP (Public)</h1>
+            <Typography variant="subtitle2" className="typography">
+              Optum Source IP (Private)
+            </Typography>
           </TableCell>
 
           <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
-            <h1 className="typography">Optum Source IP (Private)</h1>
+            <Typography variant="subtitle2" className="typography">
+              Optum Source IP (Public)
+            </Typography>
           </TableCell>
 
           <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="h7" component="h7" className="typography2">
+            <Typography variant="subtitle2" className="typography2">
               Partner Destination IP (Public)
             </Typography>
           </TableCell>
 
           <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="h7" component="h7" className="typography2">
+            <Typography variant="subtitle2" className="typography2">
               Partner Destination IP (Private)
             </Typography>
           </TableCell>
 
           <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="h7" component="h7" className="typography3">
+            <Typography variant="subtitle2" className="typography3">
               Protocol
             </Typography>
           </TableCell>
 
           <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="h7" component="h7" className="typography3">
+            <Typography variant="subtitle2" className="typography3">
               Ports
             </Typography>
           </TableCell>
 
           <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="h7" component="h7" className="typography3">
+            <Typography variant="subtitle2" className="typography3">
               Descriptions
             </Typography>
           </TableCell>
 
           <TableCell className="Text-Table-actions" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="h7" component="h7" className="typography3">
+            <Typography variant="subtitle2"  className="typography3">
               Actions
             </Typography>
           </TableCell>
@@ -169,16 +173,10 @@ function OutboundConnections() {
             .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
             .map((connection) => (
               <TableRow key={connection.id}>
+                <TableCell>{connection.OptumSourceIpPrivate || "N/A"}</TableCell>
                 <TableCell>{connection.OptumSourceIpPublic || "N/A"}</TableCell>
-                <TableCell>
-                  {connection.OptumSourceIpPrivate || "N/A"}
-                </TableCell>
-                <TableCell>
-                  {connection.PartnerDestinationIpPublic || "N/A"}
-                </TableCell>
-                <TableCell>
-                  {connection.PartnerDestinationIpPrivate || "N/A"}
-                </TableCell>
+                <TableCell>{connection.PartnerDestinationIpPublic || "N/A"}</TableCell>
+                <TableCell>{connection.PartnerDestinationIpPrivate || "N/A"}</TableCell>
                 <TableCell>{connection.Protocol || "N/A"}</TableCell>
                 <TableCell>{connection.Ports || "N/A"}</TableCell>
                 <TableCell>{connection.Description || "N/A"}</TableCell>
@@ -211,11 +209,10 @@ function OutboundConnections() {
             <Table className="table-no">
               <Box className="box-no-connection" py={4} px={4}>
                 <Typography
-                  variant="h7"
-                  component="h7"
+                  variant="body2"
                   className="no-connection"
                 >
-                  No outconnections registered
+                  No connections registered
                 </Typography>
               </Box>
             </Table>

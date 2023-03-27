@@ -23,6 +23,7 @@ const validationSchema = Yup.object({
 });
 
 const VpnInformation = () => {
+<<<<<<< HEAD
   const { setOptumVPN } = useFormContext();
   const { optumPrimary, setOptumPrimary } = useFormContext();
   const { setOptumSecondary } = useFormContext();
@@ -31,6 +32,17 @@ const VpnInformation = () => {
   const { setCostumerSecondary } = useFormContext();
   const { setDrconnection } = useFormContext();
   const { setBehindNAT } = useFormContext();
+=======
+  const { setOptumVPN,
+          optumPrimary,setOptumPrimary,
+          setOptumSecondary,
+          setCostumerVPN,
+          setCostumerPrimary,
+          setCostumerSecondary,
+          setDrconnection,
+          setBehindNAT } = useFormContext();
+  
+>>>>>>> 4ea9f353af3643d8ed1c37e8354375b7bbc80da0
 
   const formik = useFormik({
     initialValues: {

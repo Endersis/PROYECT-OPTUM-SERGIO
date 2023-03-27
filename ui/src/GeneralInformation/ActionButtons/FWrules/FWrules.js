@@ -5,24 +5,23 @@ import CloseIcon from '@mui/icons-material/Close';
 import './FWrules.css';
 import { TextField } from '@mui/material';
 import { saveAs } from 'file-saver';
-import { useFormContext } from '../../contexts/FormContext';
+import { useFormContext } from '../../../contexts/FormContext';
 
 const FirewallRules = () => {
 	const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 	const [value, setValue] = useState('');
 
-	const { ikeVersion } = useFormContext();
-	const { thirdParty } = useFormContext();
-	const { dataCenter } = useFormContext();
-	const { costumerPrimary } = useFormContext();
-	const { firewall } = useFormContext();
-	const { ritm } = useFormContext();
-	const { SUID } = useFormContext();
-	const { connections } = useFormContext();
-	const { outconnections } = useFormContext();
-	const { showInboundTable } = useFormContext();
-	const { showOutboundTable } = useFormContext();
-
+	const { ikeVersion,
+			thirdParty,
+			dataCenter,
+			costumerPrimary,
+			firewall,
+			ritm,SUID,
+			connections,
+			outconnections,
+			showInboundTable,
+			showOutboundTable } = useFormContext();
+	
 	const createFile = () => {
 		const blob = new Blob([value], { type: 'text/plain;charset=utf-8' });
 		saveAs(blob, ritm + SUID + '.txt');
@@ -99,11 +98,11 @@ const FirewallRules = () => {
 				'\n**********************!!!!!!!!!!!!!!!***********************' +
 				'\n******************OUTBOUND RULE*********************' +
 				'\nSource Host && Source Address: \n' + FWrulesConfig(outconnections, 'OptumSourceIpPrivate') +
-				'\nDestination Host : \n' + FWrulesConfigSUID(outconnections, 'PartnerDestinationIpPublic', SUID) +
-				'\nDestination Address : \n' + FWrulesConfig(outconnections, 'PartnerDestinationIpPublic') +
+				'\nDestination Host: \n' + FWrulesConfigSUID(outconnections, 'PartnerDestinationIpPublic', SUID) +
+				'\nDestination Address: \n' + FWrulesConfig(outconnections, 'PartnerDestinationIpPublic') +
 				'\nService/Port:\n' + FWrulesConfig(outconnections, 'Ports') +
 				'\nProtocol/AppID:\n' + FWrulesConfig(outconnections, 'Protocol') +
-				'\n ' + firewall + '_int01 and 02 please add new outbound rule for ' + SUID + '\n' : '')
+				'\nOn ' + firewall + '_int01 and 02 please add new outbound rule for ' + SUID + '\n' : '')
 
 		);
 	};
@@ -118,7 +117,7 @@ const FirewallRules = () => {
 					setValue(FWrulesTextField());
 				} }
 			>
-				EXPORT FW RULES
+				GENERATE FW RULES
 			</Button>
 			<Drawer
 				anchor="right"
@@ -155,7 +154,7 @@ const FirewallRules = () => {
 							<TextField
 								id="filled-multiline-static"
 								multiline
-								sx={ { width: '435px', height: '100%' } }
+								sx={ { width: '882px', height: '100%' } }
 								rows={ 80 }
 								value={ value }
 								onChange={ (e) => setValue(e.target.value) }
