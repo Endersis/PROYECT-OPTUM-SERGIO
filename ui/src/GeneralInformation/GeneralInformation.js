@@ -4,7 +4,6 @@ import DateControl from "./Date";
 import "./formulario.css";
 import { Stack, TextField, Box } from '@mui/material';
 import { useFormContext } from "../contexts/FormContext";
-
 const VPN = ["Routed-based", "Policy Based"];
 const Scope = ["ECC", "RNH"];
 const IKE = ["IKEv1", "IKEv2"];
@@ -47,7 +46,10 @@ const GeneralInformation = () => {
     setScopeOfService("ECC");
       // eslint-disable-next-line react-hooks/exhaustive-deps
   },[])
+  
+ 
   return (
+    <>
     <Box className="form-container" sx={{ py: 12, px: 6 }}>
       <Box className="box-Information" sx={{ px: 6 }}>
         <h1 className="general-Information">General Information</h1>
@@ -55,22 +57,24 @@ const GeneralInformation = () => {
       <Box className="box" sx={{ px: 6 }}>
         <div className="columns">
           <TextControl
+           
             wid="auto"
             name="RITM Number"
-            id="RITM-Number"
-            onChange={(value) => setRitm(value)}
+            id="RITM_Number"
+            onChange={(value) => setRitm(value) }
           />
           <DateControl name="DateControl" id="DateControl" />
           <TextControl
             wid="auto"
             name="Third Party"
-            id="Third-party"
-            onChange={(value) => setThirdParty(value)}
+            id="Third_party"
+            onChange={(value) =>{setThirdParty(value) }}
           />
           <SelectControl
+       
             wid="auto"
             name="Data Center"
-            id="Date-Center"
+            id="Data_Center"
             onChange={(value) => setDataCenter(value)}
             option={DataCenter}
 
@@ -80,14 +84,14 @@ const GeneralInformation = () => {
           <TextControl
             wid="auto"
             name="ECC Engineer"
-            id="ECC-Engineer"
+            id="ECC_Engineer"
             onChange={(value) => setEccEnginner(value)} />
           <SelectControl
             wid="auto"
             name="VPN Type"
             option={VPN}
             onChange={(value) => setVpnType(value)}
-            id="VPN-Type"
+            id="VPN_Type"
 
           />
           <SelectControl
@@ -95,7 +99,7 @@ const GeneralInformation = () => {
             name="Scope of Service"
             option={Scope}
             onChange={(value) => setScopeOfService(value)}
-            id="Scope-of-Service"
+            id="Scope_of_Service"
 
           />
           <SelectControl
@@ -103,16 +107,18 @@ const GeneralInformation = () => {
             name="IKE Version"
             option={IKE}
             onChange={(value) => setIkeVersion(value)}
-            id="IKE-Version"
+            id="IKE_Version"
 
           />
+        
+
         </div>
 
         <Stack spacing={1} sx={{ width: "100%" }}>
           {scopeOfService === "RNH" && (
             <Box className="dropRNH">
               <TextField
-              id="Business-Partner-Name"
+              id="Business_Partner_Name"
               label="Business Partner Name"
               variant="standard"
               sx={{ width: "100%" }}
@@ -123,13 +129,14 @@ const GeneralInformation = () => {
               name="RNH Type"
               option={RNHtype}
               onChange={(value) => setIkeVersion(value)}
-              id="IKE-Version"
+              id="IKE_Version"
             />
             </Box>
           )}
         </Stack>
       </Box>
     </Box>
+    </>
   );
 };
 

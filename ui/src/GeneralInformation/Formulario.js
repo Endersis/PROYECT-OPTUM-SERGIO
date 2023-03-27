@@ -3,11 +3,13 @@ import { Stack } from "@mui/system";
 import React, { useState } from "react";
 
 export const TextControl = (props)=> {
-  const{name, wid, id, onChange} = props;
+  const{name, wid, id, onChange,error,helperText} = props;
   return (
     <div>
       <Stack spacing={1} sx={{ width: "246px" }}>
         <TextField
+          helperText ={helperText}
+          error = {error}
           id={id}
           label={name}
           variant="standard"
@@ -19,7 +21,7 @@ export const TextControl = (props)=> {
   );
 }
 export const SelectControl =(props)=> {
-  const { wid, name, option, onChange, id } = props;
+  const { wid, name, option, onChange, id,error,helperText } = props;
   const [value, setValue] = useState("");
   const [inputValue, setInputValue] = useState("");
 
@@ -42,7 +44,9 @@ export const SelectControl =(props)=> {
           isOptionEqualToValue={(option, value) => option.value === value.value }
           disableCloseOnSelect
           options={option}
+          helperText ={helperText}
           sx={{ width: wid }}
+          error ={error}
           renderInput={(params) => (
             <TextField {...params} label={name} variant="standard" />
           )}
