@@ -8,7 +8,7 @@ import IpLabel from "../ui/IpLabel";
 import { useFormContext } from "../../contexts/FormContext";
 import * as Yup from "yup";
 import { useEffect } from "react";
-import { Button, FormControl } from "@mui/material";
+import { FormControl } from "@mui/material";
 
 
 const validationSchema = Yup.object({
@@ -23,16 +23,6 @@ const validationSchema = Yup.object({
 });
 
 const VpnInformation = () => {
-<<<<<<< HEAD
-  const { setOptumVPN } = useFormContext();
-  const { optumPrimary, setOptumPrimary } = useFormContext();
-  const { setOptumSecondary } = useFormContext();
-  const { setCostumerVPN } = useFormContext();
-  const { setCostumerPrimary } = useFormContext();
-  const { setCostumerSecondary } = useFormContext();
-  const { setDrconnection } = useFormContext();
-  const { setBehindNAT } = useFormContext();
-=======
   const { setOptumVPN,
           optumPrimary,setOptumPrimary,
           setOptumSecondary,
@@ -42,7 +32,6 @@ const VpnInformation = () => {
           setDrconnection,
           setBehindNAT } = useFormContext();
   
->>>>>>> 4ea9f353af3643d8ed1c37e8354375b7bbc80da0
 
   const formik = useFormik({
     initialValues: {

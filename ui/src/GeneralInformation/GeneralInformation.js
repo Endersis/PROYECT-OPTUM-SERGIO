@@ -150,7 +150,7 @@ const GeneralInformation = () => {
 									variant="standard"
 									label="VPN Type">
 									<MenuItem value="Routed-based">Routed-based</MenuItem>
-									<MenuItem value="Policy Based">"Policy Based"</MenuItem>
+									<MenuItem value="Policy Based">Policy Based</MenuItem>
 								</Select>
 								<FormHelperText error>{formik.errors.vpnType}</FormHelperText>
 					</FormControl>
