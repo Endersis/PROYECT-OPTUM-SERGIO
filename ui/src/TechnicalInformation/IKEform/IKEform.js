@@ -12,6 +12,7 @@ import {
   Select,
 } from "@mui/material";
 import { useEffect } from "react";
+import { useFormikContext } from '../../contexts/FormikContext';
 
 const validationSchema = Yup.object({
   encryptionIKE: Yup.string().required("This field is required"),
@@ -25,6 +26,7 @@ const validationSchema = Yup.object({
 const IKEform = () => {
   const { setEncryptionIKE, setDhgroupIKE, setHashrfIKE, setSalifetimeIKE } =
     useFormContext();
+  const { setIkeFormik } = useFormikContext();
 
   const formik = useFormik({
     initialValues: {
@@ -43,6 +45,7 @@ const IKEform = () => {
     setDhgroupIKE(formik.values.dhgroupIKE);
     setHashrfIKE(formik.values.hashrfIKE);
     setSalifetimeIKE(formik.values.salifetimeIKE);
+    setIkeFormik(formik);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [formik.values]);
 

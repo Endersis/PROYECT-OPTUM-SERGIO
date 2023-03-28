@@ -15,6 +15,7 @@ import Typography from "@mui/material/Typography";
 import { useFormContext } from "../../contexts/FormContext";
 import * as Yup from "yup";
 import { useFormik } from "formik";
+import { useFormikContext } from '../../contexts/FormikContext';
 const validationSchema = Yup.object({
   encryptionIpSec: Yup.string().required("This field is required"),
   pfsIp: Yup.string().required("This field is required"),
@@ -33,6 +34,7 @@ const IPSecForm = () => {
     setHashrfIPSec,
     setSalifetimeIPSec,
   } = useFormContext();
+  const { setIpSecFormik } = useFormikContext();
 
   const PSK = (byte) => {
     var a = new Uint8Array(byte);
@@ -52,7 +54,7 @@ const IPSecForm = () => {
     onSubmit() {},
   });
 
-  
+
 
   useEffect(() => {
     setEncryptionIPSec(formik.values.encryptionIpSec);
@@ -60,6 +62,7 @@ const IPSecForm = () => {
     setHashrfIPSec(formik.values.hashRFIpsSec);
     setSalifetimeIPSec(formik.values.salifetimeIpSec);
     setPsk(formik.values.psk);
+    setIpSecFormik(formik);
     //eslint-disable-next-line react-hooks/exhaustive-deps
   }, [formik.values]);
 
@@ -155,7 +158,7 @@ const IPSecForm = () => {
               value={formik.values.salifetimeIpSec}
               error={Boolean(formik.errors.salifetimeIpSec)}
               variant="standard"
-              label="salifetimeIpSec"  
+              label="salifetimeIpSec"
             >
               <MenuItem value="3600 sec">3600 sec</MenuItem>
               <MenuItem value="86400 sec">86400 sec</MenuItem>
