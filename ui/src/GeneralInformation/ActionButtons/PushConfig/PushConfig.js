@@ -6,11 +6,12 @@ import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
 import { TextField } from '@mui/material';
 import { useFormContext } from '../../../contexts/FormContext';
-import { useFormikContext } from '../../../contexts/FormikContext';
+import { useGlobalValidation } from '../../../hooks/useGlobalValidation';
 
 const PushConfig = () => {
 	const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 	const [value, setValue] = useState('');
+	const globalValidation = useGlobalValidation();
 
 	const {
 		scopeOfService,
@@ -30,13 +31,6 @@ const PushConfig = () => {
 		psk
 	} = useFormContext();
 
-	const {
-		generalInfoFormik,
-		vpnProfileFormik,
-		ikeFormik,
-		ipSecFormik,
-		setErrorsFlag
-	} = useFormikContext();
 
 	const createFile = () => {
 		const blob = new Blob([value], { type: 'text/plain;charset=utf-8' });
@@ -367,27 +361,6 @@ const PushConfig = () => {
 		);
 	};
 
-	const validateForms = () => {
-		const validationPromises = [
-			generalInfoFormik.validateForm(),
-			vpnProfileFormik.validateForm(),
-			ikeFormik.validateForm(),
-			ipSecFormik.validateForm()
-		];
-		setErrorsFlag(false);
-		Promise.allSettled(validationPromises).then((results) => {
-			const validForms = results.reduce((acc, form) => {
-				return acc + +(Object.keys(form.value).length === 0);
-			}, 0);
-			if (validForms === 4) {
-				setIsDrawerOpen(true);
-				setValue(PushConfigRules());
-			} else {
-				setErrorsFlag(true);
-			}
-		});
-	};
-
 	const PushConfigRules = () => {
 		if (scopeOfService === 'ECC' && ikeVersion === 'IKEv1') {
 			return ECCikev1Rules();
@@ -403,13 +376,20 @@ const PushConfig = () => {
 		}
 	};
 
+	const onPushConfiguration = () => {
+		globalValidation.validateForms(() => {
+			setIsDrawerOpen(true);
+			setValue(PushConfigRules());
+		});
+	};
+
 	return (
 		<>
 			<Button
 				variant="contained"
 				color="secondary"
 				sx={ { borderRadius: 6.25 } }
-				onClick={ validateForms }
+				onClick={ onPushConfiguration }
 			>
 				PUSH CONFIG
 			</Button>
