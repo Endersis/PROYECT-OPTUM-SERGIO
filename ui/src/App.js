@@ -13,6 +13,7 @@ import TabPanel, { a11yTabProps } from './utilities/TabPanel';
 import SendCommands from './SendCommands/SendCommands';
 import SwipeableViews from 'react-swipeable-views';
 import VpnConfigurationFinder from './VpnConfigurationFinder/VpnConfigurationFinder';
+import { FormikProvider } from './contexts/FormikContext';
 
 const App = () => {
   const [value, setValue] = useState(0);
@@ -39,8 +40,10 @@ const App = () => {
                 onChangeIndex={index => setValue(index)}
             >
               <TabPanel value={value} index={0} dir={theme.direction}>
-                <GeneralInformation />
-                <TechnicalInformation />
+                <FormikProvider>
+                  <GeneralInformation />
+                  <TechnicalInformation />
+                </FormikProvider>
                 <Connections />
               </TabPanel>
               <TabPanel value={value} index={1} dir={theme.direction}>
