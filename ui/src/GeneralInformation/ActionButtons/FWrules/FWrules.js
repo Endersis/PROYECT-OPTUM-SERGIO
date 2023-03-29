@@ -6,10 +6,12 @@ import './FWrules.css';
 import { TextField } from '@mui/material';
 import { saveAs } from 'file-saver';
 import { useFormContext } from '../../../contexts/FormContext';
+import { useGlobalValidation } from '../../../hooks/useGlobalValidation';
 
 const FirewallRules = () => {
 	const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 	const [value, setValue] = useState('');
+	const globalValidation = useGlobalValidation();
 
 	const { ikeVersion,
 			thirdParty,
@@ -21,7 +23,7 @@ const FirewallRules = () => {
 			outconnections,
 			showInboundTable,
 			showOutboundTable } = useFormContext();
-	
+
 	const createFile = () => {
 		const blob = new Blob([value], { type: 'text/plain;charset=utf-8' });
 		saveAs(blob, ritm + SUID + '.txt');
@@ -107,15 +109,19 @@ const FirewallRules = () => {
 		);
 	};
 
+	const onGenerateFWRules = () => {
+		globalValidation.validateForms(() => {
+			setIsDrawerOpen(true);
+			setValue(FWrulesTextField());
+		});
+	}
+
 	return (
 		<>
 			<Button
 				color="inherit"
 				sx={ { borderRadius: 6.25 } }
-				onClick={ () => {
-					setIsDrawerOpen(true);
-					setValue(FWrulesTextField());
-				} }
+				onClick={ onGenerateFWRules }
 			>
 				GENERATE FW RULES
 			</Button>

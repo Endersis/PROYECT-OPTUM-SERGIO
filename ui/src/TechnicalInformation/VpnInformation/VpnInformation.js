@@ -9,6 +9,7 @@ import { useFormContext } from "../../contexts/FormContext";
 import * as Yup from "yup";
 import { useEffect } from "react";
 import { FormControl } from "@mui/material";
+import { useFormikContext } from '../../contexts/FormikContext';
 
 
 const validationSchema = Yup.object({
@@ -31,7 +32,7 @@ const VpnInformation = () => {
           setCostumerSecondary,
           setDrconnection,
           setBehindNAT } = useFormContext();
-  
+  const { setVpnProfileFormik } = useFormikContext();
 
   const formik = useFormik({
     initialValues: {
@@ -49,9 +50,10 @@ const VpnInformation = () => {
     setOptumPrimary(formik.values.PrimaryPeerAddressOptum);
     setCostumerVPN(formik.values.costumerVpn);
     setCostumerPrimary(formik.values.PrimaryPeerAddressCostumer);
+    setVpnProfileFormik(formik);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [formik.values]);
-  
+
   useEffect(() => {
     if(formik.values.PrimaryPeerAddressOptum !== "")
     {formik.setFieldValue("PrimaryPeerAddressOptum", optumPrimary);}
@@ -82,7 +84,7 @@ const VpnInformation = () => {
               helperText={formik.errors.VPNApplianceOptum}
             />
             <TextField
-              
+
               label="Primary Peer Address"
               id="PrimaryPeerAddressOptum"
               variant="standard"
