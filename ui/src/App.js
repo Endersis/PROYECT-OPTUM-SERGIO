@@ -11,7 +11,6 @@ import { Container, Tab, Tabs } from '@mui/material';
 import { useState } from 'react';
 import TabPanel, { a11yTabProps } from './utilities/TabPanel';
 import SendCommands from './SendCommands/SendCommands';
-import SwipeableViews from 'react-swipeable-views';
 import VpnConfigurationFinder from './VpnConfigurationFinder/VpnConfigurationFinder';
 import { FormikProvider } from './contexts/FormikContext';
 
@@ -34,11 +33,6 @@ const App = () => {
                 <Tab label="VPN Configuration Finder" {...a11yTabProps(2)} />
               </Tabs>
             </Box>
-            <SwipeableViews
-                axis={theme.direction === 'rtl' ? 'x-reverse' : 'x'}
-                index={value}
-                onChangeIndex={index => setValue(index)}
-            >
               <TabPanel value={value} index={0} dir={theme.direction}>
                 <FormikProvider>
                   <GeneralInformation />
@@ -52,7 +46,6 @@ const App = () => {
               <TabPanel value={value} index={2} dir={theme.direction}>
                 <VpnConfigurationFinder />
               </TabPanel>
-            </SwipeableViews>
           </Box>
         </Container>
       </FormProvider>
