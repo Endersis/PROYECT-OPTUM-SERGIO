@@ -69,7 +69,7 @@ const VpnConfigurationFinder = () => {
 			if (response.status) {
 				setMessage(MESSAGES.SUCCESS);
 				setOperationStatus('success');
-				setOutput(response.data);
+				setOutput(response.data.result);
 			}
 		}).catch((error) => {
 			console.error(error);
