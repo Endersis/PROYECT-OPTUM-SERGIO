@@ -73,7 +73,7 @@ const SendCommands = () => {
         if (response?.status) {
           setMessage(MESSAGES.SUCCESS);
           setOperationStatus("success");
-          setOutput("Some testing output");
+          setOutput(response.data.result);
         }
       })
       .catch((error) => {
