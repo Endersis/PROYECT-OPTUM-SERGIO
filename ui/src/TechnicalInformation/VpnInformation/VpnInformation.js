@@ -24,19 +24,20 @@ const validationSchema = Yup.object({
 });
 
 const VpnInformation = () => {
-  const { setOptumVPN,
+  const { setOptumVPN,optumVPN,
           optumPrimary,setOptumPrimary,
           setOptumSecondary,
           setCostumerVPN,
           setCostumerPrimary,
           setCostumerSecondary,
           setDrconnection,
+          dataCenter,
           setBehindNAT } = useFormContext();
   const { setVpnProfileFormik } = useFormikContext();
 
   const formik = useFormik({
     initialValues: {
-      VPNApplianceOptum: "Cisco ASR 1001-R Router",
+      VPNApplianceOptum: "",
       PrimaryPeerAddressOptum: "",
       costumerVpn:"",
       PrimaryPeerAddressCostumer:""
@@ -55,10 +56,17 @@ const VpnInformation = () => {
   }, [formik.values]);
 
   useEffect(() => {
-    if(formik.values.PrimaryPeerAddressOptum !== "")
+    if(optumPrimary !== "")
     {formik.setFieldValue("PrimaryPeerAddressOptum", optumPrimary);}
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [optumPrimary]);
+
+  useEffect(() => {
+    if(optumVPN !== "")
+    {formik.setFieldValue("VPNApplianceOptum", optumVPN);}
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [optumVPN,dataCenter]);
+
   return (
     <FormControl onSubmit={formik.handleSubmit}>
       <Box className="vpn-container">
@@ -75,7 +83,7 @@ const VpnInformation = () => {
             </Typography>
             <TextField
               id="VPNApplianceOptum"
-              label="VPN Appliance"
+              label="VPN Appliance *"
               variant="standard"
               sx={{ width: "240px" }}
               onChange={formik.handleChange}
@@ -106,7 +114,7 @@ const VpnInformation = () => {
             </Typography>
             <TextField
               id="costumerVpn"
-              label="VPN Appliance*"
+              label="VPN Appliance *"
               variant="standard"
               sx={{ width: "240px" }}
               onChange={formik.handleChange}
