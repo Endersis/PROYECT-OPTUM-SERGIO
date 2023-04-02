@@ -68,19 +68,19 @@ const GeneralInformation = () => {
       setOptumPrimary("168.183.136.9");
     }else if (dataCenter === "CA777" && RNHtype === "Standard Solution") {
       setOptumPrimary("161.249.176.108");
-    }else if (dataCenter === "GA777"&&RNHtype === "Standard Solution") {
+    }else if (dataCenter === "GA777" && RNHtype === "Standard Solution") {
       setOptumPrimary("161.249.144.108");
-    }else if (dataCenter === "NJ777"&&RNHtype === "Standard Solution") {
+    }else if (dataCenter === "NJ777" && RNHtype === "Standard Solution") {
       setOptumPrimary("161.249.80.108");
-    }else if (dataCenter === "TX777"&&RNHtype === "Standard Solution") {
+    }else if (dataCenter === "TX777" && RNHtype === "Standard Solution") {
       setOptumPrimary("161.249.72.108");
-    }else if (dataCenter === "CA777"&&RNHtype === "Shared Solution") {
+    }else if (dataCenter === "CA777" && RNHtype === "Shared Solution") {
       setOptumPrimary("161.249.176.137");
-    }else if (dataCenter === "GA777"&&RNHtype === "Shared Solution") {
+    }else if (dataCenter === "GA777" && RNHtype === "Shared Solution") {
       setOptumPrimary("161.249.146.137");
-    }else if (dataCenter === "NJ777"&&RNHtype === "Shared Solution") {
+    }else if (dataCenter === "NJ777" && RNHtype === "Shared Solution") {
       setOptumPrimary("161.249.80.146");
-    }else if (dataCenter === "TX777"&&RNHtype === "Shared Solution") {
+    }else if (dataCenter === "TX777" && RNHtype === "Shared Solution") {
       setOptumPrimary("161.249.72.137");
     }
     
@@ -289,15 +289,31 @@ const GeneralInformation = () => {
           <Stack spacing={1} sx={{ width: "100%" }}>
             {scopeOfService === "RNH" && (
               <Box className="dropRNH">
-                <TextField
-                  onChange={formik.handleChange}
-                  value={formik.values.BPN}
-                  error={Boolean(formik.errors.BPN)}
-                  helperText={formik.errors.BPN}
-                  label="Business Partner Name"
-                  variant="standard"
-                  sx={{ width: "786px" }}
-                />
+                <FormControl variant="standard" sx={{ width: "786px" }}>
+                  <InputLabel
+                    error={Boolean(formik.errors.BPN)}
+                    id="BPN-type-label"
+                  >
+                    RNH Type
+                  </InputLabel>
+                  <Select
+                    labelId="BPN-type-label"
+                    id="RNHtype"
+                    onChange={(e) =>
+                      formik.setFieldValue("BPN", e.target.value)
+                    }
+                    value={formik.values.BPN}
+                    error={Boolean(formik.errors.BPN)}
+                    variant="standard"
+                    label="Business Partner Name"
+                  >
+                    <MenuItem value="SCA">SCA</MenuItem>
+                    <MenuItem value="Genoa">Genoa</MenuItem>
+                    <MenuItem value="LDMG">LDMG</MenuItem>
+                  </Select>
+                  <FormHelperText error>{formik.errors.BPN}</FormHelperText>
+                </FormControl>
+                
                 <FormControl variant="standard" sx={{ width: "246px" }}>
                   <InputLabel
                     error={Boolean(formik.errors.RNHtype)}
