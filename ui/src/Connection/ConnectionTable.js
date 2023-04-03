@@ -24,9 +24,9 @@ function ConnectionTable() {
 
   return (
     <>
-      <Box my= {0} ml= {0} mr= {0}  className="Container-Connections">
+      <Box my= {0} ml= {0} mr= {0}  className="container-connections">
         <Box m= {0}>
-          <h1 className="text-Connection">Connections</h1>
+          <h1 className="text-connection">Connections</h1>
         </Box>
       </Box>
 

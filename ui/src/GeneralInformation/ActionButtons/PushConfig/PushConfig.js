@@ -7,7 +7,11 @@ import CloseIcon from '@mui/icons-material/Close';
 import { TextField } from '@mui/material';
 import { useFormContext } from '../../../contexts/FormContext';
 import { useGlobalValidation } from '../../../hooks/useGlobalValidation';
-
+import { RulePreImplementation } from '../../../hooks/PushConfigHooks';
+import { ImplementationPlanRoute } from '../../../hooks/PushConfigHooks';
+import { NoImplementationPlanRoute } from '../../../hooks/PushConfigHooks';
+import { OutboundOSIpPublic } from '../../../hooks/PushConfigHooks';
+import { IntboundODIpPublic } from '../../../hooks/PushConfigHooks';
 const PushConfig = () => {
 	const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 	const [value, setValue] = useState('');
@@ -37,111 +41,12 @@ const PushConfig = () => {
 		saveAs(blob, 'Config' + SUID + '.txt');
 	};
 
-	const RulePreImplementation = () => {
-		let arrayValue = [];
-		let auxArray = [];
-		let value = '';
-		for (var i = 0; i < connections.length; i++) {
-			arrayValue.push(connections[i].PartnerSourceIpPublic.trim().split('\n'));
-		}
-		for (i = 0; i < outconnections.length; i++) {
-			arrayValue.push(outconnections[i].PartnerDestinationIpPublic.trim().split('\n'));
-		}
-		for (i = 0; i < arrayValue.length; i++) {
-			for (var n = 0; n < arrayValue[i].length; n++) {
-				auxArray.push(arrayValue[i][n]);
-			}
-		}
-		let setSinRepetidos = new Set(auxArray);
-		let arrayWO = Array.from(setSinRepetidos);
-		for (i = 0; i < arrayWO.length; i++) {
-			value = value + '\n  #sh run | i ' + arrayWO[i];
-		}
-		return value;
-	};
+	
 
-	const ImplementationPlanRoute = () => {
-		let arrayValue = [];
-		let auxArray = [];
-		let value = '';
-		for (var i = 0; i < connections.length; i++) {
-			arrayValue.push(connections[i].PartnerSourceIpPublic.trim().split('\n'));
-		}
-		for (i = 0; i < outconnections.length; i++) {
-			arrayValue.push(outconnections[i].PartnerDestinationIpPublic.trim().split('\n'));
-		}
-		for (i = 0; i < arrayValue.length; i++) {
-			for (let n = 0; n < arrayValue[i].length; n++) {
-				auxArray.push(arrayValue[i][n]);
-			}
-		}
-		let setSinRepetidos = new Set(auxArray);
-		let arrayWO = Array.from(setSinRepetidos);
-		for (i = 0; i < arrayWO.length; i++) {
-			value = value + '\nip route ' + arrayWO[i] + ' 255.255.255.255 ' + optumPrimary + ' name ' + SUID;
-		}
-		return value;
-	};
+	
 
-	const NoImplementationPlanRoute = () => {
-		let arrayValue = [];
-		let auxArray = [];
-		let value = '';
-		for (var i = 0; i < connections.length; i++) {
-			arrayValue.push(connections[i].PartnerSourceIpPublic.trim().split('\n'));
-		}
-		for (i = 0; i < outconnections.length; i++) {
-			arrayValue.push(outconnections[i].PartnerDestinationIpPublic.trim().split('\n'));
-		}
-		for (i = 0; i < arrayValue.length; i++) {
-			for (var n = 0; n < arrayValue[i].length; n++) {
-				auxArray.push(arrayValue[i][n]);
-			}
-		}
-		let setSinRepetidos = new Set(auxArray);
-		let arrayWO = Array.from(setSinRepetidos);
-		for (i = 0; i < arrayWO.length; i++) {
-			value = value + '\nno ip route ' + arrayWO[i] + ' 255.255.255.255 ' + optumPrimary + ' name ' + SUID;
-		}
-		return value;
-	};
+	
 
-	const OutboundOSIpPublic = () => {
-		let OSIpPublic = [];
-		let PDIpPublic = [];
-		let value = '';
-		for (var i = 0; i < outconnections.length; i++) {
-			OSIpPublic[i] = outconnections[i].OptumSourceIpPublic.trim().split('\n');
-			PDIpPublic[i] = outconnections[i].PartnerDestinationIpPublic.trim().split('\n');
-		}
-		for (i = 0; i < outconnections.length; i++) {
-			for (var n = 0; n < OSIpPublic[i].length; n++) {
-				for (var z = 0; z < PDIpPublic[i].length; z++) {
-					value = value + '\n  permit ip host ' + OSIpPublic[i][n] + ' host ' + PDIpPublic[i][z];
-				}
-			}
-		}
-		return value;
-	};
-
-	const IntboundODIpPublic = () => {
-		let ODIpPublic = [];
-		let PSIpPublic = [];
-		let value = '';
-		for (var i = 0; i < connections.length; i++) {
-			ODIpPublic[i] = connections[i].OptumDestinationIpPublic.trim().split('\n');
-			PSIpPublic[i] = connections[i].PartnerSourceIpPublic.trim().split('\n');
-		}
-		for (i = 0; i < connections.length; i++) {
-			for (var n = 0; n < ODIpPublic[i].length; n++) {
-				for (var z = 0; z < PSIpPublic[i].length; z++) {
-					value = value + '\n  permit ip host ' + ODIpPublic[i][n] + ' host ' + PSIpPublic[i][z];
-				}
-			}
-		}
-		return value;
-
-	};
 
 	const ECCikev1Rules = () => {
 		return (
@@ -159,7 +64,7 @@ const PushConfig = () => {
 			((costumerSecondary === '') ?
 				'\n  #sh run | i ' + costumerPrimary :
 				'\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-			RulePreImplementation() +
+			RulePreImplementation(connections, outconnections) +
 			'\n+Save current configuration\n' +
 			'  #terminal length 0\n' +
 			'  #sh run\n' +
@@ -177,8 +82,8 @@ const PushConfig = () => {
 				'\ncrypto isakmp key ' + psk + ' address ' + costumerPrimary :
 				'\ncrypto isakmp key ' + psk + ' address ' + costumerPrimary + '\ncrypto isakmp key ' + psk + ' address ' + costumerSecondary) +
 			'\nexit\n!\nip access-list extended ' + SUID +
-			IntboundODIpPublic() +
-			OutboundOSIpPublic() +
+			IntboundODIpPublic(connections) +
+			OutboundOSIpPublic(outconnections) +
 			'\nexit\n!\ncrypto map aevpn XXX ipsec-isakmp' +
 			'\n description ' + SUID +
 			((costumerSecondary === '') ?
@@ -188,7 +93,7 @@ const PushConfig = () => {
 			+ hashrfIPSec.replace(/[-]/g, '').toLowerCase() +
 			'\n match address ' + SUID +
 			'\nexit\n!' +
-			ImplementationPlanRoute() +
+			ImplementationPlanRoute(connections, outconnections, optumPrimary, SUID) +
 			'\n!\nend\nwr mem\n\n' +
 			'************************************\n' +
 			'-Validation Plan-\n' +
@@ -205,7 +110,7 @@ const PushConfig = () => {
 			((costumerSecondary === '') ?
 				'\n  #sh run | i ' + costumerPrimary :
 				'\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-			RulePreImplementation() +
+			RulePreImplementation(connections, outconnections) +
 			'\n\n************************************\n' +
 			'*Rollback Plan*\n' +
 			'************************************\n' +
@@ -213,7 +118,7 @@ const PushConfig = () => {
 			'\nno crypto isakmp key ' + psk + ' address ' + costumerPrimary +
 			'\nno ip access-list extended ' + SUID +
 			'\nno crypto map aevpn XXX ipsec-isakmp' +
-			NoImplementationPlanRoute() +
+			NoImplementationPlanRoute(connections, outconnections, SUID) +
 			'\n!\nend\nwr mem\n\n' +
 			'---------------------------------------\n' +
 			'-Rollback Validation-\n' +
@@ -224,7 +129,7 @@ const PushConfig = () => {
 			((costumerSecondary === '') ?
 				'\n  #sh run | i ' + costumerPrimary :
 				'\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-			RulePreImplementation() +
+			RulePreImplementation(connections, outconnections) +
 			'\n\n*Results should be the same as Pre-implementation'
 		);
 	};
@@ -248,7 +153,7 @@ const PushConfig = () => {
 			((costumerSecondary === '') ?
 				'\n  #sh run | i ' + costumerPrimary :
 				'\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-			RulePreImplementation() +
+			RulePreImplementation(connections, outconnections) +
 			'\n+Save current configuration\n' +
 			'  #terminal length 0\n' +
 			'  #sh run\n' +
@@ -296,8 +201,8 @@ const PushConfig = () => {
 			'\n  lifetime ' + salifetimeIKE.replace(/["sec"]/g, '').trim() +
 			'\nexit\n!' +
 			'\nip access-list extended ' + SUID +
-			IntboundODIpPublic() +
-			OutboundOSIpPublic() +
+			IntboundODIpPublic(connections) +
+			OutboundOSIpPublic(outconnections) +
 			'\nexit\n!' +
 			'\ncrypto map aevpn XXX ipsec-isakmp' +
 			'\n  description ' + SUID +
@@ -312,7 +217,7 @@ const PushConfig = () => {
 				'\n  pfs ' + pfsIPSec.replace(/["DH"]/g, '').trim().toLowerCase()) +
 			'\n  match address ' + SUID +
 			'\nexit\n!' +
-			ImplementationPlanRoute() +
+			ImplementationPlanRoute(connections, outconnections, optumPrimary, SUID) +
 			'\n!\nend\nwr mem\n\n' +
 			'************************************\n' +
 			'-Validation Plan-\n' +
@@ -332,7 +237,7 @@ const PushConfig = () => {
 			((costumerSecondary === '') ?
 				'\n  #sh run | i ' + costumerPrimary :
 				'\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-			RulePreImplementation() +
+			RulePreImplementation(connections, outconnections) +
 			'\n\n************************************\n' +
 			'*Rollback Plan*\n' +
 			'************************************\n' +
@@ -342,7 +247,7 @@ const PushConfig = () => {
 			'\nno crypto map aevpn XXX ipsec-isakmp ' +
 			'\nno crypto ikev2 keyring ' + SUID +
 			'\nno crypto ikev2 profile ' + SUID +
-			NoImplementationPlanRoute() +
+			NoImplementationPlanRoute(connections, outconnections, SUID) +
 			'\n!\nend\nwr mem\n\n' +
 			'----------------------------------------\n' +
 			'-Rollback Validation-\n' +
@@ -356,7 +261,7 @@ const PushConfig = () => {
 			((costumerSecondary === '') ?
 				'\n  #sh run | i ' + costumerPrimary :
 				'\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-			RulePreImplementation() +
+			RulePreImplementation(connections, outconnections) +
 			'\n\n*Results should be the same as Pre-implementation'
 		);
 	};
