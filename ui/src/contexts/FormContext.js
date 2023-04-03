@@ -47,7 +47,13 @@ export const FormProvider = ({ children }) => {
   const [showOutboundTable, setShowOutboundTable] = useState(false);
   const [connections, setConnections] = useState([]);
   const [outconnections, setOutconnections] = useState([]);
-
+  //Data
+  const [dataBPN, setDataBPN] = useState({
+      SCA: ['149.111.70.1','149.111.70.0/25','ae_sca','ae_shared_vpn','ae_sca'],
+      Genoa: ['149.111.78.1','149.111.78.1/25','ae_genoa','ae_shared_vpn','ae_genoa'],
+      LDMG: ['149.111.73.1','149.111.73.1/25','ae_dmg','ae_shared_vpn','ae_dmg']
+      });
+  
   const val = { optumVPN, setOptumVPN,
                 optumPrimary, setOptumPrimary,
                 optumSecondary, setOptumSecondary,
@@ -81,7 +87,8 @@ export const FormProvider = ({ children }) => {
                 SUID, setSUID,
                 showInboundTable, setShowInboundTable,
                 showOutboundTable, setShowOutboundTable,
-                RNHtype,setRNHtype
+                RNHtype,setRNHtype,
+                dataBPN,setDataBPN
               };
 
   return (
