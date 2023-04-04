@@ -7,16 +7,13 @@ import CloseIcon from '@mui/icons-material/Close';
 import { TextField } from '@mui/material';
 import { useFormContext } from '../../../contexts/FormContext';
 import { useGlobalValidation } from '../../../hooks/useGlobalValidation';
-import { RulePreImplementation } from '../../../hooks/PushConfigHooks';
-import { ImplementationPlanRoute } from '../../../hooks/PushConfigHooks';
-import { NoImplementationPlanRoute } from '../../../hooks/PushConfigHooks';
-import { OutboundOSIpPublic } from '../../../hooks/PushConfigHooks';
-import { IntboundODIpPublic } from '../../../hooks/PushConfigHooks';
+import { useECCikev1RulesPolicy } from '../../../hooks/BusineesRules/ECCikev1RulesHook';
+import { useECCikev2RulesPolicy } from '../../../hooks/BusineesRules/ECCikev2RulesHook';
+import { useRNHsharedPolicyIkev2 } from '../../../hooks/BusineesRules/RNHsharedPolicyHook';
 const PushConfig = () => {
 	const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 	const [value, setValue] = useState('');
 	const globalValidation = useGlobalValidation();
-
 	const {
 		scopeOfService,
 		connections,
@@ -39,8 +36,9 @@ const PushConfig = () => {
 		BPN,
 		ritm
 	} = useFormContext();
-
-
+	const ECCikev1RulesPolicy = useECCikev1RulesPolicy();
+	const ECCikev2RulesPolicy = useECCikev2RulesPolicy();
+	const rnhSharedPolicyIkev2 = useRNHsharedPolicyIkev2();
 
 	const createFile = () => {
 		const blob = new Blob([value], { type: 'text/plain;charset=utf-8' });
@@ -54,362 +52,18 @@ const PushConfig = () => {
 	
 
 
-	const ECCikev1RulesPolicy = () => {
-		return (
-			'************************************\n' +
-			'-Pre-implementation test plan-\n' +
-			'************************************\n\n' +
-			'+Verify that there is not a current configuration for that peer IP.' +
-			((costumerSecondary === '') ?
-				'\n  #show crypto ipsec sa peer ' + costumerPrimary :
-				'\n  #show crypto ipsec sa peer ' + costumerPrimary + '\n  #show crypto ipsec sa peer ' + costumerSecondary) +
-			((costumerSecondary === '') ?
-				'\n  #sh crypto isakmp sa | i ' + costumerPrimary :
-				'\n  #sh crypto isakmp sa | i ' + costumerPrimary + '\n  #sh crypto isakmp sa | i ' + costumerSecondary) +
-			'\n  #sh run | i ' + SUID +
-			((costumerSecondary === '') ?
-				'\n  #sh run | i ' + costumerPrimary :
-				'\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-			RulePreImplementation(connections, outconnections) +
-			'\n+Save current configuration\n' +
-			'  #terminal length 0\n' +
-			'  #sh run\n' +
-			'+See what is the next available cryptomap number\n' +
-			'  #sh run | i crypto map aevpn\n' +
-			'+How this change was tested prior to implementing?\n' +
-			'  There are other VPN tunnels for ' + thirdParty + ' that follows the same configuration.\n' +
-			'  I am using them as a template, modifying and adding new values\n!\n' +
-			'\n************************************\n' +
-			'-Implementation Plan-\n' +
-			'************************************\n\n' +
-			'PSK: ' + psk + '\n' +
-			'\nconf t\n!' +
-			((costumerSecondary === '') ?
-				'\ncrypto isakmp key ' + psk + ' address ' + costumerPrimary :
-				'\ncrypto isakmp key ' + psk + ' address ' + costumerPrimary + '\ncrypto isakmp key ' + psk + ' address ' + costumerSecondary) +
-			'\nexit\n!\nip access-list extended ' + SUID +
-			IntboundODIpPublic(connections) +
-			OutboundOSIpPublic(outconnections) +
-			'\nexit\n!\ncrypto map aevpn XXX ipsec-isakmp' +
-			'\n description ' + SUID +
-			((costumerSecondary === '') ?
-				'\n set peer ' + costumerPrimary :
-				'\n set peer ' + costumerPrimary + '\n set peer ' + costumerSecondary) +
-			'\n set transform-set ' + encryptionIPSec.replace(/[-]/g, '').toLowerCase() + '-'
-			+ hashrfIPSec.replace(/[-]/g, '').toLowerCase() +
-			'\n match address ' + SUID +
-			'\nexit\n!' +
-			ImplementationPlanRoute(connections, outconnections, optumPrimary, SUID) +
-			'\n!\nend\nwr mem\n\n' +
-			'************************************\n' +
-			'-Validation Plan-\n' +
-			'************************************\n' +
-			'\nVerify phase 1 and phase 2 are up:' +
-			((costumerSecondary === '') ?
-				'\n  #sh crypto ipsec sa peer ' + costumerPrimary :
-				'\n  #sh crypto ipsec sa peer ' + costumerPrimary + '\n  #sh crypto ipsec sa peer ' + costumerSecondary) +
-			((costumerSecondary === '') ?
-				'\n  #sh crypto isakmp sa | i ' + costumerPrimary :
-				'\n  #sh crypto isakmp sa | i ' + costumerPrimary + '\n  #sh crypto isakmp sa | i ' + costumerSecondary) +
-			'\n\nVerify that configuration was deployed to the device:' +
-			'\n  #sh run | i ' + SUID +
-			((costumerSecondary === '') ?
-				'\n  #sh run | i ' + costumerPrimary :
-				'\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-			RulePreImplementation(connections, outconnections) +
-			'\n\n************************************\n' +
-			'*Rollback Plan*\n' +
-			'************************************\n' +
-			'\n\nconf t\n!' +
-			'\nno crypto isakmp key ' + psk + ' address ' + costumerPrimary +
-			'\nno ip access-list extended ' + SUID +
-			'\nno crypto map aevpn XXX ipsec-isakmp' +
-			NoImplementationPlanRoute(connections, outconnections, SUID) +
-			'\n!\nend\nwr mem\n\n' +
-			'---------------------------------------\n' +
-			'-Rollback Validation-\n' +
-			'---------------------------------------\n\n' +
-			'Verify that configuration was deleted from the device:' +
-			'\n  #sh run | i ' + SUID +
-			'\n  #sh run | sec crypto map aevpn XXX ipsec-isakmp' +
-			((costumerSecondary === '') ?
-				'\n  #sh run | i ' + costumerPrimary :
-				'\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-			RulePreImplementation(connections, outconnections) +
-			'\n\n*Results should be the same as Pre-implementation'
-		);
-	};
+	
 
-	const ECCikev2RulesPolicy = () => {
-		return (
-			'************************************\n' +
-			'-Pre-implementation test plan-\n' +
-			'************************************\n' +
-			'+Verify that there is not a current configuration for that peer IP.' +
-			((costumerSecondary === '') ?
-				'\n  #show crypto ipsec sa peer ' + costumerPrimary :
-				'\n  #show crypto ipsec sa peer ' + costumerPrimary + '\n  #show crypto ipsec sa peer ' + costumerSecondary) +
-			((costumerSecondary === '') ?
-				'\n  #sh crypto ikev2 sa | i ' + costumerPrimary :
-				'\n  #sh crypto ikev2 sa | i ' + costumerPrimary + '\n  #sh crypto ikev2 sa | i ' + costumerSecondary) +
-			'\n  #sh run | i ' + SUID +
-			'\n  #sh run | sec crypto ikev2 keyring ' + SUID +
-			'\n  #sh run | sec crypto ikev2 profile ' + SUID +
-			'\n  #sh run | sec ip access-list extended ' + SUID +
-			((costumerSecondary === '') ?
-				'\n  #sh run | i ' + costumerPrimary :
-				'\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-			RulePreImplementation(connections, outconnections) +
-			'\n+Save current configuration\n' +
-			'  #terminal length 0\n' +
-			'  #sh run\n' +
-			'+See what is the next available cryptomap number\n' +
-			'  #sh run | i crypto map aevpn\n' +
-			'+How this change was tested prior to implementing?\n' +
-			'  There are other VPN tunnels for ' + thirdParty + ' that follows the same configuration.\n' +
-			'  I am using them as a template, modifying and adding new values\n!\n' +
-			'************************************\n' +
-			'-Implementation Plan-\n' +
-			'************************************\n' +
-			'PSK: ' + psk + '\n' +
-			'\nconf t\n!' +
-			'\ncrypto ikev2 keyring ' + SUID +
-			((costumerSecondary === '') ? (
-				'\n  peer ' + SUID +
-				'\n    description ' + SUID +
-				'\n    address ' + costumerPrimary +
-				'\n    pre-shared-key local ' + psk +
-				'\n    pre-shared-key remote ' + psk +
-				'\n  exit') : (
-				'\n  peer ' + SUID +
-				'\n    description ' + SUID +
-				'\n    address ' + costumerPrimary +
-				'\n    pre-shared-key local ' + psk +
-				'\n    pre-shared-key remote ' + psk +
-				'\n  !' +
-				'\n  peer ' + SUID + '_secondary' +
-				'\n    description ' + SUID + '_secondary' +
-				'\n    address ' + costumerSecondary +
-				'\n    pre-shared-key local ' + psk +
-				'\n    pre-shared-key remote ' + psk +
-				'\n  exit'
-			)) +
-			'\nexit\n!' +
-			'\ncrypto ikev2 profile ' + SUID +
-			'\n  description ' + SUID +
-			((costumerSecondary === '') ?
-				'\n  match identity remote address ' + costumerPrimary + ' 255.255.255.255' :
-				'\n  match identity remote address ' + costumerPrimary + ' 255.255.255.255' +
-				'\n  match identity remote address ' + costumerSecondary + ' 255.255.255.255') +
-			'\n  authentication local pre-share' +
-			'\n  authentication remote pre-share' +
-			'\n  keyring local ' + SUID +
-			'\n  lifetime ' + salifetimeIKE.replace(/["sec"]/g, '').trim() +
-			'\nexit\n!' +
-			'\nip access-list extended ' + SUID +
-			IntboundODIpPublic(connections) +
-			OutboundOSIpPublic(outconnections) +
-			'\nexit\n!' +
-			'\ncrypto map aevpn XXX ipsec-isakmp' +
-			'\n  description ' + SUID +
-			((costumerSecondary === '') ?
-				'\n  set peer ' + costumerPrimary :
-				'\n  set peer ' + costumerPrimary + '\n  set peer ' + costumerSecondary) +
-			'\n  set transform-set ' + encryptionIPSec.replace(/[-]/g, '').toLowerCase() + '-'
-			+ hashrfIPSec.replace(/[-]/g, '').toLowerCase() +
-			'\n  set security-association lifetime seconds ' + salifetimeIPSec.replace(/["sec"]/g, '').trim() +
-			'\n  set ikev2-profile ' + SUID +
-			((pfsIPSec === 'Disabled' || pfsIPSec === '') ? '' :
-				'\n  pfs ' + pfsIPSec.replace(/["DH"]/g, '').trim().toLowerCase()) +
-			'\n  match address ' + SUID +
-			'\nexit\n!' +
-			ImplementationPlanRoute(connections, outconnections, optumPrimary, SUID) +
-			'\n!\nend\nwr mem\n\n' +
-			'************************************\n' +
-			'-Validation Plan-\n' +
-			'************************************\n' +
-			'Verify phase 1 and phase 2 are up:' +
-			((costumerSecondary === '') ?
-				'\n  #sh crypto ikev2 sa | i ' + costumerPrimary :
-				'\n  #sh crypto ikev2 sa | i ' + costumerPrimary + '\n  #sh crypto ikev2 sa | i ' + costumerSecondary) +
-			((costumerSecondary === '') ?
-				'\n  #sh crypto ipsec sa peer ' + costumerPrimary :
-				'\n  #sh crypto ipsec sa peer ' + costumerPrimary + '\n  #sh crypto ipsec sa peer ' + costumerSecondary) +
-			'\n\nVerify that configuration was deployed to the device:' +
-			'\n  #sh run | i ' + SUID +
-			'\n  #sh run | sec crypto ikev2 keyring ' + SUID +
-			'\n  #sh run | sec crypto ikev2 profile ' + SUID +
-			'\n  #sh run | sec ip access-list extended ' + SUID +
-			((costumerSecondary === '') ?
-				'\n  #sh run | i ' + costumerPrimary :
-				'\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-			RulePreImplementation(connections, outconnections) +
-			'\n\n************************************\n' +
-			'*Rollback Plan*\n' +
-			'************************************\n' +
-			'\nconf t' +
-			'\n!' +
-			'\nno ip access-list extended ' + SUID +
-			'\nno crypto map aevpn XXX ipsec-isakmp ' +
-			'\nno crypto ikev2 keyring ' + SUID +
-			'\nno crypto ikev2 profile ' + SUID +
-			NoImplementationPlanRoute(connections, outconnections, SUID) +
-			'\n!\nend\nwr mem\n\n' +
-			'----------------------------------------\n' +
-			'-Rollback Validation-\n' +
-			'----------------------------------------' +
-			'\n\nVerify that configuration was deleted from the device:' +
-			'\n  #sh run | i ' + SUID +
-			'\n  #sh run | sec crypto ikev2 keyring ' + SUID +
-			'\n  #sh run | sec crypto ikev2 profile ' + SUID +
-			'\n  #sh run | sec ip access-list extended ' + SUID +
-			'\n  #sh run | sec crypto map aevpn XXX ipsec-isakmp' +
-			((costumerSecondary === '') ?
-				'\n  #sh run | i ' + costumerPrimary :
-				'\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-			RulePreImplementation(connections, outconnections) +
-			'\n\n*Results should be the same as Pre-implementation'
-		);
-	};
+	
     
-    const RNHsharedPolicyIkev2 = () => {
-		return (
-			'************************************\n' +
-			'-Pre-implementation test plan-\n' +
-			'************************************\n' +
-			'+Verify that there is not a current configuration for that peer IP.' +
-			((costumerSecondary === '') ?
-				'\n  #show crypto ipsec sa peer ' + costumerPrimary :
-				'\n  #show crypto ipsec sa peer ' + costumerPrimary + '\n  #show crypto ipsec sa peer ' + costumerSecondary) +
-			((costumerSecondary === '') ?
-				'\n  #sh crypto ikev2 sa | i ' + costumerPrimary :
-				'\n  #sh crypto ikev2 sa | i ' + costumerPrimary + '\n  #sh crypto ikev2 sa | i ' + costumerSecondary) +
-			'\n  #sh run | i ' + dataBPN[BPN][2]+'_'+ SUID +
-			'\n  #sh run | sec crypto ikev2 keyring '+ dataBPN[BPN][2] + '_' + SUID +
-			'\n  #sh run | sec crypto ikev2 profile '+ dataBPN[BPN][2] + '_' + SUID +
-			'\n  #sh run | sec ip access-list extended '+ dataBPN[BPN][2] + '_' + SUID +
-			((costumerSecondary === '') ?
-				'\n  #sh run | i ' + costumerPrimary :
-				'\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-			RulePreImplementation() +
-			'\n+Save current configuration\n' +
-			'  #terminal length 0\n' +
-			'  #sh run\n' +
-			'+See what is the next available cryptomap number\n' +
-			'  #sh run | i crypto map aeshared\n' +
-			'+How this change was tested prior to implementing?\n' +
-			'  There are other VPN tunnels for ' + BPN + ' that follows the same configuration.\n' +
-			'  I am using them as a template, modifying and adding new values\n!\n' +
-			'************************************\n' +
-			'-Implementation Plan-\n' +
-			'************************************\n' +
-			'PSK: ' + psk + '\n' +
-			'\nconf t\n!' +
-			'\ncrypto ikev2 keyring ' + dataBPN[BPN][2] + '_' + SUID +
-			((costumerSecondary === '') ? (
-				'\n  peer ' + dataBPN[BPN][2] + '_' + SUID +
-				'\n    description ' + dataBPN[BPN][2] + '_' + SUID +
-				'\n    address ' + costumerPrimary +
-				'\n    pre-shared-key local ' + psk +
-				'\n    pre-shared-key remote ' + psk +
-				'\n  exit') : (
-				'\n  peer ' + dataBPN[BPN][2] + '_' + SUID +
-				'\n    description ' + dataBPN[BPN][2] + '_' + SUID +
-				'\n    address ' + costumerPrimary +
-				'\n    pre-shared-key local ' + psk +
-				'\n    pre-shared-key remote ' + psk +
-				'\n  !' +
-				'\n  peer ' + dataBPN[BPN][2] + '_' + SUID + '_secondary' +
-				'\n    description ' + dataBPN[BPN][2] + '_' + SUID + '_secondary' +
-				'\n    address ' + costumerSecondary +
-				'\n    pre-shared-key local ' + psk +
-				'\n    pre-shared-key remote ' + psk +
-				'\n  exit'
-			)) +
-			'\nexit\n!' +
-			'\ncrypto ikev2 profile ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n  description ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n  match fvrf ae_shared_vpn'+
-			((costumerSecondary === '') ?
-				'\n  match identity remote address ' + costumerPrimary + ' 255.255.255.255' :
-				'\n  match identity remote address ' + costumerPrimary + ' 255.255.255.255' +
-				'\n  match identity remote address ' + costumerSecondary + ' 255.255.255.255') +
-			'\n  authentication local pre-share' +
-			'\n  authentication remote pre-share' +
-			'\n  keyring local ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n  lifetime ' + salifetimeIKE.replace(/["sec"]/g, '').trim() +
-			'\n  ivrf ae_shared_vpn'+
-			'\nexit\n!' +
-			'\nip access-list extended ' + dataBPN[BPN][2] + '_' + SUID +
-			IntboundODIpPublic() +
-			OutboundOSIpPublic() +
-			'\nexit\n!' +
-			'\ncrypto map aevpn XXX ipsec-isakmp' +
-			'\n  description ' + dataBPN[BPN][2] + '_' + SUID +
-			((costumerSecondary === '') ?
-				'\n  set peer ' + costumerPrimary :
-				'\n  set peer ' + costumerPrimary + '\n  set peer ' + costumerSecondary) +
-			'\n  set transform-set ' + encryptionIPSec.replace(/[-]/g, '').toLowerCase() + '-'
-			+ hashrfIPSec.replace(/[-]/g, '').toLowerCase() +
-			'\n  set security-association lifetime seconds ' + salifetimeIPSec.replace(/["sec"]/g, '').trim() +
-			'\n  set ikev2-profile ' + dataBPN[BPN][2] + '_' + SUID +
-			((pfsIPSec === 'Disabled' || pfsIPSec === '') ? '' :
-				'\n  pfs ' + pfsIPSec.replace(/["DH"]/g, '').trim().toLowerCase()) +
-			'\n  match address ' + dataBPN[BPN][2] + '_' + SUID +
-			'\nexit\n!' +
-			'\nend\nwr mem\n\n' +
-			'************************************\n' +
-			'-Validation Plan-\n' +
-			'************************************\n' +
-			'Verify phase 1 and phase 2 are up:' +
-			((costumerSecondary === '') ?
-				'\n  #sh crypto ikev2 sa | i ' + costumerPrimary :
-				'\n  #sh crypto ikev2 sa | i ' + costumerPrimary + '\n  #sh crypto ikev2 sa | i ' + costumerSecondary) +
-			((costumerSecondary === '') ?
-				'\n  #sh crypto ipsec sa peer ' + costumerPrimary :
-				'\n  #sh crypto ipsec sa peer ' + costumerPrimary + '\n  #sh crypto ipsec sa peer ' + costumerSecondary) +
-			'\n\nVerify that configuration was deployed to the device:' +
-			'\n  #sh run | i ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n  #sh run | sec crypto ikev2 keyring ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n  #sh run | sec crypto ikev2 profile ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n  #sh run | sec ip access-list extended ' + dataBPN[BPN][2] + '_' + SUID +
-			((costumerSecondary === '') ?
-				'\n  #sh run | i ' + costumerPrimary :
-				'\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-			RulePreImplementation() +
-			'\n\n************************************\n' +
-			'*Rollback Plan*\n' +
-			'************************************\n' +
-			'\nconf t' +
-			'\n!' +
-			'\nno ip access-list extended ' + dataBPN[BPN][2] + '_' + SUID +
-			'\nno crypto map aeshared XXX ipsec-isakmp ' +
-			'\nno crypto ikev2 keyring ' + dataBPN[BPN][2] + '_' + SUID +
-			'\nno crypto ikev2 profile ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n!\nend\nwr mem\n\n' +
-			'----------------------------------------\n' +
-			'-Rollback Validation-\n' +
-			'----------------------------------------' +
-			'\n\nVerify that configuration was deleted from the device:' +
-			'\n  #sh run | i ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n  #sh run | sec crypto ikev2 keyring ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n  #sh run | sec crypto ikev2 profile ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n  #sh run | sec ip access-list extended ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n  #sh run | sec crypto map aeshared XXX ipsec-isakmp' +
-			((costumerSecondary === '') ?
-				'\n  #sh run | i ' + costumerPrimary :
-				'\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-			RulePreImplementation() +
-			'\n\n*Results should be the same as Pre-implementation'
-		);
-	};
+    
 
 	const PushConfigRules = () => {
 		if (scopeOfService === 'ECC' && ikeVersion === 'IKEv1' && vpnType === 'Policy-Based') {
-			return ECCikev1RulesPolicy();
+			return ECCikev1RulesPolicy;
 		}
 		if (scopeOfService === 'ECC' && ikeVersion === 'IKEv2' && vpnType === 'Policy-Based') {
-			return ECCikev2RulesPolicy();
+			return ECCikev2RulesPolicy;
 		}
 		if (scopeOfService === 'ECC' && ikeVersion === 'IKEv1' && vpnType === 'Route-Based') {
 			return;
@@ -433,7 +87,7 @@ const PushConfig = () => {
 			return;
 		}
 		if (scopeOfService === 'RNH' && ikeVersion === 'IKEv2' && vpnType === 'Policy-Based' && RNHtype === "Shared Solution") {
-			return RNHsharedPolicyIkev2();
+			return rnhSharedPolicyIkev2;
 		}
 		if (scopeOfService === 'RNH' && ikeVersion === 'IKEv1' && vpnType === 'Route-Based' && RNHtype === "Shared Solution") {
 			return;

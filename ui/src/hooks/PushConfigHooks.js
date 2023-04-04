@@ -1,4 +1,4 @@
-export const RulePreImplementation = (connections,outconnections) => {
+export const useRulePreImplementation = (connections,outconnections) => {
     let arrayValue = [];
     let auxArray = [];
     let value = '';
@@ -22,7 +22,7 @@ export const RulePreImplementation = (connections,outconnections) => {
 };
 
 
-export const ImplementationPlanRoute = (connections, outconnections, optumPrimary, SUID) => {
+export const useImplementationPlanRoute = (connections, outconnections, optumPrimary, SUID) => {
     let arrayValue = [];
     let auxArray = [];
     let value = '';
@@ -45,7 +45,7 @@ export const ImplementationPlanRoute = (connections, outconnections, optumPrimar
     return value;
 };
 
-export const NoImplementationPlanRoute = (connections,outconnections,optumPrimary,SUID) => {
+export const useNoImplementationPlanRoute = (connections,outconnections,optumPrimary,SUID) => {
     let arrayValue = [];
     let auxArray = [];
     let value = '';
@@ -68,7 +68,7 @@ export const NoImplementationPlanRoute = (connections,outconnections,optumPrimar
     return value;
 };
 
-export const OutboundOSIpPublic = (outconnections) => {
+export const useOutboundOSIpPublic = (outconnections) => {
     let OSIpPublic = [];
     let PDIpPublic = [];
     let value = '';
@@ -86,7 +86,7 @@ export const OutboundOSIpPublic = (outconnections) => {
     return value;
 };
 
-export const IntboundODIpPublic = (connections) => {
+export const useIntboundODIpPublic = (connections) => {
     let ODIpPublic = [];
     let PSIpPublic = [];
     let value = '';
