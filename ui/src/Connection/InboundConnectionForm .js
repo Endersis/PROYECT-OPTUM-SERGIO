@@ -25,7 +25,6 @@ const InboundConnectionForm = forwardRef((props, ref) => {
   });
   useImperativeHandle(ref, () => ({
     loadData: (connectionData) => {
-      console.log("connection data", connectionData);
       setConnectionData({
         ...connectionData,
       });
@@ -45,11 +44,9 @@ const InboundConnectionForm = forwardRef((props, ref) => {
 
   return (
     <>
-      <Dialog handleClose={handleClose} open={open}>
+      <Dialog open={open}>
         <DialogTitle className="dialog-content" px={6}>
-          <Typography variant="h6" >
             New Inbound Connection
-          </Typography>
         </DialogTitle>
         <DialogContent mt={-4}>
           <Box className="box-pop-private">
@@ -100,7 +97,7 @@ const InboundConnectionForm = forwardRef((props, ref) => {
 
           <Box className="box-pop-private" pt={4}>
             <Typography
-              variant="h7"
+              variant="subtitle2"
               pt={4}
               pb={1}
               className="public-connection-text"

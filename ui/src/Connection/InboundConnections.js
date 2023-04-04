@@ -13,6 +13,7 @@ import {
   TableRow,
   TablePagination,
   Table,
+  TableHead,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import ClearIcon from "@mui/icons-material/Clear";
@@ -111,118 +112,143 @@ function InboundConnections() {
           open={open}
           handleSaveDialog={handleSave}
         />
-       
-        <TableRow className="box-table" direction={{ xs: "column", sm: "row" }}>
-          <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="subtitle2" className="typography">
-              Partner Source IP (Private)
-            </Typography>
-          </TableCell>
+        <Table>
+          <TableHead>
+          <TableRow
+            className="box-table"
+            direction={{ xs: "column", sm: "row" }}
+          >
+            <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
+              <Typography variant="subtitle2" className="typography">
+                Partner Source IP (Private)
+              </Typography>
+            </TableCell>
 
-          <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="subtitle2" className="typography">
-              Partner Source IP (Public)
-            </Typography>
-          </TableCell>
+            <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
+              <Typography variant="subtitle2" className="typography">
+                Partner Source IP (Public)
+              </Typography>
+            </TableCell>
 
-          <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="subtitle2" className="typography2">
-              Optum Destination IP (Public)
-            </Typography>
-          </TableCell>
+            <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
+              <Typography variant="subtitle2" className="typography2">
+                Optum Destination IP (Public)
+              </Typography>
+            </TableCell>
 
-          <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="subtitle2" className="typography2">
-              Optum Destination IP (Private)
-            </Typography>
-          </TableCell>
+            <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
+              <Typography variant="subtitle2" className="typography2">
+                Optum Destination IP (Private)
+              </Typography>
+            </TableCell>
 
-          <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="subtitle2" className="typography3">
-              Protocol
-            </Typography>
-          </TableCell>
+            <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
+              <Typography variant="subtitle2" className="typography3">
+                Protocol
+              </Typography>
+            </TableCell>
 
-          <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="subtitle2" className="typography3">
-              Ports
-            </Typography>
-          </TableCell>
+            <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
+              <Typography variant="subtitle2" className="typography3">
+                Ports
+              </Typography>
+            </TableCell>
 
-          <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="subtitle2" className="typography3">
-              Description
-            </Typography>
-          </TableCell>
+            <TableCell className="text-table" pt={4} pb={6} pl={4} pr={4}>
+              <Typography variant="subtitle2" className="typography3">
+                Description
+              </Typography>
+            </TableCell>
 
-          <TableCell className="text-table-actions" pt={4} pb={6} pl={4} pr={4}>
-            <Typography variant="subtitle2" className="typography3">
-              Actions
-            </Typography>
-          </TableCell>
-        </TableRow>
-        
-        <TableBody>
-          {connections
-            .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-            .map((connection) => (
-              <>
-                <TableRow key={connection.id}>
-                  <TableCell>{connection.PartnerSourceIpPrivate || "N/A"}</TableCell>
-                  <TableCell>{connection.PartnerSourceIpPublic || "N/A"}</TableCell>
-                  <TableCell>{connection.OptumDestinationIpPublic || "N/A"}</TableCell>
-                  <TableCell>{connection.OptumDestinationIpPrivate || "N/A"}</TableCell>
-                  <TableCell>{connection.Protocol || "N/A"}</TableCell>
-                  <TableCell>{connection.Ports || "N/A"}</TableCell>
-                  <TableCell>{connection.Description || "N/A"}</TableCell>
-                  <TableCell className="actions-crud" p={4}>
-                    <Box className="action-box">
-                      <Fab
-                        size="small"
-                        color="success"
-                        aria-label="Edit"
-                        onClick={() => handleEdit(connection.id)}
-                      >
-                        <EditIcon />
-                      </Fab>
+            <TableCell
+              className="text-table-actions"
+              pt={4}
+              pb={6}
+              pl={4}
+              pr={4}
+            >
+              <Typography variant="subtitle2" className="typography3">
+                Actions
+              </Typography>
+            </TableCell>
+          </TableRow>
+          </TableHead>
+          <TableBody>
+            {connections
+              .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+              .map((connection) => (
+                  <TableRow key={connection.id}>
+                    <TableCell>
+                      {connection.PartnerSourceIpPrivate || "N/A"}
+                    </TableCell>
+                    <TableCell>
+                      {connection.PartnerSourceIpPublic || "N/A"}
+                    </TableCell>
+                    <TableCell>
+                      {connection.OptumDestinationIpPublic || "N/A"}
+                    </TableCell>
+                    <TableCell>
+                      {connection.OptumDestinationIpPrivate || "N/A"}
+                    </TableCell>
+                    <TableCell>{connection.Protocol || "N/A"}</TableCell>
+                    <TableCell>{connection.Ports || "N/A"}</TableCell>
+                    <TableCell>{connection.Description || "N/A"}</TableCell>
+                    <TableCell className="actions-crud" p={4}>
+                      <Box component="span" className="action-box">
+                        <Fab
+                          size="small"
+                          color="success"
+                          aria-label="Edit"
+                          onClick={() => handleEdit(connection.id)}
+                        >
+                          <EditIcon />
+                        </Fab>
 
-                      <Fab
-                        mx={4}
-                        size="small"
-                        color="error"
-                        aria-label="Delete"
-                        onClick={() => handleDelete(connection.id)}
-                      >
-                        <ClearIcon />
-                      </Fab>
-                    </Box>
-                  </TableCell>
-                </TableRow>
-                
-              </>
-            ))}
-        </TableBody>
-        <Box  onClose={handleConnection}>
+                        <Fab
+                          mx={4}
+                          size="small"
+                          color="error"
+                          aria-label="Delete"
+                          onClick={() => handleDelete(connection.id)}
+                        >
+                          <ClearIcon />
+                        </Fab>
+                      </Box>
+                    </TableCell>
+                  </TableRow>
+              ))}
+          </TableBody>
+        </Table>
+
+        <Box onClose={handleConnection}>
           {openOut && (
             <Table className="table-no">
-              <Box className="box-no-connection" py={4} px={4}>
-                <h1 className="no-connection">No connections registered</h1>
+              <Box
+                component="tbody"
+                className="box-no-connection"
+                py={4}
+                px={4}
+              ><tr>
+                <td>
+                  <h1 className="no-connection">No connections registered</h1>
+                </td>
+              </tr>
               </Box>
             </Table>
           )}
         </Box>
 
-        <Table>
+        <Box>
           <TablePagination
-            rowsPerPageOptions={[3, 5, 8]}
-            component="div"
+            rowsPerPageOptions={[3, 5, 10]}
             count={connections.length}
+            component="div"
             page={page}
             onPageChange={handleChangePage}
             rowsPerPage={rowsPerPage}
             onRowsPerPageChange={handleChangeRowsPerPage}
           />
-        </Table>
+        </Box>
 
         <Dialog open={openDialog} onClose={handleCloseOpenDialog}>
           <DialogTitle className="dialog-remove" px={6} py={2} mb={-5}>

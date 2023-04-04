@@ -21,9 +21,9 @@ import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, 
 
 
   },
-  resetData(){
+  resetData(props={}){
     setConnectionData({
-      OptumSourceIpPublic: "",
+      OptumSourceIpPublic: props.OptumSourceIpPublic || "" ,
       OptumSourceIpPrivate: "",
       PartnerDestinationIpPublic: "",
       PartnerDestinationIpPrivate: "",
@@ -39,14 +39,12 @@ return (
   <div>
      <Dialog open={open} onClose={handleClose}>
       <DialogTitle className="dialog-content" px= {6}>
-        <Typography variant="h6" className="text-dialog-tittle">
           New Outbound Connection
-        </Typography>
       </DialogTitle>
       <DialogContent  mt= {-4} >
         <Box className="box-pop-private">
           <Typography
-            variant="h7"
+            variant="subtitle2"
              pt= {4} pb= {1} 
             className="private-connection-text"
           >

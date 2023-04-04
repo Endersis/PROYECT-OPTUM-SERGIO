@@ -128,13 +128,15 @@ const GeneralInformation = () => {
   const [changeDataCenter, setChangeDataCenter] = useState(data['ECC']);
 
   const handleScopeOfServiceChange = (event) => {
+  formik.setFieldValue("dataCenter",""); 
     setChangeDataCenter(data[event.target.value]);
-	formik.setFieldValue("scopeOfService", event.target.value)
+	formik.setFieldValue("scopeOfService", event.target.value);
   };
 
   useEffect(() =>{
     if(scopeOfService==='ECC'){
       setOptumVPN("Cisco ASR 1001-R Router")
+      setBPN("")
     }else if(scopeOfService==='RNH'){
       setOptumVPN("Cisco ASR 1002-X Router")
     }
@@ -245,9 +247,9 @@ const GeneralInformation = () => {
                 labelId="data-center-label"
                 id="dataCenter"
                 onChange={(e) =>
-                  formik.setFieldValue("dataCenter", e.target.value)
+                  formik.setFieldValue("dataCenter", e.target.value)         
                 }
-                value={formik.values.dataCenter|| ""}
+                value={formik.values.dataCenter}
                 error={Boolean(formik.errors.dataCenter)}
                 variant="standard"
                 label="Data Center"
@@ -294,11 +296,11 @@ const GeneralInformation = () => {
                     error={Boolean(formik.errors.BPN)}
                     id="BPN-type-label"
                   >
-                    RNH Type
+                    Business Partner Name
                   </InputLabel>
                   <Select
                     labelId="BPN-type-label"
-                    id="RNHtype"
+                    id="Business Partner Name"
                     onChange={(e) =>
                       formik.setFieldValue("BPN", e.target.value)
                     }

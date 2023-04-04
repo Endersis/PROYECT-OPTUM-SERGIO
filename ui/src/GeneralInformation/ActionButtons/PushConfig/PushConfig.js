@@ -50,7 +50,6 @@ const PushConfig = () => {
 	
 
 	
-
 	
 
 
@@ -273,7 +272,7 @@ const PushConfig = () => {
 	};
     
     const RNHsharedPolicyIkev2 = () => {
-		return (
+		return BPN ? (
 			'************************************\n' +
 			'-Pre-implementation test plan-\n' +
 			'************************************\n' +
@@ -291,7 +290,7 @@ const PushConfig = () => {
 			((costumerSecondary === '') ?
 				'\n  #sh run | i ' + costumerPrimary :
 				'\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-			RulePreImplementation() +
+			RulePreImplementation(connections, outconnections) +
 			'\n+Save current configuration\n' +
 			'  #terminal length 0\n' +
 			'  #sh run\n' +
@@ -341,8 +340,8 @@ const PushConfig = () => {
 			'\n  ivrf ae_shared_vpn'+
 			'\nexit\n!' +
 			'\nip access-list extended ' + dataBPN[BPN][2] + '_' + SUID +
-			IntboundODIpPublic() +
-			OutboundOSIpPublic() +
+			IntboundODIpPublic(connections) +
+			OutboundOSIpPublic(outconnections) +
 			'\nexit\n!' +
 			'\ncrypto map aevpn XXX ipsec-isakmp' +
 			'\n  description ' + dataBPN[BPN][2] + '_' + SUID +
@@ -376,7 +375,7 @@ const PushConfig = () => {
 			((costumerSecondary === '') ?
 				'\n  #sh run | i ' + costumerPrimary :
 				'\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-			RulePreImplementation() +
+			RulePreImplementation(connections,outconnections) +
 			'\n\n************************************\n' +
 			'*Rollback Plan*\n' +
 			'************************************\n' +
@@ -399,9 +398,9 @@ const PushConfig = () => {
 			((costumerSecondary === '') ?
 				'\n  #sh run | i ' + costumerPrimary :
 				'\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-			RulePreImplementation() +
+			RulePreImplementation(connections,outconnections) +
 			'\n\n*Results should be the same as Pre-implementation'
-		);
+		):'';
 	};
 
 	const PushConfigRules = () => {
