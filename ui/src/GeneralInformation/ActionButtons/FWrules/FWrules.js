@@ -7,6 +7,7 @@ import { TextField } from '@mui/material';
 import { saveAs } from 'file-saver';
 import { useFormContext } from '../../../contexts/FormContext';
 import { useGlobalValidation } from '../../../hooks/useGlobalValidation';
+import { FWrulesTextField } from '../../../hooks/BusineesRules/FWrulesTexFieldHooks'
 
 const FirewallRules = () => {
 	const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -20,15 +21,10 @@ const FirewallRules = () => {
 		saveAs(blob, ritm + SUID + '.txt');
 	};
 
-	
-
-	
-	
-
 	const onGenerateFWRules = () => {
 		globalValidation.validateForms(() => {
 			setIsDrawerOpen(true);
-			setValue(FWrulesTextField());
+			setValue(FWrulesTextField);
 		});
 	}
 

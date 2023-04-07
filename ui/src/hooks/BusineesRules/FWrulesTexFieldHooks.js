@@ -1,5 +1,6 @@
-import { FWrulesConfigSUID } from '../../../hooks/FWrulesHooks';
-import { FWrulesConfig } from '../../../hooks/FWrulesHooks';
+import { useFWrulesConfigSUID } from '../FWrulesHooks';
+import { useFWrulesConfig } from '../FWrulesHooks';
+import { useFormContext } from '../../contexts/FormContext';
 
 export const FWrulesTextField = () => {
 
@@ -13,6 +14,18 @@ export const FWrulesTextField = () => {
         outconnections,
         showInboundTable,
         showOutboundTable } = useFormContext();
+   
+    const PSIpPublicSUID = useFWrulesConfigSUID(connections, 'PartnerSourceIpPublic', SUID);
+    const PSIpPublic = useFWrulesConfig(connections, 'PartnerSourceIpPublic');
+    const ODIpPublic = useFWrulesConfig(connections, 'OptumDestinationIpPublic');
+    const portsInbound = useFWrulesConfig(connections, 'Ports');
+    const protocolInbound = useFWrulesConfig(connections, 'Protocol');
+
+    const OSIpPrivate = useFWrulesConfig(outconnections, 'OptumSourceIpPrivate');
+    const PDIpPublicSUID = useFWrulesConfigSUID(outconnections, 'PartnerDestinationIpPublic', SUID);
+    const PDIpPublic = useFWrulesConfig(outconnections, 'PartnerDestinationIpPublic');
+    const portsOutbound = useFWrulesConfig(outconnections, 'Ports');
+    const protocolOutbound = useFWrulesConfig(outconnections, 'Protocol');   
 
     return (
         '------------------------!!!!!!!!!!!!!------------------------' +
@@ -30,20 +43,20 @@ export const FWrulesTextField = () => {
         (showInboundTable ?
             '\n**********************!!!!!!!!!!!!!!!***********************' +
             '\n******************INBOUND RULE*********************' +
-            '\nSource Host: \n' + FWrulesConfigSUID(connections, 'PartnerSourceIpPublic', SUID) +
-            '\nSource Adreess: \n' + FWrulesConfig(connections, 'PartnerSourceIpPublic') +
-            '\nDestination Host && Destination Address:\n' + FWrulesConfig(connections, 'OptumDestinationIpPublic') +
-            '\nService/Port:\n' + FWrulesConfig(connections, 'Ports') +
-            '\nProtocol/AppID:\n' + FWrulesConfig(connections, 'Protocol') +
+            '\nSource Host: \n' + PSIpPublicSUID +
+            '\nSource Adreess: \n' + PSIpPublic +
+            '\nDestination Host && Destination Address:\n' + ODIpPublic +
+            '\nService/Port:\n' + portsInbound +
+            '\nProtocol/AppID:\n' + protocolInbound +
             '\nOn ' + firewall + '_int01 and 02 please add new inbound rule for ' + SUID : '') +
         (showOutboundTable ?
             '\n**********************!!!!!!!!!!!!!!!***********************' +
             '\n******************OUTBOUND RULE*********************' +
-            '\nSource Host && Source Address: \n' + FWrulesConfig(outconnections, 'OptumSourceIpPrivate') +
-            '\nDestination Host: \n' + FWrulesConfigSUID(outconnections, 'PartnerDestinationIpPublic', SUID) +
-            '\nDestination Address: \n' + FWrulesConfig(outconnections, 'PartnerDestinationIpPublic') +
-            '\nService/Port:\n' + FWrulesConfig(outconnections, 'Ports') +
-            '\nProtocol/AppID:\n' + FWrulesConfig(outconnections, 'Protocol') +
+            '\nSource Host && Source Address: \n' + OSIpPrivate +
+            '\nDestination Host: \n' + PDIpPublicSUID +
+            '\nDestination Address: \n' + PDIpPublic +
+            '\nService/Port:\n' + portsOutbound +
+            '\nProtocol/AppID:\n' + protocolOutbound +
             '\nOn ' + firewall + '_int01 and 02 please add new outbound rule for ' + SUID + '\n' : '')
 
     );

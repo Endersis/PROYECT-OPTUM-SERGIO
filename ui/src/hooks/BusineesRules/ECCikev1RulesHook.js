@@ -9,35 +9,23 @@ import { useFormContext } from '../../contexts/FormContext';
 
 export const useECCikev1RulesPolicy = () => {
     const {
-
-        scopeOfService,
 		connections,
 		hashrfIPSec,
 		encryptionIPSec,
 		outconnections,
-		ikeVersion,
 		costumerPrimary,
 		costumerSecondary,
 		optumPrimary,
 		SUID,
-		salifetimeIKE,
 		thirdParty,
-		salifetimeIPSec,
-		pfsIPSec,
 		psk,
-		vpnType,
-		RNHtype,
-		dataBPN,
-		BPN,
-		ritm
-      
     } = useFormContext();
     
-    const RulePreImplementation = useRulePreImplementation(connections,outconnections);
-    const ImplementationPlanRoute = useImplementationPlanRoute(connections, outconnections, optumPrimary, SUID);
-    const NoImplementationPlanRoute = useNoImplementationPlanRoute(connections,outconnections,optumPrimary,SUID);
-    const OutboundOSIpPublic = useOutboundOSIpPublic(outconnections);
-    const IntboundODIpPublic = useIntboundODIpPublic(connections);
+    const rulePreImplementation = useRulePreImplementation(connections,outconnections);
+    const implementationPlanRoute = useImplementationPlanRoute(connections, outconnections, optumPrimary, SUID);
+    const noImplementationPlanRoute = useNoImplementationPlanRoute(connections,outconnections,optumPrimary,SUID);
+    const outboundOSIpPublic = useOutboundOSIpPublic(outconnections);
+    const intboundODIpPublic = useIntboundODIpPublic(connections);
     return (
         '************************************\n' +
         '-Pre-implementation test plan-\n' +
@@ -53,7 +41,7 @@ export const useECCikev1RulesPolicy = () => {
         ((costumerSecondary === '') ?
             '\n  #sh run | i ' + costumerPrimary :
             '\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-        RulePreImplementation +
+        rulePreImplementation +
         '\n+Save current configuration\n' +
         '  #terminal length 0\n' +
         '  #sh run\n' +
@@ -71,8 +59,8 @@ export const useECCikev1RulesPolicy = () => {
             '\ncrypto isakmp key ' + psk + ' address ' + costumerPrimary :
             '\ncrypto isakmp key ' + psk + ' address ' + costumerPrimary + '\ncrypto isakmp key ' + psk + ' address ' + costumerSecondary) +
         '\nexit\n!\nip access-list extended ' + SUID +
-        IntboundODIpPublic +
-        OutboundOSIpPublic +
+        intboundODIpPublic +
+        outboundOSIpPublic +
         '\nexit\n!\ncrypto map aevpn XXX ipsec-isakmp' +
         '\n description ' + SUID +
         ((costumerSecondary === '') ?
@@ -82,7 +70,7 @@ export const useECCikev1RulesPolicy = () => {
         + hashrfIPSec.replace(/[-]/g, '').toLowerCase() +
         '\n match address ' + SUID +
         '\nexit\n!' +
-        ImplementationPlanRoute +
+        implementationPlanRoute +
         '\n!\nend\nwr mem\n\n' +
         '************************************\n' +
         '-Validation Plan-\n' +
@@ -99,7 +87,7 @@ export const useECCikev1RulesPolicy = () => {
         ((costumerSecondary === '') ?
             '\n  #sh run | i ' + costumerPrimary :
             '\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-        RulePreImplementation +
+        rulePreImplementation +
         '\n\n************************************\n' +
         '*Rollback Plan*\n' +
         '************************************\n' +
@@ -107,7 +95,7 @@ export const useECCikev1RulesPolicy = () => {
         '\nno crypto isakmp key ' + psk + ' address ' + costumerPrimary +
         '\nno ip access-list extended ' + SUID +
         '\nno crypto map aevpn XXX ipsec-isakmp' +
-        NoImplementationPlanRoute +
+        noImplementationPlanRoute +
         '\n!\nend\nwr mem\n\n' +
         '---------------------------------------\n' +
         '-Rollback Validation-\n' +
@@ -118,7 +106,7 @@ export const useECCikev1RulesPolicy = () => {
         ((costumerSecondary === '') ?
             '\n  #sh run | i ' + costumerPrimary :
             '\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-        RulePreImplementation +
+        rulePreImplementation +
         '\n\n*Results should be the same as Pre-implementation'
     );
 };

@@ -1,4 +1,4 @@
-export const FWrulesConfigSUID = (theObjet, properties, SUID) =>  {
+export const useFWrulesConfigSUID = (theObjet, properties, SUID) =>  {
     const connections = theObjet.map(theObjet => theObjet[properties]);
     let arrayValue = [];
     let auxArray = [];
@@ -20,7 +20,7 @@ export const FWrulesConfigSUID = (theObjet, properties, SUID) =>  {
     return value;
 }
 
-export const FWrulesConfig = (theObjet, properties) =>  {
+export const useFWrulesConfig = (theObjet, properties) =>  {
     const connections = theObjet.map(theObjet => theObjet[properties]);
     let arrayValue = [];
     let auxArray = [];

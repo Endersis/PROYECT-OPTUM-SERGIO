@@ -16,29 +16,16 @@ const PushConfig = () => {
 	const globalValidation = useGlobalValidation();
 	const {
 		scopeOfService,
-		connections,
-		hashrfIPSec,
-		encryptionIPSec,
-		outconnections,
 		ikeVersion,
-		costumerPrimary,
-		costumerSecondary,
-		optumPrimary,
 		SUID,
-		salifetimeIKE,
-		thirdParty,
-		salifetimeIPSec,
-		pfsIPSec,
-		psk,
 		vpnType,
 		RNHtype,
-		dataBPN,
-		BPN,
 		ritm
 	} = useFormContext();
+	
 	const ECCikev1RulesPolicy = useECCikev1RulesPolicy();
 	const ECCikev2RulesPolicy = useECCikev2RulesPolicy();
-	const rnhSharedPolicyIkev2 = useRNHsharedPolicyIkev2();
+	const RNHSharedPolicyIkev2 = useRNHsharedPolicyIkev2();
 
 	const createFile = () => {
 		const blob = new Blob([value], { type: 'text/plain;charset=utf-8' });
@@ -46,151 +33,6 @@ const PushConfig = () => {
 	};
 
 	
-
-	
-	
-
-
-	
-
-	
-    
-    
-<<<<<<< HEAD
-=======
-    const RNHsharedPolicyIkev2 = () => {
-		return BPN ? (
-			'************************************\n' +
-			'-Pre-implementation test plan-\n' +
-			'************************************\n' +
-			'+Verify that there is not a current configuration for that peer IP.' +
-			((costumerSecondary === '') ?
-				'\n  #show crypto ipsec sa peer ' + costumerPrimary :
-				'\n  #show crypto ipsec sa peer ' + costumerPrimary + '\n  #show crypto ipsec sa peer ' + costumerSecondary) +
-			((costumerSecondary === '') ?
-				'\n  #sh crypto ikev2 sa | i ' + costumerPrimary :
-				'\n  #sh crypto ikev2 sa | i ' + costumerPrimary + '\n  #sh crypto ikev2 sa | i ' + costumerSecondary) +
-			'\n  #sh run | i ' + dataBPN[BPN][2]+'_'+ SUID +
-			'\n  #sh run | sec crypto ikev2 keyring '+ dataBPN[BPN][2] + '_' + SUID +
-			'\n  #sh run | sec crypto ikev2 profile '+ dataBPN[BPN][2] + '_' + SUID +
-			'\n  #sh run | sec ip access-list extended '+ dataBPN[BPN][2] + '_' + SUID +
-			((costumerSecondary === '') ?
-				'\n  #sh run | i ' + costumerPrimary :
-				'\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-			RulePreImplementation(connections, outconnections) +
-			'\n+Save current configuration\n' +
-			'  #terminal length 0\n' +
-			'  #sh run\n' +
-			'+See what is the next available cryptomap number\n' +
-			'  #sh run | i crypto map aeshared\n' +
-			'+How this change was tested prior to implementing?\n' +
-			'  There are other VPN tunnels for ' + BPN + ' that follows the same configuration.\n' +
-			'  I am using them as a template, modifying and adding new values\n!\n' +
-			'************************************\n' +
-			'-Implementation Plan-\n' +
-			'************************************\n' +
-			'PSK: ' + psk + '\n' +
-			'\nconf t\n!' +
-			'\ncrypto ikev2 keyring ' + dataBPN[BPN][2] + '_' + SUID +
-			((costumerSecondary === '') ? (
-				'\n  peer ' + dataBPN[BPN][2] + '_' + SUID +
-				'\n    description ' + dataBPN[BPN][2] + '_' + SUID +
-				'\n    address ' + costumerPrimary +
-				'\n    pre-shared-key local ' + psk +
-				'\n    pre-shared-key remote ' + psk +
-				'\n  exit') : (
-				'\n  peer ' + dataBPN[BPN][2] + '_' + SUID +
-				'\n    description ' + dataBPN[BPN][2] + '_' + SUID +
-				'\n    address ' + costumerPrimary +
-				'\n    pre-shared-key local ' + psk +
-				'\n    pre-shared-key remote ' + psk +
-				'\n  !' +
-				'\n  peer ' + dataBPN[BPN][2] + '_' + SUID + '_secondary' +
-				'\n    description ' + dataBPN[BPN][2] + '_' + SUID + '_secondary' +
-				'\n    address ' + costumerSecondary +
-				'\n    pre-shared-key local ' + psk +
-				'\n    pre-shared-key remote ' + psk +
-				'\n  exit'
-			)) +
-			'\nexit\n!' +
-			'\ncrypto ikev2 profile ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n  description ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n  match fvrf ae_shared_vpn'+
-			((costumerSecondary === '') ?
-				'\n  match identity remote address ' + costumerPrimary + ' 255.255.255.255' :
-				'\n  match identity remote address ' + costumerPrimary + ' 255.255.255.255' +
-				'\n  match identity remote address ' + costumerSecondary + ' 255.255.255.255') +
-			'\n  authentication local pre-share' +
-			'\n  authentication remote pre-share' +
-			'\n  keyring local ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n  lifetime ' + salifetimeIKE.replace(/["sec"]/g, '').trim() +
-			'\n  ivrf ae_shared_vpn'+
-			'\nexit\n!' +
-			'\nip access-list extended ' + dataBPN[BPN][2] + '_' + SUID +
-			IntboundODIpPublic(connections) +
-			OutboundOSIpPublic(outconnections) +
-			'\nexit\n!' +
-			'\ncrypto map aevpn XXX ipsec-isakmp' +
-			'\n  description ' + dataBPN[BPN][2] + '_' + SUID +
-			((costumerSecondary === '') ?
-				'\n  set peer ' + costumerPrimary :
-				'\n  set peer ' + costumerPrimary + '\n  set peer ' + costumerSecondary) +
-			'\n  set transform-set ' + encryptionIPSec.replace(/[-]/g, '').toLowerCase() + '-'
-			+ hashrfIPSec.replace(/[-]/g, '').toLowerCase() +
-			'\n  set security-association lifetime seconds ' + salifetimeIPSec.replace(/["sec"]/g, '').trim() +
-			'\n  set ikev2-profile ' + dataBPN[BPN][2] + '_' + SUID +
-			((pfsIPSec === 'Disabled' || pfsIPSec === '') ? '' :
-				'\n  pfs ' + pfsIPSec.replace(/["DH"]/g, '').trim().toLowerCase()) +
-			'\n  match address ' + dataBPN[BPN][2] + '_' + SUID +
-			'\nexit\n!' +
-			'\nend\nwr mem\n\n' +
-			'************************************\n' +
-			'-Validation Plan-\n' +
-			'************************************\n' +
-			'Verify phase 1 and phase 2 are up:' +
-			((costumerSecondary === '') ?
-				'\n  #sh crypto ikev2 sa | i ' + costumerPrimary :
-				'\n  #sh crypto ikev2 sa | i ' + costumerPrimary + '\n  #sh crypto ikev2 sa | i ' + costumerSecondary) +
-			((costumerSecondary === '') ?
-				'\n  #sh crypto ipsec sa peer ' + costumerPrimary :
-				'\n  #sh crypto ipsec sa peer ' + costumerPrimary + '\n  #sh crypto ipsec sa peer ' + costumerSecondary) +
-			'\n\nVerify that configuration was deployed to the device:' +
-			'\n  #sh run | i ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n  #sh run | sec crypto ikev2 keyring ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n  #sh run | sec crypto ikev2 profile ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n  #sh run | sec ip access-list extended ' + dataBPN[BPN][2] + '_' + SUID +
-			((costumerSecondary === '') ?
-				'\n  #sh run | i ' + costumerPrimary :
-				'\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-			RulePreImplementation(connections,outconnections) +
-			'\n\n************************************\n' +
-			'*Rollback Plan*\n' +
-			'************************************\n' +
-			'\nconf t' +
-			'\n!' +
-			'\nno ip access-list extended ' + dataBPN[BPN][2] + '_' + SUID +
-			'\nno crypto map aeshared XXX ipsec-isakmp ' +
-			'\nno crypto ikev2 keyring ' + dataBPN[BPN][2] + '_' + SUID +
-			'\nno crypto ikev2 profile ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n!\nend\nwr mem\n\n' +
-			'----------------------------------------\n' +
-			'-Rollback Validation-\n' +
-			'----------------------------------------' +
-			'\n\nVerify that configuration was deleted from the device:' +
-			'\n  #sh run | i ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n  #sh run | sec crypto ikev2 keyring ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n  #sh run | sec crypto ikev2 profile ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n  #sh run | sec ip access-list extended ' + dataBPN[BPN][2] + '_' + SUID +
-			'\n  #sh run | sec crypto map aeshared XXX ipsec-isakmp' +
-			((costumerSecondary === '') ?
-				'\n  #sh run | i ' + costumerPrimary :
-				'\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-			RulePreImplementation(connections,outconnections) +
-			'\n\n*Results should be the same as Pre-implementation'
-		):'';
-	};
->>>>>>> a0164bf81f42d01c070585bf69751a3945f42d6e
-
 	const PushConfigRules = () => {
 		if (scopeOfService === 'ECC' && ikeVersion === 'IKEv1' && vpnType === 'Policy-Based') {
 			return ECCikev1RulesPolicy;
@@ -220,7 +62,7 @@ const PushConfig = () => {
 			return;
 		}
 		if (scopeOfService === 'RNH' && ikeVersion === 'IKEv2' && vpnType === 'Policy-Based' && RNHtype === "Shared Solution") {
-			return rnhSharedPolicyIkev2;
+			return RNHSharedPolicyIkev2;
 		}
 		if (scopeOfService === 'RNH' && ikeVersion === 'IKEv1' && vpnType === 'Route-Based' && RNHtype === "Shared Solution") {
 			return;

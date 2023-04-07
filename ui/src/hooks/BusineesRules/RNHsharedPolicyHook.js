@@ -23,9 +23,9 @@ export const useRNHsharedPolicyIkev2 = () => {
       
     } = useFormContext();
     const standardSolutionVRF = dataBPN[BPN]?.[2];
-    const RulePreImplementation = useRulePreImplementation(connections,outconnections);
-    const OutboundOSIpPublic = useOutboundOSIpPublic(outconnections);
-    const IntboundODIpPublic = useIntboundODIpPublic(connections);
+    const rulePreImplementation = useRulePreImplementation(connections,outconnections);
+    const outboundOSIpPublic = useOutboundOSIpPublic(outconnections);
+    const intboundODIpPublic = useIntboundODIpPublic(connections);
     return (
         '************************************\n' +
         '-Pre-implementation test plan-\n' +
@@ -44,7 +44,7 @@ export const useRNHsharedPolicyIkev2 = () => {
         ((costumerSecondary === '') ?
             '\n  #sh run | i ' + costumerPrimary :
             '\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-        RulePreImplementation +
+        rulePreImplementation +
         '\n+Save current configuration\n' +
         '  #terminal length 0\n' +
         '  #sh run\n' +
@@ -94,8 +94,8 @@ export const useRNHsharedPolicyIkev2 = () => {
         '\n  ivrf ae_shared_vpn'+
         '\nexit\n!' +
         '\nip access-list extended ' + standardSolutionVRF + '_' + SUID +
-        IntboundODIpPublic +
-        OutboundOSIpPublic +
+        intboundODIpPublic +
+        outboundOSIpPublic +
         '\nexit\n!' +
         '\ncrypto map aevpn XXX ipsec-isakmp' +
         '\n  description ' + standardSolutionVRF + '_' + SUID +
@@ -129,7 +129,7 @@ export const useRNHsharedPolicyIkev2 = () => {
         ((costumerSecondary === '') ?
             '\n  #sh run | i ' + costumerPrimary :
             '\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-        RulePreImplementation +
+        rulePreImplementation +
         '\n\n************************************\n' +
         '*Rollback Plan*\n' +
         '************************************\n' +
@@ -152,7 +152,7 @@ export const useRNHsharedPolicyIkev2 = () => {
         ((costumerSecondary === '') ?
             '\n  #sh run | i ' + costumerPrimary :
             '\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
-        RulePreImplementation +
+        rulePreImplementation +
         '\n\n*Results should be the same as Pre-implementation'
     );
 };
