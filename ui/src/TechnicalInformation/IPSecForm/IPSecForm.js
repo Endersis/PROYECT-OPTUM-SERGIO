@@ -121,6 +121,7 @@ const IPSecForm = () => {
               <MenuItem value="DH Group 21">DH Group 21</MenuItem>
               <MenuItem value="DH Group 19">DH Group 19</MenuItem>
               <MenuItem value="DH Group 5">DH Group 5</MenuItem>
+              <MenuItem value="Disabled">Disabled</MenuItem>
             </Select>
             <FormHelperText error>{formik.errors.pfsIp}</FormHelperText>
           </FormControl>

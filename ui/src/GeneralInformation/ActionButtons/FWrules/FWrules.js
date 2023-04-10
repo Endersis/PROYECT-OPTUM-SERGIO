@@ -14,7 +14,7 @@ const FirewallRules = () => {
 	const [value, setValue] = useState('');
 	const globalValidation = useGlobalValidation();
 
-	const { ritm,SUID, } = useFormContext();
+	const { ritm,SUID,scopeOfService } = useFormContext();
 
 	const createFile = () => {
 		const blob = new Blob([value], { type: 'text/plain;charset=utf-8' });
@@ -33,6 +33,7 @@ const FirewallRules = () => {
 			<Button
 				color="inherit"
 				sx={ { borderRadius: 6.25 } }
+				disabled={scopeOfService==="ECC"?false:true}
 				onClick={ onGenerateFWRules }
 			>
 				GENERATE FW RULES

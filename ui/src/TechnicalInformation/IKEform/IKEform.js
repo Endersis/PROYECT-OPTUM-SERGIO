@@ -123,7 +123,7 @@ const IKEform = () => {
             <FormHelperText error>{formik.errors.hashrfIKE}</FormHelperText>
           </FormControl>
           <FormControl variant="standard" sx={{ width: "240px" }}>
-            <InputLabel id="salifetimeIKE-label">Hash/RF *</InputLabel>
+            <InputLabel id="salifetimeIKE-label">SA lifetime *</InputLabel>
             <Select
               labelId="salifetimeIKE-label"
               id="salifetimeIKE"
