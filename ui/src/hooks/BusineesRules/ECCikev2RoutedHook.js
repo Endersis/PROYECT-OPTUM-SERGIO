@@ -1,0 +1,202 @@
+import { useRulePreImplementation } from '../PushConfigHooks';
+import { useImplementationPlanRoutedBased } from '../PushConfigHooks';
+import { useFormContext } from '../../contexts/FormContext';
+
+export const useECCikev2RoutedHook = () => {
+    
+    const {
+		connections,
+		hashrfIPSec,
+		encryptionIPSec,
+		outconnections,
+		costumerPrimary,
+		costumerSecondary,
+		optumPrimary,
+		SUID,
+		salifetimeIKE,
+		dataCenter,
+		psk,
+        tunnelInterface,
+        VTIaddress
+    } = useFormContext();
+
+    const rulePreImplementation = useRulePreImplementation(connections,outconnections);
+    const implementationPlanRouteBasedPrimary = useImplementationPlanRoutedBased('',connections, outconnections,SUID,parseInt(tunnelInterface, 10));
+    const implementationPlanRouteBasedSecondary = useImplementationPlanRoutedBased('',connections, outconnections,SUID,parseInt(tunnelInterface, 10)+1);
+    const noImplementationPlanRouteBasedPrimary = useImplementationPlanRoutedBased('no ',connections, outconnections,SUID,parseInt(tunnelInterface, 10));
+    const noImplementationPlanRouteBasedSecondary = useImplementationPlanRoutedBased('no ',connections, outconnections,SUID,parseInt(tunnelInterface, 10)+1);
+    return (
+        '************************************\n' +
+        '-Pre-implementation test plan-\n' +
+        '************************************\n' +
+        '+Verify that there is not a current configuration for that peer IP.' +
+        ((costumerSecondary === '') ?
+            '\n  #show crypto ipsec sa peer ' + costumerPrimary :
+            '\n  #show crypto ipsec sa peer ' + costumerPrimary + '\n  #show crypto ipsec sa peer ' + costumerSecondary) +
+        ((costumerSecondary === '') ?
+            '\n  #sh crypto ikev2 sa | i ' + costumerPrimary :
+            '\n  #sh crypto ikev2 sa | i ' + costumerPrimary + '\n  #sh crypto ikev2 sa | i ' + costumerSecondary) +
+        '\n  #sh run | i ' + SUID +
+        '\n  #sh run | sec crypto ikev2 keyring ' + SUID +
+        '\n  #sh run | sec crypto ikev2 profile ' + SUID +
+        '\n  #sh run | sec crypto ipsec profile ' + SUID +
+        ((costumerSecondary === '') ?
+            '\n  #sh run | sec interface Tunnel' + tunnelInterface :
+            '\n  #sh run | sec interface Tunnel' + tunnelInterface + '\n  #sh run | sec interface Tunnel' + (parseInt(tunnelInterface, 10)+1)) +
+            ((costumerSecondary === '') ?
+            '\n  #sh run | i Tunnel' + tunnelInterface :
+            '\n  #sh run | i Tunnel' + tunnelInterface + '\n  #sh run | i Tunnel' + (parseInt(tunnelInterface, 10)+1)) +
+        ((costumerSecondary === '') ?
+            '\n  #sh run | i ' + costumerPrimary :
+            '\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
+        rulePreImplementation +
+        '\n+Save current configuration\n' +
+        '  #terminal length 0\n' +
+        '  #sh run\n' +
+        '+See what is the next available tunnel interface\n' +
+        '  #sh run | i Tunnel\n' +
+        '+How this change was tested prior to implementing?\n' +
+        '  There are other VPN tunnels for ' + dataCenter + ' that follows the same configuration.\n' +
+        '  I am using them as a template, modifying and adding new values\n!\n' +
+        '************************************\n' +
+        '-Implementation Plan-\n' +
+        '************************************\n' +
+        'PSK: ' + psk + '\n' +
+        '\nconf t\n!' +
+        '\ncrypto ikev2 keyring ' + SUID +
+        ((costumerSecondary === '') ? (
+            '\n  peer ' + SUID +
+            '\n    description ' + SUID +
+            '\n    address ' + costumerPrimary +
+            '\n    pre-shared-key local ' + psk +
+            '\n    pre-shared-key remote ' + psk +
+            '\n  exit') : (
+            '\n  peer ' + SUID +
+            '\n    description ' + SUID +
+            '\n    address ' + costumerPrimary +
+            '\n    pre-shared-key local ' + psk +
+            '\n    pre-shared-key remote ' + psk +
+            '\n  !' +
+            '\n  peer ' + SUID + '_secondary' +
+            '\n    description ' + SUID + '_secondary' +
+            '\n    address ' + costumerSecondary +
+            '\n    pre-shared-key local ' + psk +
+            '\n    pre-shared-key remote ' + psk +
+            '\n  exit'
+        )) +
+        '\nexit\n!' +
+        '\ncrypto ikev2 profile ' + SUID +
+        '\n  description ' + SUID +
+        ((costumerSecondary === '') ?
+            '\n  match identity remote address ' + costumerPrimary + ' 255.255.255.255' :
+            '\n  match identity remote address ' + costumerPrimary + ' 255.255.255.255' +
+            '\n  match identity remote address ' + costumerSecondary + ' 255.255.255.255') +
+        '\n  authentication local pre-share' +
+        '\n  authentication remote pre-share' +
+        '\n  keyring local ' + SUID +
+        '\n  lifetime ' + salifetimeIKE.replace(/["sec"]/g, '').trim() +
+        '\nexit\n!' +
+        '\ncrypto ipsec profile ' + SUID +
+        '\n  set transform-set ' + encryptionIPSec.replace(/[-]/g, '').toLowerCase() + '-'
+        + hashrfIPSec.replace(/[-]/g, '').toLowerCase() +
+        '\n  set ikev2-profile ' + SUID +
+        ((costumerSecondary === '') ? (
+        '\n!\nInterface Tunnel'+tunnelInterface+
+        '\n  description '+SUID+
+        '\n  ip address '+VTIaddress+' 255.255.255.252'+
+        '\n  ip mtu 1400'+
+        '\n  ip tcp adjust-mss 1379'+
+        '\n  tunnel source'+optumPrimary+
+        '\n  tunnel mode ipsec ipv4'+       
+        '\n  tunnel destination '+costumerPrimary+
+        '\n  tunnel protection ipsec profile '+SUID+       
+        '\n  ip virtual-reassembly') : (
+        '\n!\nInterface Tunnel'+tunnelInterface+
+        '\n  description '+SUID+
+        '\n  ip address '+VTIaddress+' 255.255.255.252'+
+        '\n  ip mtu 1400'+
+        '\n  ip tcp adjust-mss 1379'+
+        '\n  tunnel source'+optumPrimary+
+        '\n  tunnel mode ipsec ipv4'+       
+        '\n  tunnel destination '+costumerPrimary+
+        '\n  tunnel protection ipsec profile '+SUID+       
+        '\n  ip virtual-reassembly'+  
+        '\n!\nInterface Tunnel'+(parseInt(tunnelInterface, 10)+1)+
+        '\n  description '+SUID+
+        '\n  ip address '+VTIaddress+' 255.255.255.252'+
+        '\n  ip mtu 1400'+
+        '\n  ip tcp adjust-mss 1379'+
+        '\n  tunnel source'+optumPrimary+
+        '\n  tunnel mode ipsec ipv4'+       
+        '\n  tunnel destination '+costumerSecondary+
+        '\n  tunnel protection ipsec profile '+SUID+       
+        '\n  ip virtual-reassembly'
+        )) +
+        '\n!'+
+        ((costumerSecondary === '') ?
+            implementationPlanRouteBasedPrimary :
+            implementationPlanRouteBasedPrimary +
+            implementationPlanRouteBasedSecondary) +
+        '\n!\nend\nwr mem\n\n' +
+        '************************************\n' +
+        '-Validation Plan-\n' +
+        '************************************\n' +
+        'Verify phase 1 and phase 2 are up:' +
+        ((costumerSecondary === '') ?
+            '\n  #sh crypto ikev2 sa | i ' + costumerPrimary :
+            '\n  #sh crypto ikev2 sa | i ' + costumerPrimary + '\n  #sh crypto ikev2 sa | i ' + costumerSecondary) +
+        ((costumerSecondary === '') ?
+            '\n  #sh crypto ipsec sa peer ' + costumerPrimary :
+            '\n  #sh crypto ipsec sa peer ' + costumerPrimary + '\n  #sh crypto ipsec sa peer ' + costumerSecondary) +
+        '\n\nVerify that configuration was deployed to the device:' +
+        '\n  #sh run | i ' + SUID +
+        '\n  #sh run | sec crypto ikev2 keyring ' + SUID +
+        '\n  #sh run | sec crypto ikev2 profile ' + SUID +
+        '\n  #sh run | sec crypto ipsec profile ' + SUID +
+        ((costumerSecondary === '') ?
+            '\n  #sh run | sec interface Tunnel' + tunnelInterface :
+            '\n  #sh run | sec interface Tunnel' + tunnelInterface + '\n  #sh run | sec interface Tunnel' + (parseInt(tunnelInterface, 10)+1)) +
+        ((costumerSecondary === '') ?
+            '\n  #sh run | i Tunnel' + tunnelInterface :
+            '\n  #sh run | i Tunnel' + tunnelInterface + '\n  #sh run | i Tunnel' + (parseInt(tunnelInterface, 10)+1)) +
+        ((costumerSecondary === '') ?
+            '\n  #sh run | i ' + costumerPrimary :
+            '\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
+        rulePreImplementation +
+        '\n\n************************************\n' +
+        '*Rollback Plan*\n' +
+        '************************************\n' +
+        '\nconf t' +
+        '\n!' +
+        ((costumerSecondary === '') ?
+            '\nno interface Tunnel' + tunnelInterface :
+            '\nno interface Tunnel' + tunnelInterface + '\nno interface Tunnel' + (parseInt(tunnelInterface, 10)+1)) +
+        '\nno crypto ipsec profile ' + SUID +
+        '\nno crypto ikev2 keyring ' + SUID +
+        '\nno crypto ikev2 profile ' + SUID +
+        ((costumerSecondary === '') ?
+            noImplementationPlanRouteBasedPrimary :
+            noImplementationPlanRouteBasedPrimary +
+            noImplementationPlanRouteBasedSecondary) +
+        '\n!\nend\nwr mem\n\n' +
+        '----------------------------------------\n' +
+        '-Rollback Validation-\n' +
+        '----------------------------------------' +
+        '\n\nVerify that configuration was deleted from the device:' +
+        '\n  #sh run | i ' + SUID +
+        '\n  #sh run | sec crypto ikev2 keyring ' + SUID +
+        '\n  #sh run | sec crypto ikev2 profile ' + SUID +
+        '\n  #sh run | sec crypto ipsec profile ' + SUID +
+        ((costumerSecondary === '') ?
+            '\n  #sh run | sec interface Tunnel' + tunnelInterface :
+            '\n  #sh run | sec interface Tunnel' + tunnelInterface + '\n  #sh run | sec interface Tunnel' + (parseInt(tunnelInterface, 10)+1)) +
+            ((costumerSecondary === '') ?
+            '\n  #sh run | i Tunnel' + tunnelInterface :
+            '\n  #sh run | i Tunnel' + tunnelInterface + '\n  #sh run | i Tunnel' + (parseInt(tunnelInterface, 10)+1)) +
+        ((costumerSecondary === '') ?
+            '\n  #sh run | i ' + costumerPrimary :
+            '\n  #sh run | i ' + costumerPrimary + '\n  #sh run | i ' + costumerSecondary) +
+        rulePreImplementation +
+        '\n\n*Results should be the same as Pre-implementation'
+    );
+};

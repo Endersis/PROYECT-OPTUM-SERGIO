@@ -104,3 +104,26 @@ export const useIntboundODIpPublic = (connections) => {
     return value;
 
 };
+
+export const useImplementationPlanRoutedBased = (disabled,connections, outconnections, SUID,tunnelInterface) => {
+    let arrayValue = [];
+    let auxArray = [];
+    let value = '';
+    for (var i = 0; i < connections.length; i++) {
+        arrayValue.push(connections[i].PartnerSourceIpPublic.trim().split('\n'));
+    }
+    for (i = 0; i < outconnections.length; i++) {
+        arrayValue.push(outconnections[i].PartnerDestinationIpPublic.trim().split('\n'));
+    }
+    for (i = 0; i < arrayValue.length; i++) {
+        for (let n = 0; n < arrayValue[i].length; n++) {
+            auxArray.push(arrayValue[i][n]);
+        }
+    }
+    let setSinRepetidos = new Set(auxArray);
+    let arrayWO = Array.from(setSinRepetidos);
+    for (i = 0; i < arrayWO.length; i++) {
+        value = value + '\n'+disabled+'ip route ' + arrayWO[i] + ' 255.255.255.255 Tunnel' +tunnelInterface + ' name ' + SUID;
+    }
+    return value;
+};

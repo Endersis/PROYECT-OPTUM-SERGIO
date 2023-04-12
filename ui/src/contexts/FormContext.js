@@ -41,7 +41,9 @@ export const FormProvider = ({ children }) => {
   const [firewall, setFirewall] = useState("");
   const [SUID, setSUID] = useState("");
   const [dataCenterIp, setDataCenterIp] = useState("");
-  const [RNHtype,setRNHtype] = useState("")
+  const [RNHtype,setRNHtype] = useState("");
+  const [tunnelInterface,setTunnelInterface] = useState(""); 
+  const [VTIaddress,setVTIaddress] = useState("");
   //CRUD
   const [showInboundTable, setShowInboundTable] = useState(false);
   const [showOutboundTable, setShowOutboundTable] = useState(false);
@@ -88,7 +90,9 @@ export const FormProvider = ({ children }) => {
                 showInboundTable, setShowInboundTable,
                 showOutboundTable, setShowOutboundTable,
                 RNHtype,setRNHtype,
-                dataBPN,setDataBPN
+                dataBPN,setDataBPN,
+                tunnelInterface,setTunnelInterface,
+                VTIaddress,setVTIaddress
               };
 
   return (

@@ -10,6 +10,9 @@ import { useGlobalValidation } from '../../../hooks/useGlobalValidation';
 import { useECCikev1RulesPolicy } from '../../../hooks/BusineesRules/ECCikev1RulesHook';
 import { useECCikev2RulesPolicy } from '../../../hooks/BusineesRules/ECCikev2RulesHook';
 import { useRNHsharedPolicyIkev2 } from '../../../hooks/BusineesRules/RNHsharedPolicyHook';
+import { useRNHstandardPolicyIkev2 } from '../../../hooks/BusineesRules/RNHstandardPolicyHook';
+import { useECCikev2RoutedHook } from '../../../hooks/BusineesRules/ECCikev2RoutedHook';
+import { useRNHstandardRoutedikev2 } from '../../../hooks/BusineesRules/RNHstandardRoutedikev2Hook';
 const PushConfig = () => {
 	const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 	const [value, setValue] = useState('');
@@ -26,6 +29,9 @@ const PushConfig = () => {
 	const ECCikev1RulesPolicy = useECCikev1RulesPolicy();
 	const ECCikev2RulesPolicy = useECCikev2RulesPolicy();
 	const RNHSharedPolicyIkev2 = useRNHsharedPolicyIkev2();
+    const RNHStandardPolicyIkev2 = useRNHstandardPolicyIkev2();
+    const ECCikev2RoutedHook = useECCikev2RoutedHook();
+	const RNHstandardRoutedikev2 = useRNHstandardRoutedikev2();
 
 	const createFile = () => {
 		const blob = new Blob([value], { type: 'text/plain;charset=utf-8' });
@@ -40,23 +46,23 @@ const PushConfig = () => {
 		if (scopeOfService === 'ECC' && ikeVersion === 'IKEv2' && vpnType === 'Policy-Based') {
 			return ECCikev2RulesPolicy;
 		}
-		if (scopeOfService === 'ECC' && ikeVersion === 'IKEv1' && vpnType === 'Route-Based') {
+		if (scopeOfService === 'ECC' && ikeVersion === 'IKEv1' && vpnType === 'Routed-Based') {
 			return;
 		}
-		if (scopeOfService === 'ECC' && ikeVersion === 'IKEv2' && vpnType === 'Route-Based') {
-			return;
+		if (scopeOfService === 'ECC' && ikeVersion === 'IKEv2' && vpnType === 'Routed-Based') {
+			return ECCikev2RoutedHook;
 		}
 		if (scopeOfService === 'RNH' && ikeVersion === 'IKEv1' && vpnType === 'Policy-Based' && RNHtype === "Standard Solution") {
 			return;
 		}
 		if (scopeOfService === 'RNH' && ikeVersion === 'IKEv2' && vpnType === 'Policy-Based' && RNHtype === "Standard Solution") {
+			return RNHStandardPolicyIkev2;
+		}
+		if (scopeOfService === 'RNH' && ikeVersion === 'IKEv1' && vpnType === 'Routed-Based' && RNHtype === "Standard Solution") {
 			return;
 		}
-		if (scopeOfService === 'RNH' && ikeVersion === 'IKEv1' && vpnType === 'Route-Based' && RNHtype === "Standard Solution") {
-			return;
-		}
-		if (scopeOfService === 'RNH' && ikeVersion === 'IKEv2' && vpnType === 'Route-Based' && RNHtype === "Standard Solution") {
-			return;
+		if (scopeOfService === 'RNH' && ikeVersion === 'IKEv2' && vpnType === 'Routed-Based' && RNHtype === "Standard Solution") {
+			return RNHstandardRoutedikev2;
 		}
 		if (scopeOfService === 'RNH' && ikeVersion === 'IKEv1' && vpnType === 'Policy-Based' && RNHtype === "Shared Solution") {
 			return;
@@ -64,10 +70,10 @@ const PushConfig = () => {
 		if (scopeOfService === 'RNH' && ikeVersion === 'IKEv2' && vpnType === 'Policy-Based' && RNHtype === "Shared Solution") {
 			return RNHSharedPolicyIkev2;
 		}
-		if (scopeOfService === 'RNH' && ikeVersion === 'IKEv1' && vpnType === 'Route-Based' && RNHtype === "Shared Solution") {
+		if (scopeOfService === 'RNH' && ikeVersion === 'IKEv1' && vpnType === 'Routed-Based' && RNHtype === "Shared Solution") {
 			return;
 		}
-		if (scopeOfService === 'RNH' && ikeVersion === 'IKEv2' && vpnType === 'Route-Based' && RNHtype === "Shared Solution") {
+		if (scopeOfService === 'RNH' && ikeVersion === 'IKEv2' && vpnType === 'Routed-Based' && RNHtype === "Shared Solution") {
 			return;
 		}
 	};

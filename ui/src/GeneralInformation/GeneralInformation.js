@@ -17,8 +17,21 @@ import {
   Select,
   Stack,
   TextField,
+  styled
 } from "@mui/material";
 import { useFormikContext } from "../contexts/FormikContext";
+import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
+import Zoom from '@mui/material/Zoom';
+
+
+const CustomWidthTooltip = styled(({ className, ...props }) => (
+  <Tooltip {...props} classes={{ popper: className }} TransitionComponent={Zoom}/>
+))({
+  [`& .${tooltipClasses.tooltip}`]: {
+    maxWidth: 250,
+  },
+});
+
 
 const validationSchema = Yup.object({
   ritmNumber: Yup.string().required("This field is required"),
@@ -29,6 +42,8 @@ const validationSchema = Yup.object({
   ikeVersion: Yup.string().required("This field is required"),
   RNHtype: Yup.string(),
   BPN: Yup.string(),
+  tunnelInterface: Yup.string(),
+  VTIaddress: Yup.string(),
 });
 
 const GeneralInformation = () => {
@@ -42,14 +57,17 @@ const GeneralInformation = () => {
     dataCenter,
     setDataCenter,
     setEccEnginner,
-    setVpnType,vpnType,
+    setVpnType,
+    vpnType,
     setIkeVersion,
     setBPN,
     setFirewall,
     setSUID,
     setRNHtype,
     setOptumVPN,
-    RNHtype
+    setTunnelInterface,
+    setVTIaddress,
+    RNHtype,
   } = useFormContext();
 
   const { setGeneralInfoFormik, errorsFlag, setErrorsFlag } =
@@ -59,33 +77,33 @@ const GeneralInformation = () => {
     if (dataCenter === "CTC") {
       setFirewall("Pan-mn011-ecc");
       setOptumPrimary("168.183.70.9");
-      setOptumVPN("")
+      setOptumVPN("");
     } else if (dataCenter === "ELR") {
       setFirewall("Pan-mn053-ecc");
       setOptumPrimary("149.111.133.9");
     } else if (dataCenter === "PLY") {
       setFirewall("Pan-mn013-ecc");
       setOptumPrimary("168.183.136.9");
-    }else if (dataCenter === "CA777" && RNHtype === "Standard Solution") {
+    } else if (dataCenter === "CA777" && RNHtype === "Standard Solution") {
       setOptumPrimary("161.249.176.108");
-    }else if (dataCenter === "GA777" && RNHtype === "Standard Solution") {
+    } else if (dataCenter === "GA777" && RNHtype === "Standard Solution") {
       setOptumPrimary("161.249.144.108");
-    }else if (dataCenter === "NJ777" && RNHtype === "Standard Solution") {
+    } else if (dataCenter === "NJ777" && RNHtype === "Standard Solution") {
       setOptumPrimary("161.249.80.108");
-    }else if (dataCenter === "TX777" && RNHtype === "Standard Solution") {
+    } else if (dataCenter === "TX777" && RNHtype === "Standard Solution") {
       setOptumPrimary("161.249.72.108");
-    }else if (dataCenter === "CA777" && RNHtype === "Shared Solution") {
+    } else if (dataCenter === "CA777" && RNHtype === "Shared Solution") {
       setOptumPrimary("161.249.176.137");
-    }else if (dataCenter === "GA777" && RNHtype === "Shared Solution") {
+    } else if (dataCenter === "GA777" && RNHtype === "Shared Solution") {
       setOptumPrimary("161.249.146.137");
-    }else if (dataCenter === "NJ777" && RNHtype === "Shared Solution") {
+    } else if (dataCenter === "NJ777" && RNHtype === "Shared Solution") {
       setOptumPrimary("161.249.80.146");
-    }else if (dataCenter === "TX777" && RNHtype === "Shared Solution") {
+    } else if (dataCenter === "TX777" && RNHtype === "Shared Solution") {
       setOptumPrimary("161.249.72.137");
     }
-    
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dataCenter,vpnType,RNHtype]);
+  }, [dataCenter, vpnType, RNHtype]);
 
   useEffect(() => {
     setSUID(thirdParty.trim().replace(/ /g, "_").toLowerCase());
@@ -102,6 +120,8 @@ const GeneralInformation = () => {
       ikeVersion: "",
       RNHtype: "",
       BPN: "",
+      tunnelInterface: "",
+      VTIaddress: "",
     },
     validationSchema,
     onSubmit() {},
@@ -116,6 +136,8 @@ const GeneralInformation = () => {
     setIkeVersion(formik.values.ikeVersion);
     setRNHtype(formik.values.RNHtype);
     setBPN(formik.values.BPN);
+    setVTIaddress(formik.values.VTIaddress);
+    setTunnelInterface(formik.values.tunnelInterface);
     setGeneralInfoFormik(formik);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [formik.values]);
@@ -124,24 +146,24 @@ const GeneralInformation = () => {
     RNH: ["CA777", "GA777", "NJ777", "TX777"],
     ECC: ["ELR", "CTC", "ELY"],
   };
-  
-  const [changeDataCenter, setChangeDataCenter] = useState(data['ECC']);
+
+  const [changeDataCenter, setChangeDataCenter] = useState(data["ECC"]);
 
   const handleScopeOfServiceChange = (event) => {
-  formik.setFieldValue("dataCenter",""); 
+    formik.setFieldValue("dataCenter", "");
     setChangeDataCenter(data[event.target.value]);
-	formik.setFieldValue("scopeOfService", event.target.value);
+    formik.setFieldValue("scopeOfService", event.target.value);
   };
 
-  useEffect(() =>{
-    if(scopeOfService==='ECC'){
-      setOptumVPN("Cisco ASR 1001-R Router")
-      setBPN("")
-    }else if(scopeOfService==='RNH'){
-      setOptumVPN("Cisco ASR 1002-X Router")
+  useEffect(() => {
+    if (scopeOfService === "ECC") {
+      setOptumVPN("Cisco ASR 1001-R Router");
+      setBPN("");
+    } else if (scopeOfService === "RNH") {
+      setOptumVPN("Cisco ASR 1002-X Router");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  },[scopeOfService,dataCenter,vpnType])
+  }, [scopeOfService, dataCenter, vpnType]);
 
   return (
     <form onSubmit={formik.handleSubmit}>
@@ -231,7 +253,7 @@ const GeneralInformation = () => {
                 variant="standard"
                 label="VPN Type"
               >
-                <MenuItem value="Routed-based">Routed-based</MenuItem>
+                <MenuItem value="Routed-Based">Routed-Based</MenuItem>
                 <MenuItem value="Policy-Based">Policy-Based</MenuItem>
               </Select>
               <FormHelperText error>{formik.errors.vpnType}</FormHelperText>
@@ -247,7 +269,7 @@ const GeneralInformation = () => {
                 labelId="data-center-label"
                 id="dataCenter"
                 onChange={(e) =>
-                  formik.setFieldValue("dataCenter", e.target.value)         
+                  formik.setFieldValue("dataCenter", e.target.value)
                 }
                 value={formik.values.dataCenter}
                 error={Boolean(formik.errors.dataCenter)}
@@ -259,7 +281,6 @@ const GeneralInformation = () => {
                     {data}
                   </MenuItem>
                 ))}
-          
               </Select>
               <FormHelperText error>{formik.errors.dataCenter}</FormHelperText>
             </FormControl>
@@ -289,9 +310,9 @@ const GeneralInformation = () => {
           </div>
 
           <Stack spacing={1} sx={{ width: "100%" }}>
-            {scopeOfService === "RNH" && (
+            {(scopeOfService === "RNH"|| vpnType === "Routed-Based") && (
               <Box className="dropRNH">
-                <FormControl variant="standard" sx={{ width: "786px" }}>
+                <FormControl variant="standard" sx={{ width: "246px" }} disabled={scopeOfService==="ECC"?true:false}>
                   <InputLabel
                     error={Boolean(formik.errors.BPN)}
                     id="BPN-type-label"
@@ -315,8 +336,8 @@ const GeneralInformation = () => {
                   </Select>
                   <FormHelperText error>{formik.errors.BPN}</FormHelperText>
                 </FormControl>
-                
-                <FormControl variant="standard" sx={{ width: "246px" }}>
+
+                <FormControl variant="standard" sx={{ width: "246px" }} disabled={scopeOfService==="ECC"?true:false}>
                   <InputLabel
                     error={Boolean(formik.errors.RNHtype)}
                     id="rnh-type-label"
@@ -334,11 +355,40 @@ const GeneralInformation = () => {
                     variant="standard"
                     label="RNH Type"
                   >
-                    <MenuItem value="Standard Solution">Standard Solution</MenuItem>
+                    <MenuItem value="Standard Solution">
+                      Standard Solution
+                    </MenuItem>
                     <MenuItem value="Shared Solution">Shared Solution</MenuItem>
                   </Select>
                   <FormHelperText error>{formik.errors.RNHtype}</FormHelperText>
                 </FormControl>
+                <TextField
+                  disabled={vpnType === "Policy-Based"?true:false}
+                  id="tunnelInterface"
+                  type="number"
+                  inputProps={{ inputMode: "numeric", pattern: "[0-9]*" }}
+                  onChange={formik.handleChange}
+                  value={formik.values.tunnelInterface}
+                  error={Boolean(formik.errors.tunnelInterface)}
+                  helperText={formik.errors.tunnelInterface}
+                  label="Tunnel Interface"
+                  variant="standard"
+                  sx={{ width: "246px" }}
+                />
+                
+                <CustomWidthTooltip title="This is the tunnel interface IP. It will be mask /30 (255.255.255.252)">
+                  <TextField
+                    disabled={vpnType === "Policy-Based"?true:false}
+                    id="VTIaddress"
+                    onChange={formik.handleChange}
+                    value={formik.values.VTIaddress}
+                    error={Boolean(formik.errors.VTIaddress)}
+                    helperText={formik.errors.VTIaddress}
+                    label="VTI Address"
+                    variant="standard"
+                    sx={{ width: "246px" }}
+                  />
+                </CustomWidthTooltip>
               </Box>
             )}
           </Stack>
