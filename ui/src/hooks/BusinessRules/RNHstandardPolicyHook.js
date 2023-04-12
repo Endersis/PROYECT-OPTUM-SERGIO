@@ -1,6 +1,6 @@
 import { useRulePreImplementation } from '../PushConfigHooks';
 import { useOutboundOSIpPublic } from '../PushConfigHooks';
-import { useIntboundODIpPublic } from '../PushConfigHooks';
+import { useInboundODIpPublic } from '../PushConfigHooks';
 import { useFormContext } from '../../contexts/FormContext';
 
 
@@ -25,7 +25,7 @@ export const useRNHstandardPolicyIkev2 = () => {
     const standardSolutionVRF = dataBPN[BPN]?.[2];
     const rulePreImplementation = useRulePreImplementation(connections,outconnections);
     const outboundOSIpPublic = useOutboundOSIpPublic(outconnections);
-    const intboundODIpPublic = useIntboundODIpPublic(connections);
+    const inboundODIpPublic = useInboundODIpPublic(connections);
     return (
         '************************************\n' +
         '-Pre-implementation test plan-\n' +
@@ -94,7 +94,7 @@ export const useRNHstandardPolicyIkev2 = () => {
         '\n  ivrf '+standardSolutionVRF+
         '\nexit\n!' +
         '\nip access-list extended ' + standardSolutionVRF + '_' + SUID +
-        intboundODIpPublic +
+        inboundODIpPublic +
         outboundOSIpPublic +
         '\nexit\n!' +
         '\ncrypto map aevpn XXX ipsec-isakmp' +

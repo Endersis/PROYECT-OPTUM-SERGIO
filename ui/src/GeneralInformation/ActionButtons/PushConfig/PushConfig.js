@@ -7,12 +7,12 @@ import CloseIcon from '@mui/icons-material/Close';
 import { TextField } from '@mui/material';
 import { useFormContext } from '../../../contexts/FormContext';
 import { useGlobalValidation } from '../../../hooks/useGlobalValidation';
-import { useECCikev1RulesPolicy } from '../../../hooks/BusineesRules/ECCikev1RulesHook';
-import { useECCikev2RulesPolicy } from '../../../hooks/BusineesRules/ECCikev2RulesHook';
-import { useRNHsharedPolicyIkev2 } from '../../../hooks/BusineesRules/RNHsharedPolicyHook';
-import { useRNHstandardPolicyIkev2 } from '../../../hooks/BusineesRules/RNHstandardPolicyHook';
-import { useECCikev2RoutedHook } from '../../../hooks/BusineesRules/ECCikev2RoutedHook';
-import { useRNHstandardRoutedikev2 } from '../../../hooks/BusineesRules/RNHstandardRoutedikev2Hook';
+import { useECCikev1RulesPolicy } from '../../../hooks/BusinessRules/ECCikev1RulesHook';
+import { useECCikev2RulesPolicy } from '../../../hooks/BusinessRules/ECCikev2RulesHook';
+import { useRNHsharedPolicyIkev2 } from '../../../hooks/BusinessRules/RNHsharedPolicyHook';
+import { useRNHstandardPolicyIkev2 } from '../../../hooks/BusinessRules/RNHstandardPolicyHook';
+import { useECCikev2RoutedHook } from '../../../hooks/BusinessRules/ECCikev2RoutedHook';
+import { useRNHstandardRoutedikev2 } from '../../../hooks/BusinessRules/RNHstandardRoutedikev2Hook';
 const PushConfig = () => {
 	const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 	const [value, setValue] = useState('');

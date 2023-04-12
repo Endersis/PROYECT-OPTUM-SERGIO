@@ -7,7 +7,7 @@ import { TextField } from '@mui/material';
 import { saveAs } from 'file-saver';
 import { useFormContext } from '../../../contexts/FormContext';
 import { useGlobalValidation } from '../../../hooks/useGlobalValidation';
-import { FWrulesTextField } from '../../../hooks/BusineesRules/FWrulesTexFieldHooks'
+import { FWrulesTextField } from '../../../hooks/BusinessRules/FWrulesTexFieldHooks'
 
 const FirewallRules = () => {
 	const [isDrawerOpen, setIsDrawerOpen] = useState(false);

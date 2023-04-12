@@ -86,7 +86,7 @@ export const useOutboundOSIpPublic = (outconnections) => {
     return value;
 };
 
-export const useIntboundODIpPublic = (connections) => {
+export const useInboundODIpPublic = (connections) => {
     let ODIpPublic = [];
     let PSIpPublic = [];
     let value = '';

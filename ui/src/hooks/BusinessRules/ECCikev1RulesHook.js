@@ -2,7 +2,7 @@ import { useRulePreImplementation } from '../PushConfigHooks';
 import { useImplementationPlanRoute } from '../PushConfigHooks';
 import { useNoImplementationPlanRoute } from '../PushConfigHooks';
 import { useOutboundOSIpPublic } from '../PushConfigHooks';
-import { useIntboundODIpPublic } from '../PushConfigHooks';
+import { useInboundODIpPublic } from '../PushConfigHooks';
 import { useFormContext } from '../../contexts/FormContext';
 
 
@@ -25,7 +25,7 @@ export const useECCikev1RulesPolicy = () => {
     const implementationPlanRoute = useImplementationPlanRoute(connections, outconnections, optumPrimary, SUID);
     const noImplementationPlanRoute = useNoImplementationPlanRoute(connections,outconnections,optumPrimary,SUID);
     const outboundOSIpPublic = useOutboundOSIpPublic(outconnections);
-    const intboundODIpPublic = useIntboundODIpPublic(connections);
+    const inboundODIpPublic = useInboundODIpPublic(connections);
     return (
         '************************************\n' +
         '-Pre-implementation test plan-\n' +
@@ -59,7 +59,7 @@ export const useECCikev1RulesPolicy = () => {
             '\ncrypto isakmp key ' + psk + ' address ' + costumerPrimary :
             '\ncrypto isakmp key ' + psk + ' address ' + costumerPrimary + '\ncrypto isakmp key ' + psk + ' address ' + costumerSecondary) +
         '\nexit\n!\nip access-list extended ' + SUID +
-        intboundODIpPublic +
+        inboundODIpPublic +
         outboundOSIpPublic +
         '\nexit\n!\ncrypto map aevpn XXX ipsec-isakmp' +
         '\n description ' + SUID +
