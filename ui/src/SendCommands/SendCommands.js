@@ -67,6 +67,7 @@ const SendCommands = () => {
     };
     setLoading(true);
     setMessage(MESSAGES.SENDING);
+    setShowDialog(false);
     axios
       .post(`${env.SERVER_URL}/sendCommand`, payload)
       .then((response) => {
@@ -85,7 +86,6 @@ const SendCommands = () => {
       .finally(() => {
         setLoading(false);
         setOperationComplete(true);
-        setShowDialog(false);
       });
   };
 

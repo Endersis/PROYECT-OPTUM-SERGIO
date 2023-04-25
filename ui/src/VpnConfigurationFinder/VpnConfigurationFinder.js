@@ -64,6 +64,7 @@ const VpnConfigurationFinder = () => {
 		}
 		setLoading(true);
 		setMessage(MESSAGES.SENDING);
+		setShowDialog(false);
 		axios.post(`${env.SERVER_URL}/findVpnConfiguration`, payload)
 			.then((response) => {
 			if (response.status) {
@@ -79,7 +80,6 @@ const VpnConfigurationFinder = () => {
 		}).finally(() => {
 			setLoading(false);
 			setOperationComplete(true);
-			setShowDialog(false)
 		});
 	};
 
