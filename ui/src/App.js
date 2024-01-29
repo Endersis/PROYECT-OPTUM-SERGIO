@@ -12,6 +12,7 @@ import { useState } from 'react';
 import TabPanel, { a11yTabProps } from './utilities/TabPanel';
 import SendCommands from './SendCommands/SendCommands';
 import VpnConfigurationFinder from './VpnConfigurationFinder/VpnConfigurationFinder';
+import ConfigGenerator from './ConfigGenerator/ConfigGenerator';
 import { FormikProvider } from './contexts/FormikContext';
 
 const App = () => {
@@ -29,8 +30,9 @@ const App = () => {
             <Box className="tabs-wrapper">
               <Tabs centered value={value} onChange={handleChange} aria-label="basic tabs example">
                 <Tab label="General Form" {...a11yTabProps(0)} />
-                <Tab label="Send Commands" {...a11yTabProps(1)} />
-                <Tab label="VPN Configuration Finder" {...a11yTabProps(2)} />
+                <Tab label="Config Generator" {...a11yTabProps(1)} />
+                <Tab label="Send Commands" {...a11yTabProps(2)} />
+                <Tab label="VPN Configuration Finder" {...a11yTabProps(3)} />
               </Tabs>
             </Box>
               <TabPanel value={value} index={0} dir={theme.direction}>
@@ -41,9 +43,12 @@ const App = () => {
                 <Connections />
               </TabPanel>
               <TabPanel value={value} index={1} dir={theme.direction}>
-                <SendCommands />
+                <ConfigGenerator />
               </TabPanel>
               <TabPanel value={value} index={2} dir={theme.direction}>
+                <SendCommands />
+              </TabPanel>
+              <TabPanel value={value} index={3} dir={theme.direction}>
                 <VpnConfigurationFinder />
               </TabPanel>
           </Box>
